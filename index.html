@@ -899,9 +899,10 @@
         }
 
         const entries = Object.entries(state.directoryCache);
-        const match = entries.find(([key, val]) => {
-          const name = (val.name || '').toLowerCase();
-          return key.toLowerCase() === query || name === query || name.includes(query) || key.toLowerCase().includes(query);
+        const match =
+          entries.find(([key, val]) => key.toLowerCase() === query || (val.name || '').toLowerCase() === query) ||
+          entries.find(([key, val]) => key.toLowerCase().startsWith(query) || (val.name || '').toLowerCase().startsWith(query)) ||
+          entries.find(([key, val]) => key.toLowerCase().includes(query) || (val.name || '').toLowerCase().includes(query));
         });
 
         if (!match) {
