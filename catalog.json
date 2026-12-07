@@ -1,6 +1,102 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": null,
-  "providers": [],
+  "updatedAt": "2026-12-07T04:17:49.294Z",
+  "providers": [
+    {
+      "id": "sarvam",
+      "name": "Sarvam",
+      "baseUrl": "https://api.sarvam.ai/v2",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer",
+      "notes": "",
+      "models": [
+        {
+          "id": "sarvam-105b",
+          "name": "Sarvam-105B",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        },
+        {
+          "id": "sarvam-105b-conversations",
+          "name": "Sarvam-105B Conversations",
+          "family": "",
+          "capabilities": [
+            "chat"
+          ],
+          "tiers": [],
+          "active": true
+        },
+        {
+          "id": "Saaras",
+          "name": "Saaras",
+          "family": "",
+          "capabilities": [
+            "audio",
+            "transcription",
+            "tts"
+          ],
+          "tiers": [],
+          "active": true
+        },
+        {
+          "id": "Saarika",
+          "name": "Saarika",
+          "family": "",
+          "capabilities": [
+            "audio",
+            "transcription",
+            "tts"
+          ],
+          "tiers": [],
+          "active": true
+        },
+        {
+          "id": "Bulbul",
+          "name": "Bulbul",
+          "family": "",
+          "capabilities": [
+            "audio"
+          ],
+          "tiers": [],
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "subq",
+      "name": "SubQ",
+      "baseUrl": "https://api.subq.ai/v1",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer",
+      "notes": "",
+      "models": [
+        {
+          "id": "subq-savant-1.4",
+          "name": "SubQ Savant 1.4",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "vision"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        }
+      ]
+    }
+  ],
   "categories": {}
 }
