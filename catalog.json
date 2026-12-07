@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "updatedAt": "2026-12-07T04:17:49.294Z",
+  "updatedAt": "2026-12-07T04:21:40.017Z",
   "providers": [
     {
       "id": "sarvam",
@@ -86,6 +86,84 @@
           "capabilities": [
             "chat",
             "reasoning",
+            "vision"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        }
+      ]
+    },
+    {
+      "id": "google",
+      "name": "Google",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer",
+      "notes": "",
+      "models": [
+        {
+          "id": "gemini-4-hydrogen",
+          "name": "Gemini 4 Hydrogen",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "audio",
+            "vision"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        },
+        {
+          "id": "gemini-4-neon",
+          "name": "Gemini 4 Neon",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "audio",
+            "vision"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        },
+        {
+          "id": "gemini-3.8-flash",
+          "name": "Gemini 3.8 Flash",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "audio",
+            "vision"
+          ],
+          "tiers": [
+            "high",
+            "medium",
+            "low"
+          ],
+          "active": true
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "name": "Gemini 2.5 Flash",
+          "family": "",
+          "capabilities": [
+            "chat",
+            "reasoning",
+            "audio",
             "vision"
           ],
           "tiers": [
