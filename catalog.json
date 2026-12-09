@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-09T14:25:00Z",
+  "updatedAt": "2026-12-09T15:30:00Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -755,8 +755,8 @@
           ],
           "models": [
             {
-              "id": "subq-savant",
-              "name": "SubQ Savant (4M Context)",
+              "id": "subq-savant-1.4",
+              "name": "SubQ Savant 1.4 (4M Context)",
               "tier": "standard",
               "active": true,
               "capabilities": [
@@ -765,8 +765,8 @@
               ]
             },
             {
-              "id": "subq-snap-1.2",
-              "name": "SubQ Snap 1.2 (384K Triage)",
+              "id": "subq-snap-1.3",
+              "name": "SubQ Snap 1.3 (384K Triage)",
               "tier": "fast",
               "active": true,
               "capabilities": [
