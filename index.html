@@ -10,11 +10,10 @@
   <link rel="apple-touch-icon" href="./yantra-icon-192.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      /* Locked Sutra Labs & Yantra Palette */
       --shweta: #FAF8F3;
       --vibhuti: #EFECE4;
       --masi: #1C1E21;
@@ -24,8 +23,6 @@
       --kesari: #E87A36;
       --chandan: #C29B38;
       --chandan-ink: #7F6318;
-
-      /* Semantic Aliases */
       --paper-bg: var(--shweta);
       --chassis-bg: var(--vibhuti);
       --card-bg: #FCFBF7;
@@ -62,10 +59,7 @@
       letter-spacing: 0.01em;
     }
 
-    .mono {
-      font-family: var(--font-mono);
-      font-size: 11px;
-    }
+    .mono { font-family: var(--font-mono); font-size: 11px; }
 
     button {
       font-family: var(--font-serif);
@@ -126,10 +120,7 @@
       border-color: rgba(163, 62, 43, 0.38);
       background: #FCECE8;
     }
-    .btn-danger:hover:not(:disabled) {
-      background: #F8DDD6;
-      border-color: var(--danger);
-    }
+    .btn-danger:hover:not(:disabled) { background: #F8DDD6; border-color: var(--danger); }
 
     .btn-sm { padding: 4px 10px; font-size: 13px; }
     .btn-xs { padding: 2px 8px; font-size: 12px; }
@@ -150,9 +141,30 @@
       font-family: var(--font-mono);
       font-size: 11.5px;
     }
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--agni);
+
+    .pw-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+    .pw-wrap > input { padding-right: 36px; }
+    .pw-eye-btn {
+      position: absolute;
+      right: 7px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      padding: 4px;
+      color: var(--wood);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 5px;
     }
+    .pw-eye-btn:hover:not(:disabled) {
+      background: rgba(92, 64, 51, 0.10);
+      color: var(--ink);
+      border-color: transparent;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--agni); }
 
     label.field-label {
       display: block;
@@ -183,26 +195,10 @@
       margin-bottom: 14px;
       display: none;
     }
-    .status-banner.error {
-      display: block;
-      background: #FCECE8;
-      border: 1px solid var(--agni);
-      color: #8E2D1E;
-    }
-    .status-banner.success {
-      display: block;
-      background: #EEF5EF;
-      border: 1px solid var(--sage);
-      color: #1E4A2A;
-    }
-    .status-banner.info {
-      display: block;
-      background: rgba(194, 155, 56, 0.14);
-      border: 1px solid var(--chandan);
-      color: var(--wood);
-    }
+    .status-banner.error { display: block; background: #FCECE8; border: 1px solid var(--agni); color: #8E2D1E; }
+    .status-banner.success { display: block; background: #EEF5EF; border: 1px solid var(--sage); color: #1E4A2A; }
+    .status-banner.info { display: block; background: rgba(194, 155, 56, 0.14); border: 1px solid var(--chandan); color: var(--wood); }
 
-    /* ================= AUTH GATE ================= */
     #auth-gate {
       min-height: 100vh;
       display: flex;
@@ -220,22 +216,11 @@
       padding: 28px 26px;
       box-shadow: var(--shadow-soft);
     }
-    .brand-lockup {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      margin-bottom: 8px;
-    }
+    .brand-lockup { display: flex; align-items: center; gap: 13px; margin-bottom: 8px; }
     .brand-mark { width: 48px; height: 48px; flex-shrink: 0; display: block; }
     .brand-mark-sm { width: 38px; height: 38px; flex-shrink: 0; display: block; }
     .auth-title { font-size: 29px; line-height: 1.05; color: var(--masi); }
-    .auth-kicker {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      letter-spacing: 0.09em;
-      color: var(--wood);
-      text-transform: uppercase;
-    }
+    .auth-kicker { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.09em; color: var(--wood); text-transform: uppercase; }
     .auth-sub { color: var(--ink-muted); font-size: 14.5px; margin: 6px 0 18px; }
 
     .vault-cloud-box {
@@ -247,13 +232,7 @@
       display: grid;
       gap: 9px;
     }
-    .vault-cloud-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .vault-cloud-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     details.oauth-cfg {
       font-size: 13px;
       color: var(--ink-muted);
@@ -271,11 +250,7 @@
       text-transform: uppercase;
       user-select: none;
     }
-    .oauth-cfg-body {
-      margin-top: 8px;
-      display: grid;
-      gap: 6px;
-    }
+    .oauth-cfg-body { margin-top: 8px; display: grid; gap: 6px; }
 
     .security-note {
       display: flex;
@@ -293,7 +268,6 @@
       color: var(--chandan-ink);
     }
 
-    /* ================= APP SHELL ================= */
     #app-shell { display: none; min-height: 100vh; flex-direction: column; }
 
     header.mast {
@@ -311,12 +285,7 @@
     }
     .mast-left { display: flex; align-items: center; gap: 12px; }
     .mast-title { font-size: 24px; line-height: 1; color: var(--masi); }
-    .mast-meta {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      color: var(--ink-muted);
-      margin-top: 3px;
-    }
+    .mast-meta { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); margin-top: 3px; }
     .mast-right { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
 
     .pill {
@@ -331,32 +300,11 @@
       background: var(--chassis-bg);
       color: var(--wood);
     }
-    .pill.dirty {
-      border-color: var(--kesari);
-      color: #8B4A14;
-      background: rgba(232, 122, 54, 0.15);
-    }
-    .pill.synced {
-      border-color: rgba(46, 107, 62, 0.42);
-      color: var(--sage);
-      background: #EEF5EF;
-    }
-    .pill.readonly {
-      border-color: rgba(194, 155, 56, 0.55);
-      color: var(--chandan-ink);
-      background: rgba(194, 155, 56, 0.14);
-    }
-    .pill.lcd {
-      background: var(--masi);
-      border-color: var(--rudraksha);
-      color: var(--shweta);
-      cursor: pointer;
-    }
-    .pill.lcd.warn {
-      background: #2C2415;
-      border-color: var(--chandan);
-      color: var(--chandan);
-    }
+    .pill.dirty { border-color: var(--kesari); color: #8B4A14; background: rgba(232, 122, 54, 0.15); }
+    .pill.synced { border-color: rgba(46, 107, 62, 0.42); color: var(--sage); background: #EEF5EF; }
+    .pill.readonly { border-color: rgba(194, 155, 56, 0.55); color: var(--chandan-ink); background: rgba(194, 155, 56, 0.14); }
+    .pill.lcd { background: var(--masi); border-color: var(--rudraksha); color: var(--shweta); cursor: pointer; }
+    .pill.lcd.warn { background: #2C2415; border-color: var(--chandan); color: var(--chandan); }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 
     .tab-bar {
@@ -383,10 +331,7 @@
       white-space: nowrap;
     }
     .tab:hover { color: var(--ink); background: transparent; border-color: transparent; }
-    .tab.active {
-      color: var(--agni);
-      border-bottom-color: var(--agni);
-    }
+    .tab.active { color: var(--agni); border-bottom-color: var(--agni); }
     .tab-count {
       font-family: var(--font-mono);
       font-size: 10px;
@@ -396,22 +341,9 @@
       color: var(--wood);
     }
 
-    main {
-      max-width: 1160px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 22px 20px 64px;
-      flex: 1;
-    }
+    main { max-width: 1160px; width: 100%; margin: 0 auto; padding: 22px 20px 64px; flex: 1; }
 
-    .toolbar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+    .toolbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .toolbar h2 { font-size: 26px; line-height: 1.1; }
     .toolbar-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 
@@ -437,7 +369,6 @@
     }
     .empty-state h3 { font-size: 22px; color: var(--ink); margin-bottom: 6px; }
 
-    /* Provider Cards */
     .provider-list { display: grid; gap: 16px; }
     .provider-card {
       background: var(--paper-bg);
@@ -458,25 +389,11 @@
     }
     .provider-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .provider-name { font-size: 22px; font-weight: 600; line-height: 1.15; }
-    .provider-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 5px;
-      color: var(--ink-muted);
-      font-size: 13px;
-      align-items: center;
-    }
+    .provider-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 5px; color: var(--ink-muted); font-size: 13px; align-items: center; }
     .provider-actions { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
 
-    /* Families inside Provider */
     .family-list { padding: 12px 18px 16px; display: grid; gap: 12px; }
-    .family-box {
-      border: 1px solid var(--paper-border);
-      border-radius: 8px;
-      background: var(--card-bg);
-      overflow: hidden;
-    }
+    .family-box { border: 1px solid var(--paper-border); border-radius: 8px; background: var(--card-bg); overflow: hidden; }
     .family-head {
       padding: 9px 14px;
       background: rgba(239, 236, 228, 0.45);
@@ -516,62 +433,18 @@
       border: 1px solid var(--paper-border);
       color: var(--wood);
     }
-    .tag-cat {
-      background: rgba(232, 122, 54, 0.13);
-      border-color: rgba(216, 82, 43, 0.30);
-      color: var(--agni-dark);
-    }
-    .tag-tier {
-      background: rgba(194, 155, 56, 0.16);
-      border-color: rgba(194, 155, 56, 0.48);
-      color: var(--chandan-ink);
-    }
-    .tag-key-ok {
-      background: #EEF5EF;
-      border-color: rgba(46, 107, 62, 0.4);
-      color: var(--sage);
-    }
-    .tag-key-none {
-      background: var(--chassis-bg);
-      border-color: var(--deck-border);
-      color: var(--ink-muted);
-    }
-    .tag-limits {
-      background: #EFEAF7;
-      border-color: #CFC3E6;
-      color: #4D3775;
-    }
-    .tag-or {
-      background: rgba(194, 155, 56, 0.18);
-      border-color: var(--chandan);
-      color: var(--chandan-ink);
-    }
-    .tag-live {
-      background: #EEF5EF;
-      border-color: rgba(46, 107, 62, 0.45);
-      color: var(--sage);
-    }
+    .tag-cat { background: rgba(232, 122, 54, 0.13); border-color: rgba(216, 82, 43, 0.30); color: var(--agni-dark); }
+    .tag-tier { background: rgba(194, 155, 56, 0.16); border-color: rgba(194, 155, 56, 0.48); color: var(--chandan-ink); }
+    .tag-key-ok { background: #EEF5EF; border-color: rgba(46, 107, 62, 0.4); color: var(--sage); }
+    .tag-key-none { background: var(--chassis-bg); border-color: var(--deck-border); color: var(--ink-muted); }
+    .tag-limits { background: #EFEAF7; border-color: #CFC3E6; color: #4D3775; }
+    .tag-or { background: rgba(194, 155, 56, 0.18); border-color: var(--chandan); color: var(--chandan-ink); }
+    .tag-live { background: #EEF5EF; border-color: rgba(46, 107, 62, 0.45); color: var(--sage); }
 
-    /* Active toggle pill */
-    .active-toggle {
-      font-family: var(--font-mono);
-      font-size: 10px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      cursor: pointer;
-    }
-    .active-toggle.on {
-      background: #EEF5EF;
-      border-color: rgba(46, 107, 62, 0.5);
-      color: var(--sage);
-    }
-    .active-toggle.off {
-      background: var(--chassis-bg);
-      border-color: var(--deck-border);
-      color: var(--ink-muted);
-    }
+    .active-toggle { font-family: var(--font-mono); font-size: 10px; padding: 3px 8px; border-radius: 999px; cursor: pointer; }
+    .active-toggle.on { background: #EEF5EF; border-color: rgba(46, 107, 62, 0.5); color: var(--sage); }
+    .active-toggle.off { background: var(--chassis-bg); border-color: var(--deck-border); color: var(--ink-muted); }
 
-    /* Category Cards */
     .cat-list { display: grid; gap: 10px; }
     .cat-card {
       background: var(--paper-bg);
@@ -585,7 +458,6 @@
       flex-wrap: wrap;
     }
 
-    /* Diff & Validation Cards */
     .panel-card {
       background: var(--paper-bg);
       border: 1px solid var(--deck-border);
@@ -594,18 +466,11 @@
       margin-bottom: 16px;
       box-shadow: var(--shadow-soft);
     }
-    .diff-item {
-      padding: 6px 10px;
-      border-radius: 6px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      margin-top: 6px;
-    }
+    .diff-item { padding: 6px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 11px; margin-top: 6px; }
     .diff-add { background: #EEF5EF; color: var(--sage); border: 1px solid rgba(46, 107, 62, 0.3); }
     .diff-mod { background: rgba(194, 155, 56, 0.14); color: var(--chandan-ink); border: 1px solid rgba(194, 155, 56, 0.45); }
     .diff-del { background: #FCECE8; color: var(--danger); border: 1px solid rgba(163, 62, 43, 0.35); }
 
-    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -629,13 +494,7 @@
       padding: 22px 24px;
       box-shadow: 0 18px 48px rgba(0, 0, 0, 0.25);
     }
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-      gap: 10px;
-    }
+    .modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; }
     .modal-header h3 { font-size: 23px; }
     .modal-footer {
       display: flex;
@@ -647,12 +506,7 @@
       flex-wrap: wrap;
     }
 
-    .check-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 4px;
-    }
+    .check-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
     .check-chip {
       display: inline-flex;
       align-items: center;
@@ -669,7 +523,6 @@
     }
     .check-chip input { width: auto; margin: 0; accent-color: var(--agni); }
 
-    /* Smart Free-Text Finder Box inside Model Modal & Global Finder */
     .discover-box {
       padding: 13px 14px;
       border-radius: 9px;
@@ -702,20 +555,8 @@
       width: 100%;
     }
     .typeahead-item:hover { border-color: var(--agni); background: #FFFDF8; }
-    .typeahead-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-      width: 100%;
-    }
-    .typeahead-meta {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      flex-wrap: wrap;
-    }
+    .typeahead-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; width: 100%; }
+    .typeahead-meta { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
 
     pre.json-view {
       background: var(--masi);
@@ -757,7 +598,6 @@
 </head>
 <body>
 
-  <!-- Locked Brand Asset: Yantra Celestial Astrolabe Seal (yantra-icon.svg) -->
   <svg aria-hidden="true" style="position:absolute; width:0; height:0; overflow:hidden;">
     <defs>
       <symbol id="yantra-seal" viewBox="0 0 512 512">
@@ -767,7 +607,6 @@
     </defs>
   </svg>
 
-  <!-- ================= ADMIN AUTH GATE ================= -->
   <section id="auth-gate">
     <div class="auth-card">
       <div class="brand-lockup">
@@ -784,7 +623,6 @@
       <div id="auth-status" class="status-banner"></div>
       <div id="draft-recovery-banner" class="status-banner info" style="display:none;"></div>
 
-      <!-- Cloud Google OAuth .yantra-vault Loader (No Local File Picker) -->
       <div class="vault-cloud-box">
         <div class="vault-cloud-head">
           <strong style="font-size:14.5px; color:var(--wood);">Cloud Ecosystem Key Vault (.yantra-vault)</strong>
@@ -815,10 +653,21 @@
             </div>
           </div>
           <select id="gate-vault-select" class="mono-input"></select>
-          <div class="inline-row">
-            <input id="gate-vault-pass" type="password" placeholder="Key Vault passphrase (decrypts in browser only)" autocomplete="off" />
-            <button id="btn-gate-unlock-vault" type="button" class="btn-primary btn-sm">Decrypt Vault</button>
-          </div>
+          <form id="form-gate-vault" class="inline-row" style="flex-wrap:wrap;" autocomplete="on">
+            <input id="gate-vault-username" type="text" name="username" autocomplete="username" value="yantra-vault" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
+            <div class="pw-wrap" style="flex:1; min-width:190px;">
+              <input id="gate-vault-pass" name="password" type="password" placeholder="Key Vault passphrase (OS Keychain / Passkey supported)" autocomplete="current-password" />
+              <button type="button" class="pw-eye-btn" data-eye-target="gate-vault-pass" aria-label="Show or hide Key Vault passphrase" title="Show / Hide Passphrase">👁</button>
+            </div>
+            <select id="gate-vault-pass-mode" class="mono-input" style="width:auto; padding:7px 8px; font-size:10.5px;" title="How to keep Key Vault passphrase for easy re-entry (Log Out keeps saved credentials)">
+              <option value="passkey">Passkey (Biometric)</option>
+              <option value="session">Session Only</option>
+              <option value="device">This Device</option>
+              <option value="none">OS Autofill Only</option>
+            </select>
+            <button id="btn-gate-passkey-unlock" type="button" class="btn-chandan btn-sm" style="display:none;" title="Unlock vault with system biometric Passkey">🔐 Passkey</button>
+            <button id="btn-gate-unlock-vault" type="submit" class="btn-primary btn-sm">Decrypt Vault</button>
+          </form>
         </div>
 
         <div id="gate-vault-msg" class="helper-text" style="margin-top:0;">Loads provider keys for live <span class="mono">/models</span> discovery &amp; verify, plus <span class="mono">labKeys.github</span> PAT if stored.</div>
@@ -846,31 +695,43 @@
         </div>
       </div>
 
-      <div class="field">
-        <label class="field-label" for="cfg-token">Fine-Grained GitHub PAT (Session Memory Only)</label>
-        <input id="cfg-token" type="password" class="mono-input" placeholder="github_pat_..." autocomplete="off" />
-        <div class="security-note">
-          <span>🔒 SESSIONSTORAGE ONLY · AUTO-LOCKS ON IDLE OR TAB CLOSE</span>
-          <label style="display:inline-flex; align-items:center; gap:5px;">
-            IDLE:
-            <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:2px 6px; font-size:10px;">
-              <option value="5">5m</option>
-              <option value="15" selected>15m</option>
-              <option value="30">30m</option>
-              <option value="60">60m</option>
-            </select>
-          </label>
+      <form id="form-kosh-pat" autocomplete="on">
+        <input id="cfg-pat-username" type="text" name="username" autocomplete="username" value="yantra-kosh-github-pat" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
+        <div class="field">
+          <label class="field-label" for="cfg-token">Fine-Grained GitHub PAT</label>
+          <div class="pw-wrap">
+            <input id="cfg-token" name="password" type="password" class="mono-input" placeholder="github_pat_..." autocomplete="current-password" />
+            <button type="button" class="pw-eye-btn" data-eye-target="cfg-token" aria-label="Show or hide GitHub PAT" title="Show / Hide PAT">👁</button>
+          </div>
+          <div class="security-note">
+            <span id="pat-storage-badge">🔒 SESSIONSTORAGE ONLY · AUTO-LOCKS ON IDLE</span>
+            <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="Remember PAT in this browser for quicker re-entry (Log Out preserves saved PAT)">
+                <input id="cfg-save-pat" type="checkbox" style="width:auto; accent-color:var(--agni);" />
+                SAVE PAT
+              </label>
+              <button id="btn-forget-saved-creds" type="button" class="btn-xs btn-ghost" style="padding:1px 6px; font-size:10px;" title="Explicitly forget saved PAT, passphrase & Passkey on this device">Forget Saved</button>
+              <label style="display:inline-flex; align-items:center; gap:4px;">
+                IDLE:
+                <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:2px 6px; font-size:10px;">
+                  <option value="5">5m</option>
+                  <option value="15" selected>15m</option>
+                  <option value="30">30m</option>
+                  <option value="60">60m</option>
+                </select>
+              </label>
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div style="display:grid; gap:8px;">
-        <button id="btn-unlock" class="btn-primary" style="width:100%; padding:10px;">Verify Write Access &amp; Open Admin Console</button>
-        <button id="btn-readonly-preview" type="button" class="btn-ghost" style="width:100%;">Open Public Catalog (Read-Only / Download Only)</button>
-      </div>
+        <div style="display:grid; gap:8px;">
+          <button id="btn-unlock" type="submit" class="btn-primary" style="width:100%; padding:10px;">Verify Write Access &amp; Open Admin Console</button>
+          <button id="btn-readonly-preview" type="button" class="btn-ghost" style="width:100%;">Open Public Catalog (Read-Only / Download Only)</button>
+        </div>
+      </form>
     </div>
   </section>
 
-  <!-- ================= MAIN ADMIN CONSOLE ================= -->
   <div id="app-shell">
     <header class="mast">
       <div class="mast-left">
@@ -885,21 +746,20 @@
 
       <div class="mast-right">
         <span id="sync-pill" class="pill synced"><span class="dot"></span><span id="sync-label">Synced</span></span>
-        <button id="autolock-pill" type="button" class="pill lcd" style="display:none;" title="Inactivity auto-lock countdown (PAT stored in sessionStorage only). Click to cycle idle timeout.">🔒 <span id="autolock-countdown">15:00</span></button>
+        <button id="autolock-pill" type="button" class="pill lcd" style="display:none;" title="Inactivity auto-lock countdown. Click to cycle idle timeout.">🔒 <span id="autolock-countdown">15:00</span></button>
         <button id="btn-session-keys" class="btn-sm" title="Load cloud .yantra-vault from Google Drive or set session API keys">🔑 Keys (<span id="key-count-badge">0</span>)</button>
         <button id="btn-reload-remote" class="btn-sm" title="Re-fetch catalog.json from GitHub">↻ Reload</button>
         <button id="btn-view-json" class="btn-sm">View / Download JSON</button>
         <button id="btn-open-publish" class="btn-sage btn-sm">Publish to GitHub</button>
-        <button id="btn-lock" class="btn-ghost btn-sm" title="Clear sessionStorage PAT, keys, and lock immediately">Lock</button>
+        <button id="btn-lock" class="btn-ghost btn-sm" title="Lock console temporarily">Lock</button>
+        <button id="btn-logout" class="btn-danger btn-sm" title="Sign out of Kosh & Google session (keeps saved Passkey / PAT for quick re-entry)">Log Out</button>
       </div>
     </header>
 
     <nav class="tab-bar" id="tab-bar"></nav>
-
     <main id="main-content"></main>
   </div>
 
-  <!-- ================= MODAL: SESSION KEYS & CLOUD .YANTRA-VAULT ================= -->
   <div class="modal-backdrop" id="modal-keys">
     <div class="modal">
       <div class="modal-header">
@@ -907,7 +767,7 @@
         <button class="btn-ghost btn-sm" data-close="modal-keys">Close</button>
       </div>
       <p class="helper-text" style="margin-bottom:12px;">
-        Keys loaded here stay strictly in browser memory for live <span class="mono">/models</span> discovery and live API verify pings. They are <strong>never</strong> written to <span class="mono">catalog.json</span> and are wiped on lock/auto-lock.
+        Keys loaded here stay in browser memory for live <span class="mono">/models</span> discovery and live API verify pings. They are <strong>never</strong> written to <span class="mono">catalog.json</span>.
       </p>
 
       <div class="vault-cloud-box">
@@ -939,10 +799,21 @@
             </div>
           </div>
           <select id="modal-vault-select" class="mono-input"></select>
-          <div class="inline-row">
-            <input id="modal-vault-pass" type="password" placeholder="Key Vault passphrase" autocomplete="off" />
-            <button id="btn-modal-unlock-vault" type="button" class="btn-primary btn-sm">Decrypt &amp; Load</button>
-          </div>
+          <form id="form-modal-vault" class="inline-row" style="flex-wrap:wrap;" autocomplete="on">
+            <input id="modal-vault-username" type="text" name="username" autocomplete="username" value="yantra-vault" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
+            <div class="pw-wrap" style="flex:1; min-width:180px;">
+              <input id="modal-vault-pass" name="password" type="password" placeholder="Key Vault passphrase" autocomplete="current-password" />
+              <button type="button" class="pw-eye-btn" data-eye-target="modal-vault-pass" aria-label="Show or hide Key Vault passphrase" title="Show / Hide Passphrase">👁</button>
+            </div>
+            <select id="modal-vault-pass-mode" class="mono-input" style="width:auto; padding:7px 8px; font-size:10.5px;" title="How to keep Key Vault passphrase for easy re-entry">
+              <option value="passkey">Passkey (Biometric)</option>
+              <option value="session">Session Only</option>
+              <option value="device">This Device</option>
+              <option value="none">OS Autofill Only</option>
+            </select>
+            <button id="btn-modal-passkey-unlock" type="button" class="btn-chandan btn-sm" style="display:none;" title="Unlock vault with system biometric Passkey">🔐 Passkey</button>
+            <button id="btn-modal-unlock-vault" type="submit" class="btn-primary btn-sm">Decrypt &amp; Load</button>
+          </form>
         </div>
 
         <div id="modal-vault-msg" class="helper-text" style="margin-top:0;"></div>
@@ -952,7 +823,10 @@
         <label class="field-label">Manual Session Key Override (Provider ID → Key)</label>
         <div class="inline-row">
           <select id="session-key-provider" style="max-width:190px;"></select>
-          <input id="session-key-value" type="password" class="mono-input" placeholder="Paste provider API key" autocomplete="off" />
+          <div class="pw-wrap" style="flex:1;">
+            <input id="session-key-value" type="password" class="mono-input" placeholder="Paste provider API key" autocomplete="off" />
+            <button type="button" class="pw-eye-btn" data-eye-target="session-key-value" aria-label="Show or hide provider API key" title="Show / Hide Key">👁</button>
+          </div>
           <button id="btn-add-session-key" type="button" class="btn-sm">Set</button>
         </div>
       </div>
@@ -966,7 +840,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: GLOBAL SMART MODEL FINDER ================= -->
   <div class="modal-backdrop" id="modal-smart-global">
     <div class="modal" style="max-width:720px;">
       <div class="modal-header">
@@ -1011,7 +884,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: ADD / EDIT CATEGORY ================= -->
   <div class="modal-backdrop" id="modal-category">
     <div class="modal">
       <div class="modal-header">
@@ -1040,7 +912,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: ADD / EDIT PROVIDER ================= -->
   <div class="modal-backdrop" id="modal-provider">
     <div class="modal">
       <div class="modal-header">
@@ -1048,7 +919,6 @@
         <button class="btn-ghost btn-sm" data-close="modal-provider">Close</button>
       </div>
       <input type="hidden" id="prov-edit-id" />
-
       <div class="field-row">
         <div class="field">
           <label class="field-label" for="prov-id">Provider ID (Canonical)</label>
@@ -1059,7 +929,6 @@
           <input id="prov-name" type="text" placeholder="e.g. Sarvam AI" />
         </div>
       </div>
-
       <div class="field-row">
         <div class="field">
           <label class="field-label" for="prov-protocol">API Protocol</label>
@@ -1077,7 +946,6 @@
           <input id="prov-url" type="url" class="mono-input" placeholder="https://api.example.com/v1" />
         </div>
       </div>
-
       <div class="field-row">
         <div class="field">
           <label class="field-label" for="prov-auth-header">Auth Header</label>
@@ -1088,7 +956,6 @@
           <input id="prov-auth-prefix" type="text" class="mono-input" value="Bearer" placeholder="Bearer or leave blank" />
         </div>
       </div>
-
       <div class="modal-footer">
         <button class="btn-ghost" data-close="modal-provider">Cancel</button>
         <button id="btn-save-provider" class="btn-primary">Save Provider</button>
@@ -1096,7 +963,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: ADD / EDIT FAMILY ================= -->
   <div class="modal-backdrop" id="modal-family">
     <div class="modal">
       <div class="modal-header">
@@ -1105,7 +971,6 @@
       </div>
       <input type="hidden" id="fam-provider-id" />
       <input type="hidden" id="fam-edit-id" />
-
       <div class="field-row">
         <div class="field">
           <label class="field-label" for="fam-id">Family ID (slug)</label>
@@ -1116,18 +981,15 @@
           <input id="fam-name" type="text" placeholder="e.g. Gemini 4" />
         </div>
       </div>
-
       <div class="field">
         <label class="field-label" for="fam-category">Category</label>
         <select id="fam-category"></select>
       </div>
-
       <div class="field">
         <label class="field-label">Default Family Capabilities</label>
         <div class="check-grid" id="fam-caps"></div>
         <input id="fam-custom-caps" type="text" class="mono-input" style="margin-top:6px;" placeholder="Optional extra custom capabilities (comma-separated)" />
       </div>
-
       <div class="modal-footer">
         <button class="btn-ghost" data-close="modal-family">Cancel</button>
         <button id="btn-save-family" class="btn-primary">Save Family</button>
@@ -1135,7 +997,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: ADD / EDIT MODEL (SMART FREE-TEXT FINDER + AUTOFILL + VERIFY) ================= -->
   <div class="modal-backdrop" id="modal-model">
     <div class="modal" style="max-width:700px;">
       <div class="modal-header">
@@ -1146,7 +1007,6 @@
       <input type="hidden" id="mod-family-id" />
       <input type="hidden" id="mod-edit-id" />
 
-      <!-- 1. Smart Free-Text Model Finder (Provider /models + OpenRouter Public Fallback) -->
       <div class="discover-box" id="mod-discover-box">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
           <strong style="font-size:14.5px; color:var(--wood);">1. Smart Free-Text Model Finder &amp; Autofill</strong>
@@ -1159,7 +1019,10 @@
         </div>
 
         <div class="inline-row" style="flex-wrap:wrap;">
-          <input id="mod-inline-key" type="password" class="mono-input" placeholder="Provider API key (auto-filled from Cloud Vault, or paste for session)" autocomplete="off" style="min-width:200px;" />
+          <div class="pw-wrap" style="flex:1; min-width:210px;">
+            <input id="mod-inline-key" type="password" class="mono-input" placeholder="Provider API key (auto-filled from Cloud Vault, or paste for session)" autocomplete="off" />
+            <button type="button" class="pw-eye-btn" data-eye-target="mod-inline-key" aria-label="Show or hide provider API key" title="Show / Hide Key">👁</button>
+          </div>
           <button id="btn-fetch-live-models" type="button" class="btn-sm">Fetch Provider /models</button>
           <button id="btn-fetch-or-fallback" type="button" class="btn-chandan btn-sm" title="Public OpenRouter catalog — no API key required">OpenRouter Fallback</button>
         </div>
@@ -1175,7 +1038,6 @@
         </div>
       </div>
 
-      <!-- 2. Exact Model ID + Live Verify -->
       <div class="field">
         <label class="field-label" for="mod-id">2. Exact Model ID (1-to-1 API String — Manual Entry Always Supported)</label>
         <div class="inline-row">
@@ -1226,7 +1088,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: PUBLISH TO GITHUB ================= -->
   <div class="modal-backdrop" id="modal-publish">
     <div class="modal" style="max-width:640px;">
       <div class="modal-header">
@@ -1251,7 +1112,6 @@
     </div>
   </div>
 
-  <!-- ================= MODAL: VIEW / DOWNLOAD JSON ================= -->
   <div class="modal-backdrop" id="modal-json">
     <div class="modal" style="max-width:760px;">
       <div class="modal-header">
@@ -1271,7 +1131,8 @@
 
   <script>
     const SESSION_STORAGE_KEY = 'yantra_kosh_admin_v2_session';
-    const LEGACY_PERSIST_KEY = 'yantra_kosh_admin_v2_persist';
+    const SAVED_PAT_KEY = 'yantra_kosh_saved_pat_v2';
+    const SAVED_VAULT_PASSPHRASES_KEY = 'sutra_saved_vault_passphrases_v2';
     const DRAFT_BACKUP_KEY = 'yantra_kosh_draft_backup';
     const REPO_PREFS_KEY = 'yantra_kosh_admin_v2_prefs';
     const GOOGLE_CLIENT_ID_KEY = 'yantra_kosh_google_client_id';
@@ -1287,7 +1148,6 @@
       'guardrail', 'image_gen', 'video_gen', 'timeseries', 'research'
     ];
 
-    // Map canonical Yantra provider IDs to OpenRouter vendor prefixes for smart fallback matching
     const PROVIDER_OR_PREFIXES = {
       google: ['google/'],
       openai: ['openai/'],
@@ -1306,26 +1166,26 @@
     };
 
     const state = {
-      session: null,             // { owner, repo, branch, path, token, user, readOnly }
+      session: null,
       fileSha: null,
       catalog: { schemaVersion: '2.0.0', updatedAt: null, categories: [], providers: [] },
       baselineCatalog: null,
-      activeTab: 'providers',    // 'providers' | 'categories' | 'review'
+      activeTab: 'providers',
       dirty: false,
       searchQuery: '',
       categoryFilter: '',
       activeFilter: 'all',
-      sessionKeys: {},           // { [canonicalProviderId]: apiKey } — memory only
-      liveFetchedModels: {},     // { [providerId]: Array<NormalizedModelCandidate> }
-      openRouterModels: null,    // Array<NormalizedModelCandidate> | null (session cache)
-      verifiedModels: {},        // { [providerId::modelId]: { ok, msg } }
+      sessionKeys: {},
+      liveFetchedModels: {},
+      openRouterModels: null,
+      verifiedModels: {},
       collapsedProviders: {},
       googleAuth: {
         clientId: '',
         accessToken: '',
         expiresAt: 0,
         email: '',
-        vaultFiles: [],          // Array<{ id, name, modifiedTime }>
+        vaultFiles: [],
         selectedVaultId: ''
       },
       idle: {
@@ -1361,9 +1221,7 @@
         .replace(/^-+|-+$/g, '') || ('item-' + Date.now());
     }
 
-    function deepClone(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
+    function deepClone(obj) { return JSON.parse(JSON.stringify(obj)); }
 
     function encodeBase64Utf8(str) {
       const bytes = new TextEncoder().encode(str);
@@ -1381,12 +1239,8 @@
 
     function formatShortDate(iso) {
       if (!iso) return '';
-      try {
-        const d = new Date(iso);
-        return d.toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' });
-      } catch (_) {
-        return '';
-      }
+      try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); }
+      catch (_) { return ''; }
     }
 
     function formatContextK(n) {
@@ -1407,6 +1261,248 @@
         if (e.target === bg) bg.classList.remove('open');
       });
     });
+
+    // Show / Hide eye toggle delegation across all password/key/passphrase inputs
+    document.addEventListener('click', (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest('[data-eye-target]') : null;
+      if (!btn) return;
+      const input = $(btn.dataset.eyeTarget);
+      if (!input) return;
+      const show = input.type === 'password';
+      input.type = show ? 'text' : 'password';
+      btn.textContent = show ? '🙈' : '👁';
+    });
+
+    /* ================= PAT & CROSS-APP VAULT PASSPHRASE STORAGE ================= */
+    function getSavedKoshPat() {
+      try { return (localStorage.getItem(SAVED_PAT_KEY) || '').trim(); }
+      catch (_) { return ''; }
+    }
+
+    function syncSavedKoshPat(token, shouldSave) {
+      const clean = String(token || '').trim();
+      try {
+        if (shouldSave && clean) localStorage.setItem(SAVED_PAT_KEY, clean);
+        else if (!shouldSave) localStorage.removeItem(SAVED_PAT_KEY);
+      } catch (_) {}
+      const badge = $('pat-storage-badge');
+      if (badge) {
+        badge.textContent = shouldSave
+          ? '💾 SAVED IN BROWSER · AUTO-LOCKS ON IDLE'
+          : '🔒 SESSIONSTORAGE ONLY · AUTO-LOCKS ON IDLE';
+      }
+    }
+
+    function buildVaultPassphraseKeys(fileName = '') {
+      const cleanName = String(fileName || '').trim().toLowerCase().replace(/\.yantra-vault$/i, '');
+      const email = (state.googleAuth.email || '').trim().toLowerCase();
+      return [
+        cleanName ? `name:${cleanName}` : '',
+        email ? `owner:${email}` : '',
+        'provider:google',
+        'default'
+      ].filter(Boolean);
+    }
+
+    function readSharedVaultPassphrase(fileName = '') {
+      const keys = buildVaultPassphraseKeys(fileName);
+      for (const store of [sessionStorage, localStorage]) {
+        try {
+          const map = JSON.parse(store.getItem(SAVED_VAULT_PASSPHRASES_KEY) || '{}') || {};
+          for (const k of keys) {
+            if (typeof map[k] === 'string' && map[k].length > 0) return map[k];
+          }
+        } catch (_) {}
+      }
+      return '';
+    }
+
+    function writeSharedVaultPassphrase(passphrase, mode, fileName = '') {
+      const clean = String(passphrase || '').trim();
+      const keys = buildVaultPassphraseKeys(fileName);
+
+      for (const store of [sessionStorage, localStorage]) {
+        try {
+          const map = JSON.parse(store.getItem(SAVED_VAULT_PASSPHRASES_KEY) || '{}') || {};
+          for (const k of keys) delete map[k];
+          if (Object.keys(map).length === 0) store.removeItem(SAVED_VAULT_PASSPHRASES_KEY);
+          else store.setItem(SAVED_VAULT_PASSPHRASES_KEY, JSON.stringify(map));
+        } catch (_) {}
+      }
+
+      if (!clean || mode === 'none') return;
+      const targetStore = mode === 'device' ? localStorage : sessionStorage;
+      try {
+        const map = JSON.parse(targetStore.getItem(SAVED_VAULT_PASSPHRASES_KEY) || '{}') || {};
+        map[keys[0] || 'default'] = clean;
+        for (const k of keys) map[k] = clean;
+        targetStore.setItem(SAVED_VAULT_PASSPHRASES_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+
+    const PASSKEY_VAULT_SECRETS_KEY = 'sutra_passkey_vault_secrets_v1';
+
+    function bytesToB64(bytes) {
+      let bin = '';
+      for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+      return btoa(bin);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(new ArrayBuffer(bin.length));
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function isPasskeySupported() {
+      if (!window.isSecureContext) return false;
+      const proto = window.location?.protocol || '';
+      const host = window.location?.hostname || '';
+      if (proto !== 'https:' && host !== 'localhost' && host !== '127.0.0.1') return false;
+      return Boolean(typeof PublicKeyCredential !== 'undefined' && navigator.credentials?.create && navigator.credentials?.get && window.crypto?.subtle);
+    }
+
+    function readPasskeyStore() {
+      try { return JSON.parse(localStorage.getItem(PASSKEY_VAULT_SECRETS_KEY) || '{}') || {}; }
+      catch (_) { return {}; }
+    }
+
+    function writePasskeyStore(map) {
+      try {
+        if (Object.keys(map).length === 0) localStorage.removeItem(PASSKEY_VAULT_SECRETS_KEY);
+        else localStorage.setItem(PASSKEY_VAULT_SECRETS_KEY, JSON.stringify(map));
+      } catch (_) {}
+    }
+
+    function findKoshPasskey(fileName = '') {
+      const map = readPasskeyStore();
+      const keys = buildVaultPassphraseKeys(fileName);
+      for (const k of keys) {
+        if (map[k]?.credentialIdB64 && map[k]?.ciphertextB64) return { key: k, record: map[k] };
+      }
+      return null;
+    }
+
+    async function derivePrfAesKey(prfBytes) {
+      const hkdfKey = await crypto.subtle.importKey('raw', prfBytes, 'HKDF', false, ['deriveKey']);
+      return crypto.subtle.deriveKey(
+        {
+          name: 'HKDF',
+          hash: 'SHA-256',
+          salt: new TextEncoder().encode('yantra-passkey-vault-prf-v1'),
+          info: new TextEncoder().encode('aes-gcm-passphrase-wrap')
+        },
+        hkdfKey,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt', 'decrypt']
+      );
+    }
+
+    async function saveKoshPassphraseWithPasskey(passphrase, fileName = '') {
+      if (!isPasskeySupported()) return { ok: false, message: 'Passkey unavailable on this origin; OS autofill still works.' };
+      const rpId = window.location.hostname;
+      const prfSalt = crypto.getRandomValues(new Uint8Array(32));
+      const cleanName = String(fileName || 'my-key-vault').trim().replace(/\.yantra-vault$/i, '');
+      const email = state.googleAuth.email || 'admin@yantra';
+      try {
+        const cred = await navigator.credentials.create({
+          publicKey: {
+            challenge: crypto.getRandomValues(new Uint8Array(32)),
+            rp: { name: 'Yantra Key Vault', id: rpId },
+            user: { id: crypto.getRandomValues(new Uint8Array(16)), name: `${email} (${cleanName})`, displayName: `Yantra Vault · ${cleanName}` },
+            pubKeyCredParams: [{ type: 'public-key', alg: -7 }, { type: 'public-key', alg: -257 }],
+            authenticatorSelection: { authenticatorAttachment: 'platform', residentKey: 'preferred', userVerification: 'required' },
+            timeout: 60000,
+            extensions: { prf: { eval: { first: prfSalt } } }
+          }
+        });
+        if (!cred) return { ok: false, message: 'Passkey setup cancelled.' };
+        const ext = cred.getClientExtensionResults?.() || {};
+        let prfOutput = ext.prf?.results?.first;
+        if (!prfOutput && ext.prf?.enabled) {
+          const assertion = await navigator.credentials.get({
+            publicKey: {
+              challenge: crypto.getRandomValues(new Uint8Array(32)),
+              rpId,
+              allowCredentials: [{ type: 'public-key', id: new Uint8Array(cred.rawId) }],
+              userVerification: 'required',
+              timeout: 60000,
+              extensions: { prf: { eval: { first: prfSalt } } }
+            }
+          });
+          prfOutput = assertion?.getClientExtensionResults?.()?.prf?.results?.first;
+        }
+        if (!prfOutput) return { ok: false, message: 'Device passkey did not return PRF key; falling back to OS Password Manager.' };
+        const aesKey = await derivePrfAesKey(prfOutput);
+        const iv = crypto.getRandomValues(new Uint8Array(12));
+        const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, aesKey, new TextEncoder().encode(passphrase));
+        const record = {
+          credentialIdB64: bytesToB64(new Uint8Array(cred.rawId)),
+          prfSaltB64: bytesToB64(prfSalt),
+          ivB64: bytesToB64(iv),
+          ciphertextB64: bytesToB64(new Uint8Array(ct)),
+          updatedAt: new Date().toISOString()
+        };
+        const map = readPasskeyStore();
+        for (const k of buildVaultPassphraseKeys(fileName)) map[k] = record;
+        writePasskeyStore(map);
+        writeSharedVaultPassphrase('', 'none', fileName);
+        return { ok: true, message: 'Passphrase sealed with system Passkey.' };
+      } catch (err) {
+        return { ok: false, message: err?.message || 'Passkey setup cancelled.' };
+      }
+    }
+
+    async function unlockKoshPassphraseWithPasskey(fileName = '') {
+      const found = findKoshPasskey(fileName);
+      if (!found) throw new Error('No system Passkey saved for this vault yet.');
+      const { record } = found;
+      const assertion = await navigator.credentials.get({
+        publicKey: {
+          challenge: crypto.getRandomValues(new Uint8Array(32)),
+          rpId: window.location.hostname,
+          allowCredentials: [{ type: 'public-key', id: b64ToBytes(record.credentialIdB64) }],
+          userVerification: 'required',
+          timeout: 60000,
+          extensions: { prf: { eval: { first: b64ToBytes(record.prfSaltB64) } } }
+        }
+      });
+      const prfOutput = assertion?.getClientExtensionResults?.()?.prf?.results?.first;
+      if (!prfOutput) throw new Error('Passkey verification did not return decryption key.');
+      const aesKey = await derivePrfAesKey(prfOutput);
+      const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64ToBytes(record.ivB64) }, aesKey, b64ToBytes(record.ciphertextB64));
+      return new TextDecoder().decode(pt);
+    }
+
+    function updatePasskeyButtonsUI(fileName = '') {
+      const supported = isPasskeySupported();
+      const hasPk = supported && Boolean(findKoshPasskey(fileName));
+      const cleanName = String(fileName || 'my-key-vault').trim().replace(/\.yantra-vault$/i, '');
+      ['gate', 'modal'].forEach((prefix) => {
+        const pkBtn = $(`btn-${prefix}-passkey-unlock`);
+        if (pkBtn) pkBtn.style.display = hasPk ? 'inline-block' : 'none';
+        const userEl = $(`${prefix}-vault-username`);
+        if (userEl) userEl.value = `yantra-vault · ${cleanName}`;
+        const modeSel = $(`${prefix}-vault-pass-mode`);
+        if (modeSel) {
+          const pkOpt = modeSel.querySelector('option[value="passkey"]');
+          if (pkOpt) pkOpt.disabled = !supported;
+          if (!supported && modeSel.value === 'passkey') modeSel.value = 'session';
+          else if (hasPk) modeSel.value = 'passkey';
+        }
+      });
+    }
+
+    function applySavedPassphraseToInputs(fileName = '') {
+      const saved = readSharedVaultPassphrase(fileName);
+      if (!saved) return;
+      if ($('gate-vault-pass') && !$('gate-vault-pass').value) $('gate-vault-pass').value = saved;
+      if ($('modal-vault-pass') && !$('modal-vault-pass').value) $('modal-vault-pass').value = saved;
+      updatePasskeyButtonsUI(fileName);
+    }
 
     /* ================= SESSIONSTORAGE AUTO-LOCK ENGINE ================= */
     function getSavedIdleMinutes() {
@@ -1439,12 +1535,8 @@
     function recordActivity() {
       if (!state.session || state.session.readOnly) return;
       const now = Date.now();
-      if (now - state.idle.lastActivityAt > 3000) {
-        state.idle.lastActivityAt = now;
-        persistSessionSnapshot();
-      } else {
-        state.idle.lastActivityAt = now;
-      }
+      state.idle.lastActivityAt = now;
+      if (now - state.idle.lastActivityAt <= 3000) persistSessionSnapshot();
       updateAutoLockDisplay();
     }
 
@@ -1475,8 +1567,7 @@
           stopAutoLockMonitor();
           return;
         }
-        const elapsed = Date.now() - state.idle.lastActivityAt;
-        if (elapsed >= state.idle.timeoutMs) {
+        if (Date.now() - state.idle.lastActivityAt >= state.idle.timeoutMs) {
           performLock({ autoLocked: true });
         } else {
           updateAutoLockDisplay();
@@ -1493,7 +1584,7 @@
       if (pill) pill.style.display = 'none';
     }
 
-    function performLock({ autoLocked = false } = {}) {
+    function performLock({ autoLocked = false, logout = false } = {}) {
       stopAutoLockMonitor();
       if (autoLocked && state.dirty) {
         try {
@@ -1507,19 +1598,32 @@
       }
 
       sessionStorage.removeItem(SESSION_STORAGE_KEY);
-      localStorage.removeItem(LEGACY_PERSIST_KEY);
+      // Preserve saved PAT & system Passkey / saved passphrase on Lock & Log Out for easy re-entry
+      const savedPat = getSavedKoshPat();
+      if (savedPat) {
+        $('cfg-save-pat').checked = true;
+        $('cfg-token').value = savedPat;
+      } else {
+        $('cfg-token').value = '';
+      }
+
+      if (logout) {
+        signOutGoogle();
+      } else {
+        state.googleAuth.accessToken = '';
+        state.googleAuth.expiresAt = 0;
+        state.googleAuth.email = '';
+        state.googleAuth.vaultFiles = [];
+      }
 
       state.session = null;
       state.sessionKeys = {};
       state.liveFetchedModels = {};
-      state.googleAuth.accessToken = '';
-      state.googleAuth.expiresAt = 0;
-      state.googleAuth.email = '';
-      state.googleAuth.vaultFiles = [];
 
-      $('cfg-token').value = '';
       $('gate-vault-pass').value = '';
       $('modal-vault-pass').value = '';
+      applySavedPassphraseToInputs();
+
       document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
       $('app-shell').style.display = 'none';
       $('auth-gate').style.display = 'flex';
@@ -1529,7 +1633,12 @@
       const statusEl = $('auth-status');
       if (autoLocked) {
         statusEl.className = 'status-banner info';
-        statusEl.textContent = '🔒 Session auto-locked after inactivity. GitHub PAT, Google OAuth token, and session API keys were cleared from memory.';
+        statusEl.textContent = savedPat
+          ? '🔒 Session auto-locked after inactivity (saved PAT & Passkey preserved for quick re-entry; session keys cleared).'
+          : '🔒 Session auto-locked after inactivity. Session tokens & API keys cleared from memory.';
+      } else if (logout) {
+        statusEl.className = 'status-banner info';
+        statusEl.textContent = '✓ Signed out of Yantra Kosh and Google session. Saved Passkey / PAT preserved for quick re-entry.';
       } else {
         statusEl.className = 'status-banner';
         statusEl.textContent = '';
@@ -1540,10 +1649,7 @@
     function checkDraftRecoveryBanner() {
       const box = $('draft-recovery-banner');
       const raw = sessionStorage.getItem(DRAFT_BACKUP_KEY);
-      if (!raw) {
-        box.style.display = 'none';
-        return;
-      }
+      if (!raw) { box.style.display = 'none'; return; }
       try {
         const parsed = JSON.parse(raw);
         if (parsed && parsed.catalog) {
@@ -1561,9 +1667,7 @@
             };
           }
         }
-      } catch (_) {
-        box.style.display = 'none';
-      }
+      } catch (_) { box.style.display = 'none'; }
     }
 
     ['pointerdown', 'keydown', 'input', 'click', 'scroll'].forEach((evt) => {
@@ -1580,7 +1684,7 @@
       }
     });
 
-    /* ================= YANTRA VAULT CRYPTO (Matches CryptoEngine.ts Bit-for-Bit) ================= */
+    /* ================= YANTRA VAULT CRYPTO ================= */
     function fromBase64Bytes(b64) {
       const bin = atob(b64);
       const out = new Uint8Array(new ArrayBuffer(bin.length));
@@ -1592,21 +1696,13 @@
       const envelope = rawJson && rawJson.salt && rawJson.iv && rawJson.ciphertext
         ? rawJson
         : (rawJson && rawJson.envelope && rawJson.envelope.salt ? rawJson.envelope : null);
-      if (!envelope) {
-        throw new Error('File is not a valid encrypted .yantra-vault envelope.');
-      }
+      if (!envelope) throw new Error('File is not a valid encrypted .yantra-vault envelope.');
       const encoder = new TextEncoder();
       const decoder = new TextDecoder();
       const salt = fromBase64Bytes(envelope.salt);
       const iv = fromBase64Bytes(envelope.iv);
       const ciphertext = fromBase64Bytes(envelope.ciphertext);
-      const keyMaterial = await crypto.subtle.importKey(
-        'raw',
-        encoder.encode(passphrase),
-        'PBKDF2',
-        false,
-        ['deriveKey']
-      );
+      const keyMaterial = await crypto.subtle.importKey('raw', encoder.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
       const key = await crypto.subtle.deriveKey(
         { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
         keyMaterial,
@@ -1614,11 +1710,7 @@
         false,
         ['decrypt']
       );
-      const decrypted = await crypto.subtle.decrypt(
-        { name: 'AES-GCM', iv },
-        key,
-        ciphertext
-      );
+      const decrypted = await crypto.subtle.decrypt({ name: 'AES-GCM', iv }, key, ciphertext);
       return JSON.parse(decoder.decode(decrypted));
     }
 
@@ -1718,6 +1810,8 @@
               const sel = f.id === state.googleAuth.selectedVaultId ? 'selected' : '';
               return `<option value="${escapeHtml(f.id)}" ${sel}>${escapeHtml(f.name)}${dt ? ` · ${escapeHtml(dt)}` : ''}</option>`;
             }).join('');
+            const activeFile = files.find((f) => f.id === state.googleAuth.selectedVaultId) || files[0];
+            if (activeFile) applySavedPassphraseToInputs(activeFile.name);
           }
         }
       });
@@ -1731,9 +1825,7 @@
         if (!r.ok) return '';
         const d = await r.json();
         return d.email || '';
-      } catch (_) {
-        return '';
-      }
+      } catch (_) { return ''; }
     }
 
     async function listCloudVaultFiles(msgEl) {
@@ -1751,9 +1843,7 @@
         throw new Error('Google session expired. Please sign in again.');
       }
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error?.message || `Drive API error (HTTP ${res.status})`);
-      }
+      if (!res.ok) throw new Error(data.error?.message || `Drive API error (HTTP ${res.status})`);
       const files = Array.isArray(data.files) ? data.files : [];
       state.googleAuth.vaultFiles = files;
 
@@ -1889,6 +1979,7 @@
           if (canon === 'github' || canon === 'github-pat' || canon === 'yantra-kosh-pat') {
             if (alsoFillPat) {
               $('cfg-token').value = String(rawKey).trim();
+              syncSavedKoshPat(String(rawKey).trim(), $('cfg-save-pat').checked);
               patLoaded = true;
             }
           } else {
@@ -1897,13 +1988,28 @@
           }
         }
 
+        const chosenFile = (state.googleAuth.vaultFiles || []).find((f) => f.id === fileId);
+        const modeSel = selectEl.id === 'gate-vault-select' ? $('gate-vault-pass-mode') : $('modal-vault-pass-mode');
+        const chosenMode = modeSel ? modeSel.value : 'session';
+        let pkStatusNote = '';
+        if (chosenMode === 'passkey') {
+          if (!findKoshPasskey(chosenFile?.name || '')) {
+            const pkRes = await saveKoshPassphraseWithPasskey(pass, chosenFile?.name || '');
+            pkStatusNote = pkRes.ok ? ' · Passkey enrolled.' : ` · ${pkRes.message}`;
+          } else {
+            pkStatusNote = ' · Passkey ready.';
+          }
+        } else {
+          writeSharedVaultPassphrase(pass, chosenMode, chosenFile?.name || '');
+        }
+        updatePasskeyButtonsUI(chosenFile?.name || '');
+
         state.googleAuth.selectedVaultId = fileId;
         saveLastVaultForEmail(state.googleAuth.email, fileId);
-        passInputEl.value = '';
         updateKeyBadge();
         msgEl.className = 'helper-text ok';
         msgEl.textContent = `✓ Cloud vault decrypted in memory: loaded ${loadedCount} provider key(s)` +
-          (patLoaded ? ' + GitHub PAT auto-filled.' : '.');
+          (patLoaded ? ' + GitHub PAT auto-filled.' : '.') + pkStatusNote;
 
         if ($('app-shell').style.display === 'flex') {
           renderSessionKeysList();
@@ -1915,7 +2021,6 @@
       }
     }
 
-    /* ================= SYNC & DIRTY STATE ================= */
     function setDirty(isDirty) {
       state.dirty = isDirty;
       const pill = $('sync-pill');
@@ -1929,7 +2034,6 @@
       label.textContent = isDirty ? 'Unpublished changes' : 'Synced with GitHub';
     }
 
-    /* ================= SCHEMA V2 NORMALIZATION & VALIDATION ================= */
     function normalizeCatalogV2(raw) {
       const cat = raw && typeof raw === 'object' ? deepClone(raw) : {};
       cat.schemaVersion = cat.schemaVersion || '2.0.0';
@@ -1969,7 +2073,6 @@
     function validateCatalog(catalog) {
       const errors = [];
       const warnings = [];
-
       const catIds = new Set();
       (catalog.categories || []).forEach((c, idx) => {
         if (!c.id || !c.id.trim()) errors.push(`Category #${idx + 1} is missing an id.`);
@@ -1980,12 +2083,10 @@
 
       const provIds = new Set();
       const globalModelIds = new Map();
-
       (catalog.providers || []).forEach((p, pIdx) => {
         if (!p.id || !p.id.trim()) errors.push(`Provider #${pIdx + 1} is missing an id.`);
         else if (provIds.has(p.id)) errors.push(`Duplicate provider id: "${p.id}".`);
         else provIds.add(p.id);
-
         if (!p.name || !p.name.trim()) errors.push(`Provider "${p.id}" is missing a display name.`);
         if (!p.protocol) errors.push(`Provider "${p.id}" is missing a protocol.`);
         if (p.protocol !== 'local' && !p.baseUrl) warnings.push(`Provider "${p.name}" has an empty baseUrl.`);
@@ -1995,22 +2096,14 @@
           if (!f.id || !f.id.trim()) errors.push(`Family #${fIdx + 1} under "${p.name}" is missing an id.`);
           else if (famIds.has(f.id)) errors.push(`Duplicate family id "${f.id}" under "${p.name}".`);
           else famIds.add(f.id);
-
           if (!f.categoryId || !catIds.has(f.categoryId)) {
             errors.push(`Family "${p.name} / ${f.name || f.id}" references unknown categoryId "${f.categoryId || ''}".`);
           }
-
           (f.models || []).forEach((m, mIdx) => {
-            if (!m.id || !m.id.trim()) {
-              errors.push(`Model #${mIdx + 1} in "${p.name} / ${f.name}" is missing an id.`);
-            } else if (globalModelIds.has(m.id)) {
-              errors.push(`Duplicate model id "${m.id}" found in "${p.name}" and "${globalModelIds.get(m.id)}".`);
-            } else {
-              globalModelIds.set(m.id, `${p.name} / ${f.name}`);
-            }
-            if (!m.name || !m.name.trim()) {
-              errors.push(`Model "${m.id}" under "${p.name}" is missing a name.`);
-            }
+            if (!m.id || !m.id.trim()) errors.push(`Model #${mIdx + 1} in "${p.name} / ${f.name}" is missing an id.`);
+            else if (globalModelIds.has(m.id)) errors.push(`Duplicate model id "${m.id}" found in "${p.name}" and "${globalModelIds.get(m.id)}".`);
+            else globalModelIds.set(m.id, `${p.name} / ${f.name}`);
+            if (!m.name || !m.name.trim()) errors.push(`Model "${m.id}" under "${p.name}" is missing a name.`);
           });
         });
       });
@@ -2079,7 +2172,6 @@
       return diffs;
     }
 
-    /* ================= GITHUB API ================= */
     async function ghFetch(url, token, options = {}) {
       const headers = {
         'Accept': 'application/vnd.github+json',
@@ -2123,16 +2215,13 @@
           fileSha = fileData.sha;
           catalog = normalizeCatalogV2(JSON.parse(decodeBase64Utf8(fileData.content)));
         } catch (err) {
-          if (err.status !== 404 && !String(err.message).toLowerCase().includes('not found')) {
-            throw err;
-          }
+          if (err.status !== 404 && !String(err.message).toLowerCase().includes('not found')) throw err;
         }
 
         state.session = { ...session, user: user.login, readOnly: false };
         state.fileSha = fileSha;
         state.baselineCatalog = deepClone(catalog);
 
-        // Offer to restore auto-locked unpublished draft if present in this tab
         let restoredDraft = false;
         const stashedRaw = sessionStorage.getItem(DRAFT_BACKUP_KEY);
         if (stashedRaw) {
@@ -2150,7 +2239,7 @@
         localStorage.setItem(REPO_PREFS_KEY, JSON.stringify({
           owner: session.owner, repo: session.repo, branch: session.branch, path: session.path
         }));
-        localStorage.removeItem(LEGACY_PERSIST_KEY);
+        syncSavedKoshPat(session.token, $('cfg-save-pat').checked);
         setIdleMinutes($('cfg-idle-minutes').value);
         persistSessionSnapshot();
 
@@ -2183,8 +2272,7 @@
           res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}?t=${Date.now()}`, { cache: 'no-store' });
         }
         if (!res.ok) throw new Error(`Could not fetch public ${path} (HTTP ${res.status}).`);
-        const parsed = await res.json();
-        const catalog = normalizeCatalogV2(parsed);
+        const catalog = normalizeCatalogV2(await res.json());
 
         state.session = { owner, repo, branch, path, token: '', user: 'read-only', readOnly: true };
         state.fileSha = null;
@@ -2283,10 +2371,7 @@
       const btn = $('btn-confirm-publish');
       const resBox = $('pub-result-box');
       const val = validateCatalog(state.catalog);
-      if (!val.ok) {
-        toast('Resolve schema validation errors first.');
-        return;
-      }
+      if (!val.ok) { toast('Resolve schema validation errors first.'); return; }
 
       btn.disabled = true;
       btn.textContent = 'Publishing...';
@@ -2356,7 +2441,6 @@
       }
     }
 
-    /* ================= SMART MODEL FINDER, HEURISTICS & AUTOFILL ================= */
     function inferTierFromCandidate(id, name) {
       const s = `${id} ${name}`.toLowerCase();
       if (/\b(local|edge|gguf|ollama)\b/.test(s)) return 'local';
@@ -2369,7 +2453,6 @@
     function inferCapabilitiesFromCandidate(rawId, rawName, rawMeta = {}) {
       const s = `${rawId} ${rawName} ${rawMeta.description || ''}`.toLowerCase();
       const caps = new Set();
-
       const inMods = Array.isArray(rawMeta.inputModalities) ? rawMeta.inputModalities.map((x) => String(x).toLowerCase()) : [];
       const outMods = Array.isArray(rawMeta.outputModalities) ? rawMeta.outputModalities.map((x) => String(x).toLowerCase()) : [];
       const params = Array.isArray(rawMeta.supportedParameters) ? rawMeta.supportedParameters.map((x) => String(x).toLowerCase()) : [];
@@ -2378,23 +2461,11 @@
       if (inMods.includes('audio') || outMods.includes('audio')) caps.add('audio');
       if (outMods.includes('image') || /\b(imagen|dall-e|flux|stable-diffusion|midjourney)\b/.test(s)) caps.add('image_gen');
       if (outMods.includes('video') || /\b(veo|sora|kling|runway)\b/.test(s)) caps.add('video_gen');
-      if (params.includes('reasoning') || params.includes('include_reasoning') || /\b(r1|o1|o3|o4|reason|thinking|qwq|opus|sonnet|pro|carbon|neon|savant|deepseek-v4|kimi-k3|glm-5)\b/.test(s)) {
-        caps.add('reasoning');
-      }
-
-      if (/\b(transcribe|whisper|saaras|dictate|stt|asr)\b/.test(s)) {
-        caps.add('transcription');
-        caps.add('audio');
-      }
-      if (/\b(tts|bulbul|speech-synth|eleven)\b/.test(s)) {
-        caps.add('tts');
-        caps.add('audio');
-      }
+      if (params.includes('reasoning') || params.includes('include_reasoning') || /\b(r1|o1|o3|o4|reason|thinking|qwq|opus|sonnet|pro|carbon|neon|savant|deepseek-v4|kimi-k3|glm-5)\b/.test(s)) caps.add('reasoning');
+      if (/\b(transcribe|whisper|saaras|dictate|stt|asr)\b/.test(s)) { caps.add('transcription'); caps.add('audio'); }
+      if (/\b(tts|bulbul|speech-synth|eleven)\b/.test(s)) { caps.add('tts'); caps.add('audio'); }
       if (/\b(translate|mayura|translation)\b/.test(s)) caps.add('translation');
-      if (/\b(ocr|document-parse|sarvam-vision)\b/.test(s)) {
-        caps.add('ocr');
-        caps.add('vision');
-      }
+      if (/\b(ocr|document-parse|sarvam-vision)\b/.test(s)) { caps.add('ocr'); caps.add('vision'); }
       if (/\b(embed|embedding|rerank)\b/.test(s)) caps.add('embedding');
       if (/\b(guard|safeguard|moderation|shield)\b/.test(s)) caps.add('guardrail');
       if (/\b(prism|snap|decision|clef|triage)\b/.test(s)) caps.add('decision');
@@ -2402,9 +2473,7 @@
 
       const specializedOnly = ['transcription', 'tts', 'embedding', 'guardrail', 'image_gen', 'video_gen', 'ocr', 'timeseries'];
       const hasOnlySpec = specializedOnly.some((k) => caps.has(k)) && !/\b(chat|instruct|sonnet|opus|haiku|gemini-[34]|gpt-[456]|llama|qwen|deepseek|mistral|glm|kimi|grok)\b/.test(s);
-      if (!hasOnlySpec && (caps.size === 0 || inMods.includes('text') || outMods.includes('text'))) {
-        caps.add('chat');
-      }
+      if (!hasOnlySpec && (caps.size === 0 || inMods.includes('text') || outMods.includes('text'))) caps.add('chat');
       return Array.from(caps).filter((c) => KNOWN_CAPABILITIES.includes(c));
     }
 
@@ -2414,12 +2483,8 @@
       let name = String(candidate.name || id).trim();
 
       if (!isOpenRouterTarget && candidate.source === 'openrouter') {
-        // Strip vendor prefix (e.g. anthropic/claude-sonnet-4.5 -> claude-sonnet-4.5) and routing suffixes (:free, :beta)
-        if (id.includes('/')) {
-          id = id.split('/').slice(1).join('/');
-        }
+        if (id.includes('/')) id = id.split('/').slice(1).join('/');
         id = id.replace(/:(free|beta|extended|thinking|nitro|floor)$/i, '');
-        // Strip leading "Vendor: " prefix from OpenRouter display name
         name = name.replace(/^[A-Za-z0-9.\- ]+:\s+/, '').replace(/\s*\(free\)\s*$/i, '').trim();
       }
 
@@ -2429,20 +2494,10 @@
         : inferCapabilitiesFromCandidate(id, name, candidate);
 
       const limits = {};
-      if (candidate.contextLength && Number(candidate.contextLength) > 0) {
-        limits.contextWindow = Number(candidate.contextLength);
-      }
-      if (candidate.maxOutputTokens && Number(candidate.maxOutputTokens) > 0) {
-        limits.maxOutputTokens = Number(candidate.maxOutputTokens);
-      }
+      if (candidate.contextLength && Number(candidate.contextLength) > 0) limits.contextWindow = Number(candidate.contextLength);
+      if (candidate.maxOutputTokens && Number(candidate.maxOutputTokens) > 0) limits.maxOutputTokens = Number(candidate.maxOutputTokens);
 
-      return {
-        id,
-        name: name || id,
-        tier,
-        capabilities,
-        limits: Object.keys(limits).length > 0 ? limits : null
-      };
+      return { id, name: name || id, tier, capabilities, limits: Object.keys(limits).length > 0 ? limits : null };
     }
 
     function scoreFreeTextMatch(candidate, query, targetProviderId = '') {
@@ -2454,18 +2509,11 @@
       const combined = `${idLow} ${nameLow} ${capsLow}`;
 
       let score = 0;
-
-      // Boost provider-live source slightly over OpenRouter fallback
       if (candidate.source === 'provider') score += 28;
-
-      // Boost vendor prefix match when inside a direct provider
       if (targetProviderId && targetProviderId !== 'openrouter') {
         const prefixes = PROVIDER_OR_PREFIXES[targetProviderId] || [`${targetProviderId}/`];
-        if (candidate.source === 'openrouter' && prefixes.some((pf) => idLow.startsWith(pf))) {
-          score += 40;
-        }
+        if (candidate.source === 'openrouter' && prefixes.some((pf) => idLow.startsWith(pf))) score += 40;
       }
-
       if (!q) return score + 1;
 
       if (idLow === q || idLow.endsWith('/' + q)) score += 140;
@@ -2474,8 +2522,7 @@
 
       const tokens = q.split(/[\s/_:.-]+/).filter(Boolean);
       if (tokens.length > 0) {
-        let matched = 0;
-        let descMatched = 0;
+        let matched = 0, descMatched = 0;
         for (const t of tokens) {
           if (combined.includes(t)) matched++;
           else if (descLow.includes(t)) descMatched++;
@@ -2484,7 +2531,6 @@
         if (matched === tokens.length) score += 65 + (matched * 10);
         else score += (matched * 22) + (descMatched * 8);
       }
-
       return score;
     }
 
@@ -2492,33 +2538,28 @@
       if (state.openRouterModels && !force) return state.openRouterModels;
       const res = await fetch(OPENROUTER_PUBLIC_MODELS_URL, { method: 'GET' });
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        throw new Error(data.error?.message || `OpenRouter public catalog error (HTTP ${res.status})`);
-      }
+      if (!res.ok) throw new Error(data.error?.message || `OpenRouter public catalog error (HTTP ${res.status})`);
       const list = Array.isArray(data.data) ? data.data : [];
-      const normalized = list
-        .filter((m) => m && m.id)
-        .map((m) => {
-          const arch = m.architecture || {};
-          const meta = {
-            description: m.description || '',
-            inputModalities: arch.input_modalities || [],
-            outputModalities: arch.output_modalities || [],
-            supportedParameters: m.supported_parameters || []
-          };
-          const caps = inferCapabilitiesFromCandidate(m.id, m.name || m.id, meta);
-          return {
-            id: m.id,
-            rawId: m.id,
-            name: m.name || m.id,
-            source: 'openrouter',
-            contextLength: m.context_length || m.top_provider?.context_length || null,
-            maxOutputTokens: m.top_provider?.max_completion_tokens || null,
-            tier: inferTierFromCandidate(m.id, m.name || m.id),
-            capabilities: caps,
-            description: m.description || ''
-          };
-        });
+      const normalized = list.filter((m) => m && m.id).map((m) => {
+        const arch = m.architecture || {};
+        const meta = {
+          description: m.description || '',
+          inputModalities: arch.input_modalities || [],
+          outputModalities: arch.output_modalities || [],
+          supportedParameters: m.supported_parameters || []
+        };
+        return {
+          id: m.id,
+          rawId: m.id,
+          name: m.name || m.id,
+          source: 'openrouter',
+          contextLength: m.context_length || m.top_provider?.context_length || null,
+          maxOutputTokens: m.top_provider?.max_completion_tokens || null,
+          tier: inferTierFromCandidate(m.id, m.name || m.id),
+          capabilities: inferCapabilitiesFromCandidate(m.id, m.name || m.id, meta),
+          description: m.description || ''
+        };
+      });
       normalized.sort((a, b) => a.id.localeCompare(b.id));
       state.openRouterModels = normalized;
       return normalized;
@@ -2528,17 +2569,14 @@
       const headers = {};
       const key = String(apiKey || '').trim();
       if (!key) return headers;
-
       const proto = provider.protocol;
-      if (proto === 'google-gemini') {
-        headers['x-goog-api-key'] = key;
-      } else if (proto === 'anthropic') {
+      if (proto === 'google-gemini') headers['x-goog-api-key'] = key;
+      else if (proto === 'anthropic') {
         headers['x-api-key'] = key;
         headers['anthropic-version'] = '2023-06-01';
         headers['anthropic-dangerous-direct-browser-access'] = 'true';
-      } else if (proto === 'sarvam') {
-        headers['api-subscription-key'] = key;
-      } else {
+      } else if (proto === 'sarvam') headers['api-subscription-key'] = key;
+      else {
         const hName = (provider.authHeader || 'Authorization').trim();
         const prefix = (provider.authPrefix ?? 'Bearer').trim();
         headers[hName] = prefix ? `${prefix} ${key}` : key;
@@ -2550,41 +2588,25 @@
       if (provider.protocol === 'local') {
         throw new Error('Local / self-hosted providers have no cloud /models endpoint — use OpenRouter Fallback or enter the exact Model ID manually.');
       }
-
-      // OpenRouter /models is publicly readable even without an API key
       if (provider.id === 'openrouter') {
         const orList = await fetchOpenRouterPublicIndex(true);
         const mapped = orList.map((m) => ({ ...m, source: 'provider', providerId: 'openrouter' }));
         state.liveFetchedModels[provider.id] = mapped;
         return mapped;
       }
-
       const key = String(apiKey || '').trim();
-      if (!key) {
-        throw new Error(`No session API key for ${provider.name}. Using OpenRouter public fallback or paste a key / decrypt your Cloud Vault.`);
-      }
+      if (!key) throw new Error(`No session API key for ${provider.name}. Using OpenRouter public fallback or paste a key / decrypt your Cloud Vault.`);
       const base = (provider.baseUrl || '').replace(/\/+$/, '');
       if (!base) throw new Error(`Provider "${provider.name}" has no baseUrl configured.`);
 
       const headers = buildAuthHeaders(provider, key);
-      let url = `${base}/models`;
-      if (provider.protocol === 'sarvam') {
-        const origin = new URL(base).origin;
-        url = `${origin}/v2/models`;
-      }
-
+      const url = provider.protocol === 'sarvam' ? `${new URL(base).origin}/v2/models` : `${base}/models`;
       let res;
-      try {
-        res = await fetch(url, { method: 'GET', headers });
-      } catch (_) {
-        throw new Error(`Browser CORS or network error calling ${url}. Click "OpenRouter Fallback" or enter the exact Model ID below.`);
-      }
+      try { res = await fetch(url, { method: 'GET', headers }); }
+      catch (_) { throw new Error(`Browser CORS or network error calling ${url}. Click "OpenRouter Fallback" or enter the exact Model ID below.`); }
 
       const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        const detail = (data.error && data.error.message) || data.message || `HTTP ${res.status}`;
-        throw new Error(`${provider.name} /models rejected (${detail}).`);
-      }
+      if (!res.ok) throw new Error(`${provider.name} /models rejected (${data.error?.message || data.message || `HTTP ${res.status}`}).`);
 
       const out = [];
       if (provider.protocol === 'google-gemini' && Array.isArray(data.models)) {
@@ -2592,36 +2614,14 @@
           const id = String(m.name || '').replace(/^models\//, '');
           if (id) {
             const nm = m.displayName || id;
-            out.push({
-              id,
-              rawId: id,
-              name: nm,
-              source: 'provider',
-              providerId: provider.id,
-              contextLength: m.inputTokenLimit || null,
-              maxOutputTokens: m.outputTokenLimit || null,
-              tier: inferTierFromCandidate(id, nm),
-              capabilities: inferCapabilitiesFromCandidate(id, nm, { description: m.description || '' }),
-              description: m.description || ''
-            });
+            out.push({ id, rawId: id, name: nm, source: 'provider', providerId: provider.id, contextLength: m.inputTokenLimit || null, maxOutputTokens: m.outputTokenLimit || null, tier: inferTierFromCandidate(id, nm), capabilities: inferCapabilitiesFromCandidate(id, nm, { description: m.description || '' }), description: m.description || '' });
           }
         });
       } else if (Array.isArray(data.data)) {
         data.data.forEach((m) => {
           if (m.id) {
             const nm = m.display_name || m.name || m.id;
-            out.push({
-              id: m.id,
-              rawId: m.id,
-              name: nm,
-              source: 'provider',
-              providerId: provider.id,
-              contextLength: m.context_length || m.context_window || null,
-              maxOutputTokens: m.max_completion_tokens || m.max_tokens || null,
-              tier: inferTierFromCandidate(m.id, nm),
-              capabilities: inferCapabilitiesFromCandidate(m.id, nm, { description: m.description || '' }),
-              description: m.description || ''
-            });
+            out.push({ id: m.id, rawId: m.id, name: nm, source: 'provider', providerId: provider.id, contextLength: m.context_length || m.context_window || null, maxOutputTokens: m.max_completion_tokens || m.max_tokens || null, tier: inferTierFromCandidate(m.id, nm), capabilities: inferCapabilitiesFromCandidate(m.id, nm, { description: m.description || '' }), description: m.description || '' });
           }
         });
       } else if (Array.isArray(data.models)) {
@@ -2629,22 +2629,10 @@
           const id = typeof m === 'string' ? m : (m.id || m.name);
           if (id) {
             const nm = (typeof m === 'object' && (m.display_name || m.name)) || id;
-            out.push({
-              id,
-              rawId: id,
-              name: nm,
-              source: 'provider',
-              providerId: provider.id,
-              contextLength: m.context_length || null,
-              maxOutputTokens: m.max_output_tokens || null,
-              tier: inferTierFromCandidate(id, nm),
-              capabilities: inferCapabilitiesFromCandidate(id, nm),
-              description: ''
-            });
+            out.push({ id, rawId: id, name: nm, source: 'provider', providerId: provider.id, contextLength: m.context_length || null, maxOutputTokens: m.max_output_tokens || null, tier: inferTierFromCandidate(id, nm), capabilities: inferCapabilitiesFromCandidate(id, nm), description: '' });
           }
         });
       }
-
       out.sort((a, b) => a.id.localeCompare(b.id));
       state.liveFetchedModels[provider.id] = out;
       return out;
@@ -2653,11 +2641,8 @@
     async function verifyLiveModelId(provider, modelId, apiKey, familyCaps = []) {
       const id = String(modelId || '').trim();
       if (!id) return { ok: false, kind: 'err', msg: 'Enter an exact Model ID first.' };
-      if (provider.protocol === 'local') {
-        return { ok: true, kind: 'ok', msg: 'Local / self-hosted model — no cloud API ping needed.' };
-      }
+      if (provider.protocol === 'local') return { ok: true, kind: 'ok', msg: 'Local / self-hosted model — no cloud API ping needed.' };
 
-      // OpenRouter can verify against public /models even before key ping
       if (provider.id === 'openrouter' && !String(apiKey || '').trim()) {
         try {
           const orList = await fetchOpenRouterPublicIndex(false);
@@ -2665,20 +2650,15 @@
             return { ok: true, kind: 'ok', msg: `✓ Verified "${id}" in OpenRouter public catalog.` };
           }
           return { ok: false, kind: 'warn', msg: `⚠ "${id}" was not in OpenRouter public /models — paste an OpenRouter key to probe live.` };
-        } catch (err) {
-          return { ok: false, kind: 'warn', msg: err.message };
-        }
+        } catch (err) { return { ok: false, kind: 'warn', msg: err.message }; }
       }
 
       const key = String(apiKey || '').trim();
-      if (!key) {
-        return { ok: false, kind: 'warn', msg: `Provide a session API key for ${provider.name} (or decrypt your Cloud Vault) to run live verification.` };
-      }
+      if (!key) return { ok: false, kind: 'warn', msg: `Provide a session API key for ${provider.name} (or decrypt your Cloud Vault) to run live verification.` };
       const base = (provider.baseUrl || '').replace(/\/+$/, '');
       if (!base) return { ok: false, kind: 'err', msg: 'Provider baseUrl is empty.' };
 
       const headers = buildAuthHeaders(provider, key);
-
       try {
         if (provider.protocol === 'google-gemini') {
           const r = await fetch(`${base}/models/${encodeURIComponent(id)}`, { method: 'GET', headers });
@@ -2687,7 +2667,6 @@
           if (r.status === 404) return { ok: false, kind: 'err', msg: `✕ Model ID "${id}" not found on Google Gemini (HTTP 404).` };
           return { ok: false, kind: 'warn', msg: `⚠ Google returned HTTP ${r.status}.` };
         }
-
         if (provider.protocol === 'anthropic') {
           const r = await fetch(`${base}/models/${encodeURIComponent(id)}`, { method: 'GET', headers });
           if (r.ok) return { ok: true, kind: 'ok', msg: `✓ Verified live on Anthropic (HTTP ${r.status}).` };
@@ -2695,7 +2674,6 @@
           if (r.status === 404) return { ok: false, kind: 'err', msg: `✕ Model ID "${id}" not found on Anthropic (HTTP 404).` };
           return { ok: false, kind: 'warn', msg: `⚠ Anthropic returned HTTP ${r.status}.` };
         }
-
         if (provider.protocol === 'sarvam') {
           const origin = new URL(base).origin;
           const lower = id.toLowerCase();
@@ -2703,28 +2681,20 @@
             const r = await fetch(`${origin}/translate`, {
               method: 'POST',
               headers: { ...headers, 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                input: 'Hello',
-                source_language_code: 'en-IN',
-                target_language_code: 'hi-IN',
-                model: id
-              })
+              body: JSON.stringify({ input: 'Hello', source_language_code: 'en-IN', target_language_code: 'hi-IN', model: id })
             });
             if (r.ok) return { ok: true, kind: 'ok', msg: `✓ Verified live via Sarvam /translate (HTTP ${r.status}).` };
             if (r.status === 401 || r.status === 403) return { ok: false, kind: 'err', msg: `✕ Sarvam auth failed (HTTP ${r.status}).` };
             const d = await r.json().catch(() => ({}));
             return { ok: false, kind: 'err', msg: `✕ Sarvam rejected "${id}" (HTTP ${r.status}: ${d.error?.message || d.message || 'error'}).` };
           }
-
           if (lower.startsWith('dictate')) {
             return { ok: true, kind: 'ok', msg: `✓ Sarvam Dictate alias "${id}" targets POST /v2/dictate (audio multipart endpoint — verified in Saar runtime).` };
           }
-
           const listRes = await fetch(`${origin}/v2/models`, { method: 'GET', headers });
           if (listRes.ok) {
             const d = await listRes.json().catch(() => ({}));
-            const ids = (d.data || []).map((x) => x.id);
-            if (ids.includes(id)) return { ok: true, kind: 'ok', msg: `✓ Verified in Sarvam /v2/models registry.` };
+            if ((d.data || []).map((x) => x.id).includes(id)) return { ok: true, kind: 'ok', msg: `✓ Verified in Sarvam /v2/models registry.` };
           }
           if (familyCaps.includes('chat') || familyCaps.includes('reasoning')) {
             const cr = await fetch(`${origin}/v1/chat/completions`, {
@@ -2738,29 +2708,22 @@
           return { ok: true, kind: 'warn', msg: `⚠ Sarvam key accepted, but "${id}" uses an audio/specialized endpoint — verify in Saar runtime.` };
         }
 
-        // OpenAI-compatible & OpenRouter
         const getRes = await fetch(`${base}/models/${encodeURIComponent(id)}`, { method: 'GET', headers });
-        if (getRes.ok) {
-          return { ok: true, kind: 'ok', msg: `✓ Verified live via GET /models/${id} (HTTP ${getRes.status}).` };
-        }
-        if (getRes.status === 401 || getRes.status === 403) {
-          return { ok: false, kind: 'err', msg: `✕ Auth failed on ${provider.name} (HTTP ${getRes.status}).` };
-        }
+        if (getRes.ok) return { ok: true, kind: 'ok', msg: `✓ Verified live via GET /models/${id} (HTTP ${getRes.status}).` };
+        if (getRes.status === 401 || getRes.status === 403) return { ok: false, kind: 'err', msg: `✕ Auth failed on ${provider.name} (HTTP ${getRes.status}).` };
 
         const listRes = await fetch(`${base}/models`, { method: 'GET', headers });
         if (listRes.ok) {
           const ld = await listRes.json().catch(() => ({}));
-          const found = (ld.data || []).some((m) => m.id === id);
-          if (found) return { ok: true, kind: 'ok', msg: `✓ Found "${id}" in ${provider.name} live /models list.` };
+          if ((ld.data || []).some((m) => m.id === id)) return { ok: true, kind: 'ok', msg: `✓ Found "${id}" in ${provider.name} live /models list.` };
         }
 
         const isChatLike = familyCaps.length === 0 || familyCaps.some((c) => ['chat', 'reasoning', 'translation', 'decision'].includes(c));
         if (isChatLike) {
-          const body = { model: id, messages: [{ role: 'user', content: 'ping' }], max_tokens: 1 };
           const postRes = await fetch(`${base}/chat/completions`, {
             method: 'POST',
             headers: { ...headers, 'Content-Type': 'application/json' },
-            body: JSON.stringify(body)
+            body: JSON.stringify({ model: id, messages: [{ role: 'user', content: 'ping' }], max_tokens: 1 })
           });
           if (postRes.ok) {
             const pd = await postRes.json().catch(() => ({}));
@@ -2768,54 +2731,30 @@
             return { ok: true, kind: 'ok', msg: `✓ Verified live via POST /chat/completions${resolved} (HTTP ${postRes.status}).` };
           }
           const pd = await postRes.json().catch(() => ({}));
-          const errMsg = pd.error?.message || pd.message || `HTTP ${postRes.status}`;
-          return { ok: false, kind: 'err', msg: `✕ ${provider.name} rejected "${id}" (${errMsg}).` };
+          return { ok: false, kind: 'err', msg: `✕ ${provider.name} rejected "${id}" (${pd.error?.message || pd.message || `HTTP ${postRes.status}`}).` };
         }
-
         return { ok: false, kind: 'err', msg: `✕ Model "${id}" not found on ${provider.name} (HTTP ${getRes.status}).` };
       } catch (_) {
-        return {
-          ok: false,
-          kind: 'warn',
-          msg: `⚠ Browser CORS blocked direct probe to ${provider.name}. Exact ID "${id}" can still be saved and verified inside Saar APK.`
-        };
+        return { ok: false, kind: 'warn', msg: `⚠ Browser CORS blocked direct probe to ${provider.name}. Exact ID "${id}" can still be saved and verified inside Saar APK.` };
       }
     }
 
-    /* ================= COUNTERS & RENDERING ================= */
-    function countTotalFamilies() {
-      return state.catalog.providers.reduce((s, p) => s + (p.families?.length || 0), 0);
-    }
+    function countTotalFamilies() { return state.catalog.providers.reduce((s, p) => s + (p.families?.length || 0), 0); }
+    function countTotalModels() { return state.catalog.providers.reduce((s, p) => s + (p.families || []).reduce((fs, f) => fs + (f.models?.length || 0), 0), 0); }
+    function getCategoryLabel(catId) { const c = state.catalog.categories.find((x) => x.id === catId); return c ? c.label : (catId || 'Uncategorized'); }
 
-    function countTotalModels() {
-      return state.catalog.providers.reduce(
-        (s, p) => s + (p.families || []).reduce((fs, f) => fs + (f.models?.length || 0), 0),
-        0
-      );
-    }
-
-    function getCategoryLabel(catId) {
-      const c = state.catalog.categories.find((x) => x.id === catId);
-      return c ? c.label : (catId || 'Uncategorized');
-    }
-
-    function renderAll() {
-      renderTabs();
-      renderMain();
-    }
+    function renderAll() { renderTabs(); renderMain(); }
 
     function renderTabs() {
       const bar = $('tab-bar');
       bar.innerHTML = '';
       const val = validateCatalog(state.catalog);
       const diffs = computeCatalogDiff(state.baselineCatalog, state.catalog);
-
       const tabs = [
         { id: 'providers', label: 'Providers & Models', count: `${state.catalog.providers.length} / ${countTotalModels()}` },
         { id: 'categories', label: 'Categories', count: String(state.catalog.categories.length) },
         { id: 'review', label: 'Validation & Diff', count: !val.ok ? `${val.errors.length} err` : `${diffs.length} chg` }
       ];
-
       tabs.forEach((t) => {
         const btn = document.createElement('button');
         btn.className = 'tab' + (state.activeTab === t.id ? ' active' : '');
@@ -2836,44 +2775,32 @@
       const q = state.searchQuery.trim().toLowerCase();
       const catFilter = state.categoryFilter;
       const actFilter = state.activeFilter;
-
       const filteredProviders = [];
+
       state.catalog.providers.forEach((p) => {
         const provMatchesText = !q || p.name.toLowerCase().includes(q) || p.id.toLowerCase().includes(q) || (p.baseUrl || '').toLowerCase().includes(q);
         const matchingFamilies = [];
-
         (p.families || []).forEach((f) => {
           if (catFilter && f.categoryId !== catFilter) return;
           const famMatchesText = !q || provMatchesText || f.name.toLowerCase().includes(q) || f.id.toLowerCase().includes(q) || getCategoryLabel(f.categoryId).toLowerCase().includes(q) || (f.capabilities || []).some((c) => c.toLowerCase().includes(q));
-
           const matchingModels = (f.models || []).filter((m) => {
             const isAct = m.active !== false;
             if (actFilter === 'active' && !isAct) return false;
             if (actFilter === 'inactive' && isAct) return false;
             if (!q || famMatchesText) return true;
             const caps = (m.capabilities || f.capabilities || []).join(' ').toLowerCase();
-            return (
-              m.id.toLowerCase().includes(q) ||
-              (m.name || '').toLowerCase().includes(q) ||
-              (m.tier || '').toLowerCase().includes(q) ||
-              caps.includes(q)
-            );
+            return m.id.toLowerCase().includes(q) || (m.name || '').toLowerCase().includes(q) || (m.tier || '').toLowerCase().includes(q) || caps.includes(q);
           });
-
           if (matchingModels.length > 0 || (!q && !catFilter && actFilter === 'all') || (famMatchesText && actFilter === 'all' && (f.models || []).length === 0)) {
             matchingFamilies.push({ family: f, models: matchingModels });
           }
         });
-
         if (matchingFamilies.length > 0 || (!q && !catFilter && actFilter === 'all') || (provMatchesText && !catFilter && actFilter === 'all' && (p.families || []).length === 0)) {
           filteredProviders.push({ provider: p, families: matchingFamilies });
         }
       });
 
-      const catOptions = state.catalog.categories
-        .map((c) => `<option value="${escapeHtml(c.id)}" ${catFilter === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`)
-        .join('');
-
+      const catOptions = state.catalog.categories.map((c) => `<option value="${escapeHtml(c.id)}" ${catFilter === c.id ? 'selected' : ''}>${escapeHtml(c.label)}</option>`).join('');
       let html = `
         <div class="toolbar">
           <div>
@@ -2887,13 +2814,9 @@
             <button id="btn-add-provider" class="btn-primary">+ Add Provider</button>
           </div>
         </div>
-
         <div class="filter-strip">
           <input id="inp-search" type="text" value="${escapeHtml(state.searchQuery)}" placeholder="Search providers, families, exact model IDs, or capabilities..." />
-          <select id="sel-cat-filter">
-            <option value="">All Categories (${state.catalog.categories.length})</option>
-            ${catOptions}
-          </select>
+          <select id="sel-cat-filter"><option value="">All Categories (${state.catalog.categories.length})</option>${catOptions}</select>
           <select id="sel-act-filter">
             <option value="all" ${actFilter === 'all' ? 'selected' : ''}>All Statuses</option>
             <option value="active" ${actFilter === 'active' ? 'selected' : ''}>Active Only</option>
@@ -2904,12 +2827,7 @@
       `;
 
       if (filteredProviders.length === 0) {
-        html += `
-          <div class="empty-state">
-            <h3>No Matching Providers or Models</h3>
-            <p>Adjust your search filters or register a new provider.</p>
-          </div>
-        `;
+        html += `<div class="empty-state"><h3>No Matching Providers or Models</h3><p>Adjust your search filters or register a new provider.</p></div>`;
         container.innerHTML = html;
         bindFilterEvents();
         $('btn-add-provider').onclick = () => openProviderModal();
@@ -2932,9 +2850,7 @@
                   <span class="provider-name">${escapeHtml(p.name)}</span>
                   <span class="tag">${escapeHtml(p.id)}</span>
                   <span class="tag">${escapeHtml(p.protocol)}</span>
-                  <span class="tag ${hasKey ? 'tag-key-ok' : 'tag-key-none'}">
-                    ${p.protocol === 'local' ? '● LOCAL' : hasKey ? '● SESSION KEY' : '○ NO KEY'}
-                  </span>
+                  <span class="tag ${hasKey ? 'tag-key-ok' : 'tag-key-none'}">${p.protocol === 'local' ? '● LOCAL' : hasKey ? '● SESSION KEY' : '○ NO KEY'}</span>
                   <span class="mono" style="color:var(--ink-muted);">${pModelTotal} model(s)</span>
                 </div>
                 <div class="provider-meta">
@@ -2974,11 +2890,8 @@
                   <div class="model-list">
                     ${models.length === 0 ? `<p class="helper-text" style="padding:8px 0;">No models in this family.</p>` : models.map((m) => {
                       const isAct = m.active !== false;
-                      const verKey = `${p.id}::${m.id}`;
-                      const ver = state.verifiedModels[verKey];
-                      const limitsText = m.limits && Object.keys(m.limits).length > 0
-                        ? Object.entries(m.limits).map(([k, v]) => `${k}: ${v}`).join(', ')
-                        : '';
+                      const ver = state.verifiedModels[`${p.id}::${m.id}`];
+                      const limitsText = m.limits && Object.keys(m.limits).length > 0 ? Object.entries(m.limits).map(([k, v]) => `${k}: ${v}`).join(', ') : '';
                       return `
                         <div class="model-row ${isAct ? '' : 'is-inactive'}">
                           <div class="model-info">
@@ -2989,17 +2902,10 @@
                               ${limitsText ? `<span class="tag tag-limits">${escapeHtml(limitsText)}</span>` : ''}
                               ${ver ? `<span class="tag ${ver.ok ? 'tag-key-ok' : ''}" style="${ver.ok ? '' : 'color:var(--danger);'}">${ver.ok ? '✓ VERIFIED' : '⚠ CHECK'}</span>` : ''}
                             </div>
-                            ${Array.isArray(m.capabilities) && m.capabilities.length > 0 ? `
-                              <div style="display:flex; gap:5px; flex-wrap:wrap;">
-                                <span class="mono" style="color:var(--ink-muted);">override:</span>
-                                ${m.capabilities.map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join('')}
-                              </div>
-                            ` : ''}
+                            ${Array.isArray(m.capabilities) && m.capabilities.length > 0 ? `<div style="display:flex; gap:5px; flex-wrap:wrap;"><span class="mono" style="color:var(--ink-muted);">override:</span>${m.capabilities.map((c) => `<span class="tag">${escapeHtml(c)}</span>`).join('')}</div>` : ''}
                           </div>
                           <div class="provider-actions">
-                            <button class="active-toggle ${isAct ? 'on' : 'off'}" data-toggle-active="${escapeHtml(p.id)}::${escapeHtml(f.id)}::${escapeHtml(m.id)}" title="Toggle active state">
-                              ${isAct ? '● ACTIVE' : '○ INACTIVE'}
-                            </button>
+                            <button class="active-toggle ${isAct ? 'on' : 'off'}" data-toggle-active="${escapeHtml(p.id)}::${escapeHtml(f.id)}::${escapeHtml(m.id)}">${isAct ? '● ACTIVE' : '○ INACTIVE'}</button>
                             ${p.protocol !== 'local' ? `<button class="btn-xs" data-quick-verify="${escapeHtml(p.id)}::${escapeHtml(f.id)}::${escapeHtml(m.id)}">Verify</button>` : ''}
                             <button class="btn-xs" data-edit-model="${escapeHtml(p.id)}::${escapeHtml(f.id)}::${escapeHtml(m.id)}">Edit</button>
                             <button class="btn-xs btn-danger" data-del-model="${escapeHtml(p.id)}::${escapeHtml(f.id)}::${escapeHtml(m.id)}">Remove</button>
@@ -3023,16 +2929,8 @@
 
       $('btn-add-provider').onclick = () => openProviderModal();
       $('btn-open-smart-global').onclick = () => openGlobalSmartFinder();
-      container.querySelectorAll('[data-toggle-prov]').forEach((b) => {
-        b.onclick = () => {
-          const id = b.dataset.toggleProv;
-          state.collapsedProviders[id] = !state.collapsedProviders[id];
-          renderMain();
-        };
-      });
-      container.querySelectorAll('[data-edit-provider]').forEach((b) => {
-        b.onclick = () => openProviderModal(b.dataset.editProvider);
-      });
+      container.querySelectorAll('[data-toggle-prov]').forEach((b) => { b.onclick = () => { state.collapsedProviders[b.dataset.toggleProv] = !state.collapsedProviders[b.dataset.toggleProv]; renderMain(); }; });
+      container.querySelectorAll('[data-edit-provider]').forEach((b) => { b.onclick = () => openProviderModal(b.dataset.editProvider); });
       container.querySelectorAll('[data-del-provider]').forEach((b) => {
         b.onclick = () => {
           const p = state.catalog.providers.find((x) => x.id === b.dataset.delProvider);
@@ -3042,13 +2940,8 @@
           renderAll();
         };
       });
-      container.querySelectorAll('[data-add-family]').forEach((b) => {
-        b.onclick = () => openFamilyModal(b.dataset.addFamily);
-      });
-      container.querySelectorAll('[data-edit-family]').forEach((b) => {
-        const [pid, fid] = b.dataset.editFamily.split('::');
-        b.onclick = () => openFamilyModal(pid, fid);
-      });
+      container.querySelectorAll('[data-add-family]').forEach((b) => { b.onclick = () => openFamilyModal(b.dataset.addFamily); });
+      container.querySelectorAll('[data-edit-family]').forEach((b) => { const [pid, fid] = b.dataset.editFamily.split('::'); b.onclick = () => openFamilyModal(pid, fid); });
       container.querySelectorAll('[data-del-family]').forEach((b) => {
         const [pid, fid] = b.dataset.delFamily.split('::');
         b.onclick = () => {
@@ -3060,14 +2953,8 @@
           renderAll();
         };
       });
-      container.querySelectorAll('[data-add-model]').forEach((b) => {
-        const [pid, fid] = b.dataset.addModel.split('::');
-        b.onclick = () => openModelModal(pid, fid);
-      });
-      container.querySelectorAll('[data-edit-model]').forEach((b) => {
-        const [pid, fid, mid] = b.dataset.editModel.split('::');
-        b.onclick = () => openModelModal(pid, fid, mid);
-      });
+      container.querySelectorAll('[data-add-model]').forEach((b) => { const [pid, fid] = b.dataset.addModel.split('::'); b.onclick = () => openModelModal(pid, fid); });
+      container.querySelectorAll('[data-edit-model]').forEach((b) => { const [pid, fid, mid] = b.dataset.editModel.split('::'); b.onclick = () => openModelModal(pid, fid, mid); });
       container.querySelectorAll('[data-toggle-active]').forEach((b) => {
         const [pid, fid, mid] = b.dataset.toggleActive.split('::');
         b.onclick = () => {
@@ -3104,8 +2991,7 @@
             openSessionKeysModal(p.id);
             return;
           }
-          b.disabled = true;
-          b.textContent = '...';
+          b.disabled = true; b.textContent = '...';
           const res = await verifyLiveModelId(p, m.id, key, m.capabilities || f.capabilities || []);
           state.verifiedModels[`${p.id}::${m.id}`] = res;
           toast(res.msg);
@@ -3122,10 +3008,7 @@
           const pos = e.target.selectionStart;
           renderMain();
           const refreshed = $('inp-search');
-          if (refreshed) {
-            refreshed.focus();
-            refreshed.setSelectionRange(pos, pos);
-          }
+          if (refreshed) { refreshed.focus(); refreshed.setSelectionRange(pos, pos); }
         };
       }
       const selCat = $('sel-cat-filter');
@@ -3134,12 +3017,7 @@
       if (selAct) selAct.onchange = (e) => { state.activeFilter = e.target.value; renderMain(); };
       const btnReset = $('btn-clear-filters');
       if (btnReset) {
-        btnReset.onclick = () => {
-          state.searchQuery = '';
-          state.categoryFilter = '';
-          state.activeFilter = 'all';
-          renderMain();
-        };
+        btnReset.onclick = () => { state.searchQuery = ''; state.categoryFilter = ''; state.activeFilter = 'all'; renderMain(); };
       }
     }
 
@@ -3160,13 +3038,10 @@
             <h2>Catalog Categories (${state.catalog.categories.length})</h2>
             <p class="helper-text" style="margin-top:2px;">Categories organize model families across Saar, Shvaas, Sutramandal, and Medhava.</p>
           </div>
-          <div class="toolbar-actions">
-            <button id="btn-add-category" class="btn-primary">+ Add Category</button>
-          </div>
+          <div class="toolbar-actions"><button id="btn-add-category" class="btn-primary">+ Add Category</button></div>
         </div>
         <div class="cat-list">
       `;
-
       state.catalog.categories.forEach((c, idx) => {
         const use = usageCount.get(c.id) || { families: 0, models: 0 };
         html += `
@@ -3180,55 +3055,31 @@
               <div class="helper-text" style="margin-top:2px;">${escapeHtml(c.description || '')}</div>
             </div>
             <div class="provider-actions">
-              <button class="btn-xs" data-cat-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Move up">↑</button>
-              <button class="btn-xs" data-cat-down="${idx}" ${idx === state.catalog.categories.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
+              <button class="btn-xs" data-cat-up="${idx}" ${idx === 0 ? 'disabled' : ''}>↑</button>
+              <button class="btn-xs" data-cat-down="${idx}" ${idx === state.catalog.categories.length - 1 ? 'disabled' : ''}>↓</button>
               <button class="btn-xs" data-edit-cat="${escapeHtml(c.id)}">Edit</button>
               <button class="btn-xs btn-danger" data-del-cat="${escapeHtml(c.id)}">Delete</button>
             </div>
           </div>
         `;
       });
-
       html += `</div>`;
       container.innerHTML = html;
 
       $('btn-add-category').onclick = () => openCategoryModal();
       container.querySelectorAll('[data-cat-up]').forEach((b) => {
-        b.onclick = () => {
-          const i = Number(b.dataset.catUp);
-          if (i <= 0) return;
-          const arr = state.catalog.categories;
-          [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]];
-          setDirty(true);
-          renderAll();
-        };
+        b.onclick = () => { const i = Number(b.dataset.catUp); if (i <= 0) return; const arr = state.catalog.categories; [arr[i - 1], arr[i]] = [arr[i], arr[i - 1]]; setDirty(true); renderAll(); };
       });
       container.querySelectorAll('[data-cat-down]').forEach((b) => {
-        b.onclick = () => {
-          const i = Number(b.dataset.catDown);
-          const arr = state.catalog.categories;
-          if (i >= arr.length - 1) return;
-          [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]];
-          setDirty(true);
-          renderAll();
-        };
+        b.onclick = () => { const i = Number(b.dataset.catDown); const arr = state.catalog.categories; if (i >= arr.length - 1) return; [arr[i], arr[i + 1]] = [arr[i + 1], arr[i]]; setDirty(true); renderAll(); };
       });
-      container.querySelectorAll('[data-edit-cat]').forEach((b) => {
-        b.onclick = () => openCategoryModal(b.dataset.editCat);
-      });
+      container.querySelectorAll('[data-edit-cat]').forEach((b) => { b.onclick = () => openCategoryModal(b.dataset.editCat); });
       container.querySelectorAll('[data-del-cat]').forEach((b) => {
         b.onclick = () => {
           const cid = b.dataset.delCat;
           const refs = [];
-          state.catalog.providers.forEach((p) => {
-            (p.families || []).forEach((f) => {
-              if (f.categoryId === cid) refs.push(`${p.name} / ${f.name}`);
-            });
-          });
-          if (refs.length > 0) {
-            toast(`Cannot delete "${cid}": still used by ${refs.slice(0, 3).join(', ')}${refs.length > 3 ? '...' : ''}`);
-            return;
-          }
+          state.catalog.providers.forEach((p) => (p.families || []).forEach((f) => { if (f.categoryId === cid) refs.push(`${p.name} / ${f.name}`); }));
+          if (refs.length > 0) { toast(`Cannot delete "${cid}": still used by ${refs.slice(0, 3).join(', ')}${refs.length > 3 ? '...' : ''}`); return; }
           if (!confirm(`Delete category "${cid}"?`)) return;
           state.catalog.categories = state.catalog.categories.filter((c) => c.id !== cid);
           setDirty(true);
@@ -3252,27 +3103,13 @@
             <button id="btn-rev-publish" class="btn-sage btn-sm" ${!val.ok || state.session.readOnly ? 'disabled' : ''}>Publish to GitHub</button>
           </div>
         </div>
-
         <div class="panel-card">
           <h3 style="font-size:20px; margin-bottom:8px;">Schema Integrity</h3>
-          ${val.ok ? `
-            <div class="status-banner success" style="display:block; margin-bottom:0;">
-              ✓ All ${state.catalog.categories.length} categories, ${state.catalog.providers.length} providers, ${countTotalFamilies()} families, and ${countTotalModels()} models passed Schema v2.0 checks.
-            </div>
-          ` : `
-            <div class="status-banner error" style="display:block; margin-bottom:0;">
-              <strong>${val.errors.length} validation error(s):</strong>
-              <ul style="margin:6px 0 0 18px;">${val.errors.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul>
-            </div>
-          `}
-          ${val.warnings.length > 0 ? `
-            <div class="status-banner info" style="display:block; margin-top:10px; margin-bottom:0;">
-              <strong>Warnings:</strong>
-              <ul style="margin:4px 0 0 18px;">${val.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul>
-            </div>
-          ` : ''}
+          ${val.ok
+            ? `<div class="status-banner success" style="display:block; margin-bottom:0;">✓ All ${state.catalog.categories.length} categories, ${state.catalog.providers.length} providers, ${countTotalFamilies()} families, and ${countTotalModels()} models passed Schema v2.0 checks.</div>`
+            : `<div class="status-banner error" style="display:block; margin-bottom:0;"><strong>${val.errors.length} validation error(s):</strong><ul style="margin:6px 0 0 18px;">${val.errors.map((e) => `<li>${escapeHtml(e)}</li>`).join('')}</ul></div>`}
+          ${val.warnings.length > 0 ? `<div class="status-banner info" style="display:block; margin-top:10px; margin-bottom:0;"><strong>Warnings:</strong><ul style="margin:4px 0 0 18px;">${val.warnings.map((w) => `<li>${escapeHtml(w)}</li>`).join('')}</ul></div>` : ''}
         </div>
-
         <div class="panel-card">
           <h3 style="font-size:20px; margin-bottom:8px;">Changes vs. GitHub Baseline (${diffs.length})</h3>
           ${diffs.length === 0 ? `<p class="helper-text">No unpublished changes.</p>` : diffs.map((d) => `<div class="diff-item diff-${d.kind}">${escapeHtml(d.text)}</div>`).join('')}
@@ -3283,14 +3120,9 @@
       $('btn-rev-publish').onclick = openPublishModal;
     }
 
-    /* ================= MODAL OPENERS & SAVERS ================= */
     function renderCapCheckboxes(containerId, selectedCaps = []) {
-      const box = $(containerId);
-      box.innerHTML = KNOWN_CAPABILITIES.map((c) => `
-        <label class="check-chip">
-          <input type="checkbox" value="${escapeHtml(c)}" ${selectedCaps.includes(c) ? 'checked' : ''} />
-          ${escapeHtml(c)}
-        </label>
+      $(containerId).innerHTML = KNOWN_CAPABILITIES.map((c) => `
+        <label class="check-chip"><input type="checkbox" value="${escapeHtml(c)}" ${selectedCaps.includes(c) ? 'checked' : ''} />${escapeHtml(c)}</label>
       `).join('');
     }
 
@@ -3301,6 +3133,7 @@
       $('session-key-value').value = '';
       $('modal-vault-msg').textContent = '';
       syncGoogleVaultUI();
+      applySavedPassphraseToInputs();
       renderSessionKeysList();
       openModal('modal-keys');
     }
@@ -3322,11 +3155,7 @@
         `;
       }).join('');
       box.querySelectorAll('[data-remove-skey]').forEach((b) => {
-        b.onclick = () => {
-          setSessionKey(b.dataset.removeSkey, '');
-          renderSessionKeysList();
-          renderAll();
-        };
+        b.onclick = () => { setSessionKey(b.dataset.removeSkey, ''); renderSessionKeysList(); renderAll(); };
       });
     }
 
@@ -3346,23 +3175,13 @@
       const id = ($('cat-id').value.trim() || slugify(label));
       const description = $('cat-desc').value.trim();
       if (!id || !label) { toast('Category ID and Label are required.'); return; }
-
-      const conflict = state.catalog.categories.find((c) => c.id === id && c.id !== editId);
-      if (conflict) { toast(`Category ID "${id}" already exists.`); return; }
+      if (state.catalog.categories.find((c) => c.id === id && c.id !== editId)) { toast(`Category ID "${id}" already exists.`); return; }
 
       if (editId) {
         const target = state.catalog.categories.find((c) => c.id === editId);
         if (target) {
-          target.id = id;
-          target.label = label;
-          target.description = description;
-          if (editId !== id) {
-            state.catalog.providers.forEach((p) => {
-              (p.families || []).forEach((f) => {
-                if (f.categoryId === editId) f.categoryId = id;
-              });
-            });
-          }
+          target.id = id; target.label = label; target.description = description;
+          if (editId !== id) state.catalog.providers.forEach((p) => (p.families || []).forEach((f) => { if (f.categoryId === editId) f.categoryId = id; }));
         }
       } else {
         state.catalog.categories.push({ id, label, description });
@@ -3388,23 +3207,11 @@
     $('prov-protocol').addEventListener('change', (e) => {
       if ($('prov-edit-id').value) return;
       const proto = e.target.value;
-      if (proto === 'google-gemini') {
-        $('prov-auth-header').value = 'x-goog-api-key';
-        $('prov-auth-prefix').value = '';
-      } else if (proto === 'anthropic') {
-        $('prov-auth-header').value = 'x-api-key';
-        $('prov-auth-prefix').value = '';
-      } else if (proto === 'sarvam') {
-        $('prov-auth-header').value = 'api-subscription-key';
-        $('prov-auth-prefix').value = '';
-      } else if (proto === 'local') {
-        $('prov-auth-header').value = '';
-        $('prov-auth-prefix').value = '';
-        $('prov-url').value = '';
-      } else {
-        $('prov-auth-header').value = 'Authorization';
-        $('prov-auth-prefix').value = 'Bearer';
-      }
+      if (proto === 'google-gemini') { $('prov-auth-header').value = 'x-goog-api-key'; $('prov-auth-prefix').value = ''; }
+      else if (proto === 'anthropic') { $('prov-auth-header').value = 'x-api-key'; $('prov-auth-prefix').value = ''; }
+      else if (proto === 'sarvam') { $('prov-auth-header').value = 'api-subscription-key'; $('prov-auth-prefix').value = ''; }
+      else if (proto === 'local') { $('prov-auth-header').value = ''; $('prov-auth-prefix').value = ''; $('prov-url').value = ''; }
+      else { $('prov-auth-header').value = 'Authorization'; $('prov-auth-prefix').value = 'Bearer'; }
     });
 
     $('btn-save-provider').addEventListener('click', () => {
@@ -3415,10 +3222,8 @@
       const baseUrl = $('prov-url').value.trim();
       const authHeader = $('prov-auth-header').value.trim();
       const authPrefix = $('prov-auth-prefix').value.trim();
-
       if (!id || !name) { toast('Provider ID and Name are required.'); return; }
-      const conflict = state.catalog.providers.find((p) => p.id === id && p.id !== editId);
-      if (conflict) { toast(`Provider ID "${id}" already exists.`); return; }
+      if (state.catalog.providers.find((p) => p.id === id && p.id !== editId)) { toast(`Provider ID "${id}" already exists.`); return; }
 
       if (editId) {
         const target = state.catalog.providers.find((p) => p.id === editId);
@@ -3435,21 +3240,15 @@
       const prov = state.catalog.providers.find((p) => p.id === providerId);
       if (!prov) return;
       const existing = editFamilyId ? (prov.families || []).find((f) => f.id === editFamilyId) : null;
-
       $('family-modal-title').textContent = existing ? `Edit Family · ${prov.name}` : `Add Family · ${prov.name}`;
       $('fam-provider-id').value = providerId;
       $('fam-edit-id').value = existing ? existing.id : '';
       $('fam-id').value = existing ? existing.id : '';
       $('fam-name').value = existing ? existing.name : '';
-
-      $('fam-category').innerHTML = state.catalog.categories
-        .map((c) => `<option value="${escapeHtml(c.id)}" ${existing && existing.categoryId === c.id ? 'selected' : ''}>${escapeHtml(c.label)} (${escapeHtml(c.id)})</option>`)
-        .join('');
-
+      $('fam-category').innerHTML = state.catalog.categories.map((c) => `<option value="${escapeHtml(c.id)}" ${existing && existing.categoryId === c.id ? 'selected' : ''}>${escapeHtml(c.label)} (${escapeHtml(c.id)})</option>`).join('');
       const caps = existing ? (existing.capabilities || []) : ['chat'];
       renderCapCheckboxes('fam-caps', caps);
-      const extras = caps.filter((c) => !KNOWN_CAPABILITIES.includes(c));
-      $('fam-custom-caps').value = extras.join(', ');
+      $('fam-custom-caps').value = caps.filter((c) => !KNOWN_CAPABILITIES.includes(c)).join(', ');
       openModal('modal-family');
     }
 
@@ -3458,21 +3257,14 @@
       const editId = $('fam-edit-id').value;
       const prov = state.catalog.providers.find((p) => p.id === pid);
       if (!prov) return;
-
       const name = $('fam-name').value.trim();
       const id = ($('fam-id').value.trim() || slugify(name));
       const categoryId = $('fam-category').value;
       if (!id || !name || !categoryId) { toast('Family ID, Name, and Category are required.'); return; }
-
       const checkedCaps = Array.from($('fam-caps').querySelectorAll('input:checked')).map((i) => i.value);
-      const customCaps = ($('fam-custom-caps').value || '')
-        .split(',')
-        .map((x) => x.trim())
-        .filter(Boolean);
+      const customCaps = ($('fam-custom-caps').value || '').split(',').map((x) => x.trim()).filter(Boolean);
       const capabilities = Array.from(new Set([...checkedCaps, ...customCaps]));
-
-      const conflict = (prov.families || []).find((f) => f.id === id && f.id !== editId);
-      if (conflict) { toast(`Family ID "${id}" already exists under ${prov.name}.`); return; }
+      if ((prov.families || []).find((f) => f.id === id && f.id !== editId)) { toast(`Family ID "${id}" already exists under ${prov.name}.`); return; }
 
       if (editId) {
         const target = prov.families.find((f) => f.id === editId);
@@ -3485,12 +3277,10 @@
       renderAll();
     });
 
-    /* ================= IN-MODAL SMART MODEL FINDER & AUTOFILL ================= */
     function getCombinedCandidatesForProvider(providerId) {
       const provModels = (state.liveFetchedModels[providerId] || []).map((m) => ({ ...m, source: 'provider' }));
       const seenIds = new Set(provModels.map((m) => m.id.toLowerCase()));
       const combined = [...provModels];
-
       if (Array.isArray(state.openRouterModels)) {
         const prefixes = PROVIDER_OR_PREFIXES[providerId] || [];
         const prioritizeVendor = providerId !== 'openrouter' && $('mod-vendor-scope').checked && prefixes.length > 0;
@@ -3511,13 +3301,11 @@
       $('mod-name').value = norm.name;
       $('mod-tier').value = norm.tier;
 
-      // Only apply per-model capability overrides if they add/differ from parent family defaults
       const famCaps = new Set((family.capabilities || []).map((c) => c.toLowerCase()));
       const candCaps = norm.capabilities || [];
       const sameAsFamily = candCaps.length > 0 && candCaps.every((c) => famCaps.has(c)) && candCaps.length === famCaps.size;
       renderCapCheckboxes('mod-caps', sameAsFamily ? [] : candCaps);
 
-      // Autofill limits JSON cleanly if empty or previously autofilled
       const curLimits = $('mod-limits').value.trim();
       if (norm.limits && (!curLimits || state.limitsAutofilledOnce)) {
         $('mod-limits').value = JSON.stringify(norm.limits);
@@ -3526,15 +3314,9 @@
 
       const sourceNote = candidate.source === 'provider'
         ? `Autofilled from ${provider.name} live /models`
-        : (provider.id === 'openrouter'
-            ? 'Autofilled from OpenRouter public index'
-            : `Autofilled via OpenRouter fallback (normalized "${candidate.rawId}" → "${norm.id}") — verify direct ID if needed`);
-      const capNote = sameAsFamily
-        ? 'inherits family capabilities'
-        : `overrides: ${candCaps.join(', ')}`;
-
+        : (provider.id === 'openrouter' ? 'Autofilled from OpenRouter public index' : `Autofilled via OpenRouter fallback (normalized "${candidate.rawId}" → "${norm.id}") — verify direct ID if needed`);
       $('mod-verify-status').className = candidate.source === 'provider' ? 'helper-text ok' : 'helper-text warn';
-      $('mod-verify-status').textContent = `✦ ${sourceNote} · tier: ${norm.tier} · ${capNote}.`;
+      $('mod-verify-status').textContent = `✦ ${sourceNote} · tier: ${norm.tier} · ${sameAsFamily ? 'inherits family capabilities' : `overrides: ${candCaps.join(', ')}`}.`;
     }
 
     function renderSmartFinderResults(providerId, familyId, query) {
@@ -3542,46 +3324,25 @@
       const prov = state.catalog.providers.find((p) => p.id === providerId);
       const fam = prov && prov.families.find((f) => f.id === familyId);
       if (!prov || !fam) return;
-
       const pool = getCombinedCandidatesForProvider(providerId);
-      if (pool.length === 0) {
-        listEl.style.display = 'none';
-        return;
-      }
+      if (pool.length === 0) { listEl.style.display = 'none'; return; }
 
-      const scored = pool
-        .map((c) => ({ c, score: scoreFreeTextMatch(c, query, providerId) }))
-        .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id))
-        .slice(0, 45);
-
+      const scored = pool.map((c) => ({ c, score: scoreFreeTextMatch(c, query, providerId) })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id)).slice(0, 45);
       listEl.style.display = 'grid';
       if (scored.length === 0) {
         listEl.innerHTML = `<div class="helper-text" style="padding:5px 7px;">No matches for "${escapeHtml(query)}". Try unchecking vendor filter, loading OpenRouter Fallback, or enter Exact Model ID below.</div>`;
         return;
       }
-
       listEl.innerHTML = scored.map(({ c }, idx) => {
         const ctx = formatContextK(c.contextLength);
-        const badge = c.source === 'provider'
-          ? `<span class="tag tag-live">PROVIDER LIVE</span>`
-          : `<span class="tag tag-or">OR PUBLIC</span>`;
+        const badge = c.source === 'provider' ? `<span class="tag tag-live">PROVIDER LIVE</span>` : `<span class="tag tag-or">OR PUBLIC</span>`;
         return `
           <button type="button" class="typeahead-item" data-smart-idx="${idx}">
-            <div class="typeahead-top">
-              <strong>${escapeHtml(c.name || c.id)}</strong>
-              <span class="mono" style="color:var(--wood);">${escapeHtml(c.id)}</span>
-            </div>
-            <div class="typeahead-meta">
-              ${badge}
-              ${c.tier ? `<span class="tag tag-tier">${escapeHtml(c.tier)}</span>` : ''}
-              ${ctx ? `<span class="tag tag-limits">${escapeHtml(ctx)}</span>` : ''}
-              ${(c.capabilities || []).slice(0, 4).map((cap) => `<span class="tag">${escapeHtml(cap)}</span>`).join('')}
-            </div>
+            <div class="typeahead-top"><strong>${escapeHtml(c.name || c.id)}</strong><span class="mono" style="color:var(--wood);">${escapeHtml(c.id)}</span></div>
+            <div class="typeahead-meta">${badge}${c.tier ? `<span class="tag tag-tier">${escapeHtml(c.tier)}</span>` : ''}${ctx ? `<span class="tag tag-limits">${escapeHtml(ctx)}</span>` : ''}${(c.capabilities || []).slice(0, 4).map((cap) => `<span class="tag">${escapeHtml(cap)}</span>`).join('')}</div>
           </button>
         `;
       }).join('');
-
       listEl.querySelectorAll('[data-smart-idx]').forEach((btn) => {
         const picked = scored[Number(btn.dataset.smartIdx)].c;
         btn.onclick = () => applySmartAutofillToModelForm(picked, prov, fam);
@@ -3593,7 +3354,6 @@
       const fid = $('mod-family-id').value;
       const prov = state.catalog.providers.find((p) => p.id === pid);
       if (!prov) return;
-
       const query = $('mod-smart-query').value.trim();
       const statusEl = $('mod-discover-status');
       const inlineKey = ($('mod-inline-key').value || '').trim();
@@ -3602,7 +3362,6 @@
       const hasProvCache = (state.liveFetchedModels[prov.id] || []).length > 0;
       const hasOrCache = Array.isArray(state.openRouterModels) && state.openRouterModels.length > 0;
 
-      // Auto-fetch provider /models if key exists (or OpenRouter) and not cached; otherwise auto-fallback to OpenRouter public index
       if (!hasProvCache && (inlineKey || prov.id === 'openrouter') && prov.protocol !== 'local') {
         statusEl.className = 'helper-text';
         statusEl.textContent = `Fetching ${prov.name} live /models...`;
@@ -3620,10 +3379,7 @@
               const orList = await fetchOpenRouterPublicIndex(false);
               statusEl.className = 'helper-text warn';
               statusEl.textContent = `Provider /models unavailable — showing ${orList.length} OpenRouter public fallback models. Click any match to autofill.`;
-            } catch (orErr) {
-              statusEl.className = 'helper-text err';
-              statusEl.textContent = orErr.message;
-            }
+            } catch (orErr) { statusEl.className = 'helper-text err'; statusEl.textContent = orErr.message; }
           }
         }
       } else if (!hasProvCache && !hasOrCache) {
@@ -3633,12 +3389,8 @@
           const orList = await fetchOpenRouterPublicIndex(false);
           statusEl.className = 'helper-text ok';
           statusEl.textContent = `Loaded ${orList.length} models from OpenRouter public fallback. Click any match to autofill.`;
-        } catch (orErr) {
-          statusEl.className = 'helper-text err';
-          statusEl.textContent = orErr.message;
-        }
+        } catch (orErr) { statusEl.className = 'helper-text err'; statusEl.textContent = orErr.message; }
       }
-
       renderSmartFinderResults(pid, fid, query);
     }
 
@@ -3649,9 +3401,7 @@
       const existing = editModelId ? (fam.models || []).find((m) => m.id === editModelId) : null;
       state.limitsAutofilledOnce = false;
 
-      $('model-modal-title').textContent = existing
-        ? `Edit Model · ${prov.name} / ${fam.name}`
-        : `Add Model · ${prov.name} / ${fam.name}`;
+      $('model-modal-title').textContent = existing ? `Edit Model · ${prov.name} / ${fam.name}` : `Add Model · ${prov.name} / ${fam.name}`;
       $('mod-provider-id').value = providerId;
       $('mod-family-id').value = familyId;
       $('mod-edit-id').value = existing ? existing.id : '';
@@ -3659,9 +3409,7 @@
       const savedKey = getSessionKeyForProvider(prov.id);
       $('mod-inline-key').value = savedKey;
       $('mod-key-indicator').className = 'tag ' + (savedKey || prov.id === 'openrouter' ? 'tag-key-ok' : 'tag-key-none');
-      $('mod-key-indicator').textContent = prov.id === 'openrouter'
-        ? '● PUBLIC INDEX READY'
-        : savedKey ? '● SESSION KEY READY' : '○ VAULT KEY OR OR FALLBACK';
+      $('mod-key-indicator').textContent = prov.id === 'openrouter' ? '● PUBLIC INDEX READY' : savedKey ? '● SESSION KEY READY' : '○ VAULT KEY OR OR FALLBACK';
 
       const prefixes = PROVIDER_OR_PREFIXES[prov.id] || [];
       const showVendorToggle = prov.id !== 'openrouter' && prefixes.length > 0;
@@ -3690,101 +3438,55 @@
       $('mod-verify-status').textContent = '';
 
       renderCapCheckboxes('mod-caps', existing && Array.isArray(existing.capabilities) ? existing.capabilities : []);
-
-      if (prefillCandidate) {
-        applySmartAutofillToModelForm(prefillCandidate, prov, fam);
-      }
-
+      if (prefillCandidate) applySmartAutofillToModelForm(prefillCandidate, prov, fam);
       openModal('modal-model');
     }
 
     $('mod-smart-query').addEventListener('input', (e) => {
       const pid = $('mod-provider-id').value;
       const fid = $('mod-family-id').value;
-      if (getCombinedCandidatesForProvider(pid).length > 0) {
-        renderSmartFinderResults(pid, fid, e.target.value);
-      }
+      if (getCombinedCandidatesForProvider(pid).length > 0) renderSmartFinderResults(pid, fid, e.target.value);
     });
-
-    $('mod-smart-query').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') {
-        e.preventDefault();
-        runSmartModelSearchInModal();
-      }
-    });
-
+    $('mod-smart-query').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); runSmartModelSearchInModal(); } });
     $('btn-smart-find').addEventListener('click', runSmartModelSearchInModal);
-
-    $('mod-vendor-scope').addEventListener('change', () => {
-      const pid = $('mod-provider-id').value;
-      const fid = $('mod-family-id').value;
-      renderSmartFinderResults(pid, fid, $('mod-smart-query').value);
-    });
+    $('mod-vendor-scope').addEventListener('change', () => renderSmartFinderResults($('mod-provider-id').value, $('mod-family-id').value, $('mod-smart-query').value));
 
     $('btn-fetch-live-models').addEventListener('click', async () => {
-      const pid = $('mod-provider-id').value;
-      const fid = $('mod-family-id').value;
+      const pid = $('mod-provider-id').value, fid = $('mod-family-id').value;
       const prov = state.catalog.providers.find((p) => p.id === pid);
       if (!prov) return;
-
       const key = ($('mod-inline-key').value || '').trim();
       if (key) setSessionKey(prov.id, key);
-      const btn = $('btn-fetch-live-models');
-      const statusEl = $('mod-discover-status');
-
-      btn.disabled = true;
-      btn.textContent = 'Fetching...';
-      statusEl.className = 'helper-text';
-      statusEl.textContent = `Querying ${prov.name} live /models...`;
-
+      const btn = $('btn-fetch-live-models'), statusEl = $('mod-discover-status');
+      btn.disabled = true; btn.textContent = 'Fetching...';
+      statusEl.className = 'helper-text'; statusEl.textContent = `Querying ${prov.name} live /models...`;
       try {
         const models = await fetchLiveProviderModels(prov, key);
         $('mod-key-indicator').className = 'tag tag-key-ok';
         $('mod-key-indicator').textContent = prov.id === 'openrouter' ? '● PUBLIC INDEX READY' : '● SESSION KEY READY';
         statusEl.className = models.length > 0 ? 'helper-text ok' : 'helper-text warn';
-        statusEl.textContent = models.length > 0
-          ? `Fetched ${models.length} live model(s) from ${prov.name}. Type free text & click any result to autofill.`
-          : `${prov.name} returned 0 models. Try OpenRouter Fallback or enter Exact Model ID below.`;
+        statusEl.textContent = models.length > 0 ? `Fetched ${models.length} live model(s) from ${prov.name}. Type free text & click any result to autofill.` : `${prov.name} returned 0 models. Try OpenRouter Fallback or enter Exact Model ID below.`;
         renderSmartFinderResults(prov.id, fid, $('mod-smart-query').value);
-      } catch (err) {
-        statusEl.className = 'helper-text warn';
-        statusEl.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'Fetch Provider /models';
-      }
+      } catch (err) { statusEl.className = 'helper-text warn'; statusEl.textContent = err.message; }
+      finally { btn.disabled = false; btn.textContent = 'Fetch Provider /models'; }
     });
 
     $('btn-fetch-or-fallback').addEventListener('click', async () => {
-      const pid = $('mod-provider-id').value;
-      const fid = $('mod-family-id').value;
-      const btn = $('btn-fetch-or-fallback');
-      const statusEl = $('mod-discover-status');
-
-      btn.disabled = true;
-      btn.textContent = 'Loading...';
-      statusEl.className = 'helper-text';
-      statusEl.textContent = 'Loading OpenRouter public model directory (no key required)...';
-
+      const pid = $('mod-provider-id').value, fid = $('mod-family-id').value;
+      const btn = $('btn-fetch-or-fallback'), statusEl = $('mod-discover-status');
+      btn.disabled = true; btn.textContent = 'Loading...';
+      statusEl.className = 'helper-text'; statusEl.textContent = 'Loading OpenRouter public model directory (no key required)...';
       try {
         const orList = await fetchOpenRouterPublicIndex(true);
         statusEl.className = 'helper-text ok';
         statusEl.textContent = `Loaded ${orList.length} models from OpenRouter public fallback. Type free text & click a result to autofill.`;
         renderSmartFinderResults(pid, fid, $('mod-smart-query').value);
-      } catch (err) {
-        statusEl.className = 'helper-text err';
-        statusEl.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-        btn.textContent = 'OpenRouter Fallback';
-      }
+      } catch (err) { statusEl.className = 'helper-text err'; statusEl.textContent = err.message; }
+      finally { btn.disabled = false; btn.textContent = 'OpenRouter Fallback'; }
     });
 
-    /* ================= GLOBAL SMART MODEL FINDER MODAL ================= */
     function guessTargetProviderForCandidate(candidate) {
-      if (candidate.providerId && state.catalog.providers.some((p) => p.id === candidate.providerId)) {
-        return candidate.providerId;
-      }
+      if (candidate.providerId && state.catalog.providers.some((p) => p.id === candidate.providerId)) return candidate.providerId;
       const idLow = String(candidate.rawId || candidate.id || '').toLowerCase();
       for (const [pid, prefixes] of Object.entries(PROVIDER_OR_PREFIXES)) {
         if (prefixes.length > 0 && prefixes.some((pf) => idLow.startsWith(pf))) {
@@ -3809,63 +3511,28 @@
 
     function renderGlobalSmartResults(query) {
       const listEl = $('global-smart-results');
-      const pool = [];
-      const seen = new Set();
+      const pool = [], seen = new Set();
+      Object.entries(state.liveFetchedModels).forEach(([pid, arr]) => (arr || []).forEach((m) => {
+        const k = `${pid}::${m.id.toLowerCase()}`;
+        if (!seen.has(k)) { seen.add(k); pool.push({ ...m, source: 'provider', providerId: pid }); }
+      }));
+      if (Array.isArray(state.openRouterModels)) state.openRouterModels.forEach((m) => pool.push({ ...m, source: 'openrouter' }));
+      if (pool.length === 0) { listEl.style.display = 'none'; return; }
 
-      Object.entries(state.liveFetchedModels).forEach(([pid, arr]) => {
-        (arr || []).forEach((m) => {
-          const k = `${pid}::${m.id.toLowerCase()}`;
-          if (!seen.has(k)) {
-            seen.add(k);
-            pool.push({ ...m, source: 'provider', providerId: pid });
-          }
-        });
-      });
-
-      if (Array.isArray(state.openRouterModels)) {
-        state.openRouterModels.forEach((m) => {
-          pool.push({ ...m, source: 'openrouter' });
-        });
-      }
-
-      if (pool.length === 0) {
-        listEl.style.display = 'none';
-        return;
-      }
-
-      const scored = pool
-        .map((c) => ({ c, score: scoreFreeTextMatch(c, query, '') }))
-        .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id))
-        .slice(0, 50);
-
+      const scored = pool.map((c) => ({ c, score: scoreFreeTextMatch(c, query, '') })).filter((x) => x.score > 0).sort((a, b) => b.score - a.score || a.c.id.localeCompare(b.c.id)).slice(0, 50);
       listEl.style.display = 'grid';
-      if (scored.length === 0) {
-        listEl.innerHTML = `<div class="helper-text" style="padding:6px;">No matches for "${escapeHtml(query)}".</div>`;
-        return;
-      }
+      if (scored.length === 0) { listEl.innerHTML = `<div class="helper-text" style="padding:6px;">No matches for "${escapeHtml(query)}".</div>`; return; }
 
       listEl.innerHTML = scored.map(({ c }, idx) => {
         const ctx = formatContextK(c.contextLength);
-        const badge = c.source === 'provider'
-          ? `<span class="tag tag-live">${escapeHtml((c.providerId || 'LIVE').toUpperCase())}</span>`
-          : `<span class="tag tag-or">OPENROUTER PUBLIC</span>`;
+        const badge = c.source === 'provider' ? `<span class="tag tag-live">${escapeHtml((c.providerId || 'LIVE').toUpperCase())}</span>` : `<span class="tag tag-or">OPENROUTER PUBLIC</span>`;
         return `
           <button type="button" class="typeahead-item" data-global-idx="${idx}">
-            <div class="typeahead-top">
-              <strong>${escapeHtml(c.name || c.id)}</strong>
-              <span class="mono" style="color:var(--wood);">${escapeHtml(c.id)}</span>
-            </div>
-            <div class="typeahead-meta">
-              ${badge}
-              ${c.tier ? `<span class="tag tag-tier">${escapeHtml(c.tier)}</span>` : ''}
-              ${ctx ? `<span class="tag tag-limits">${escapeHtml(ctx)}</span>` : ''}
-              ${(c.capabilities || []).slice(0, 4).map((cap) => `<span class="tag">${escapeHtml(cap)}</span>`).join('')}
-            </div>
+            <div class="typeahead-top"><strong>${escapeHtml(c.name || c.id)}</strong><span class="mono" style="color:var(--wood);">${escapeHtml(c.id)}</span></div>
+            <div class="typeahead-meta">${badge}${c.tier ? `<span class="tag tag-tier">${escapeHtml(c.tier)}</span>` : ''}${ctx ? `<span class="tag tag-limits">${escapeHtml(ctx)}</span>` : ''}${(c.capabilities || []).slice(0, 4).map((cap) => `<span class="tag">${escapeHtml(cap)}</span>`).join('')}</div>
           </button>
         `;
       }).join('');
-
       listEl.querySelectorAll('[data-global-idx]').forEach((btn) => {
         const picked = scored[Number(btn.dataset.globalIdx)].c;
         btn.onclick = () => {
@@ -3873,9 +3540,7 @@
           $('global-target-box').style.display = 'block';
           $('global-picked-badge').textContent = picked.id;
           const suggestedPid = guessTargetProviderForCandidate(picked);
-          $('global-target-provider').innerHTML = state.catalog.providers
-            .map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === suggestedPid ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.id)})</option>`)
-            .join('');
+          $('global-target-provider').innerHTML = state.catalog.providers.map((p) => `<option value="${escapeHtml(p.id)}" ${p.id === suggestedPid ? 'selected' : ''}>${escapeHtml(p.name)} (${escapeHtml(p.id)})</option>`).join('');
           populateGlobalFamilyDropdown(suggestedPid);
         };
       });
@@ -3887,22 +3552,15 @@
       $('global-target-box').style.display = 'none';
       $('btn-global-autofill-open').disabled = true;
       openModal('modal-smart-global');
-
       const statusEl = $('global-smart-status');
       if (!state.openRouterModels) {
-        statusEl.className = 'helper-text';
-        statusEl.textContent = 'Loading OpenRouter public model directory (zero key required)...';
+        statusEl.className = 'helper-text'; statusEl.textContent = 'Loading OpenRouter public model directory (zero key required)...';
         try {
           const list = await fetchOpenRouterPublicIndex(false);
-          statusEl.className = 'helper-text ok';
-          statusEl.textContent = `Ready: ${list.length} public models indexed (+ any cached provider /models). Type free text above to filter.`;
-        } catch (err) {
-          statusEl.className = 'helper-text err';
-          statusEl.textContent = err.message;
-        }
+          statusEl.className = 'helper-text ok'; statusEl.textContent = `Ready: ${list.length} public models indexed (+ any cached provider /models). Type free text above to filter.`;
+        } catch (err) { statusEl.className = 'helper-text err'; statusEl.textContent = err.message; }
       } else {
-        statusEl.className = 'helper-text ok';
-        statusEl.textContent = `Ready: ${state.openRouterModels.length} OpenRouter public models cached. Type free text above to filter.`;
+        statusEl.className = 'helper-text ok'; statusEl.textContent = `Ready: ${state.openRouterModels.length} OpenRouter public models cached. Type free text above to filter.`;
       }
       renderGlobalSmartResults('');
       setTimeout(() => $('global-smart-query').focus(), 40);
@@ -3911,61 +3569,44 @@
     $('global-smart-query').addEventListener('input', (e) => renderGlobalSmartResults(e.target.value));
     $('btn-global-smart-search').addEventListener('click', () => renderGlobalSmartResults($('global-smart-query').value));
     $('btn-global-load-or').addEventListener('click', async () => {
-      $('global-smart-status').className = 'helper-text';
-      $('global-smart-status').textContent = 'Refreshing OpenRouter public model directory...';
+      $('global-smart-status').className = 'helper-text'; $('global-smart-status').textContent = 'Refreshing OpenRouter public model directory...';
       try {
         const list = await fetchOpenRouterPublicIndex(true);
-        $('global-smart-status').className = 'helper-text ok';
-        $('global-smart-status').textContent = `Refreshed ${list.length} models from OpenRouter public index.`;
+        $('global-smart-status').className = 'helper-text ok'; $('global-smart-status').textContent = `Refreshed ${list.length} models from OpenRouter public index.`;
         renderGlobalSmartResults($('global-smart-query').value);
-      } catch (err) {
-        $('global-smart-status').className = 'helper-text err';
-        $('global-smart-status').textContent = err.message;
-      }
+      } catch (err) { $('global-smart-status').className = 'helper-text err'; $('global-smart-status').textContent = err.message; }
     });
     $('global-target-provider').addEventListener('change', (e) => populateGlobalFamilyDropdown(e.target.value));
     $('btn-global-autofill-open').addEventListener('click', () => {
-      const pid = $('global-target-provider').value;
-      const fid = $('global-target-family').value;
-      const cand = state.globalPickedCandidate;
+      const pid = $('global-target-provider').value, fid = $('global-target-family').value, cand = state.globalPickedCandidate;
       if (!pid || !fid || !cand) return;
       closeModal('modal-smart-global');
       openModelModal(pid, fid, null, cand);
     });
 
     $('btn-verify-model').addEventListener('click', async () => {
-      const pid = $('mod-provider-id').value;
-      const fid = $('mod-family-id').value;
+      const pid = $('mod-provider-id').value, fid = $('mod-family-id').value;
       const prov = state.catalog.providers.find((p) => p.id === pid);
       const fam = prov && prov.families.find((f) => f.id === fid);
       if (!prov || !fam) return;
-
       const key = ($('mod-inline-key').value || '').trim();
       if (key) setSessionKey(prov.id, key);
       const modelId = $('mod-id').value.trim();
       const modCaps = Array.from($('mod-caps').querySelectorAll('input:checked')).map((i) => i.value);
       const effCaps = modCaps.length > 0 ? modCaps : (fam.capabilities || []);
 
-      const btn = $('btn-verify-model');
-      const statusEl = $('mod-verify-status');
-      btn.disabled = true;
-      btn.textContent = 'Verifying...';
-      statusEl.className = 'helper-text';
-      statusEl.textContent = `Probing ${prov.name} for "${modelId}"...`;
+      const btn = $('btn-verify-model'), statusEl = $('mod-verify-status');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+      statusEl.className = 'helper-text'; statusEl.textContent = `Probing ${prov.name} for "${modelId}"...`;
 
       const result = await verifyLiveModelId(prov, modelId, key, effCaps);
       state.verifiedModels[`${prov.id}::${modelId}`] = result;
-      statusEl.className = 'helper-text ' + result.kind;
-      statusEl.textContent = result.msg;
-
-      btn.disabled = false;
-      btn.textContent = 'Verify Live API';
+      statusEl.className = 'helper-text ' + result.kind; statusEl.textContent = result.msg;
+      btn.disabled = false; btn.textContent = 'Verify Live API';
     });
 
     $('btn-save-model').addEventListener('click', () => {
-      const pid = $('mod-provider-id').value;
-      const fid = $('mod-family-id').value;
-      const editId = $('mod-edit-id').value;
+      const pid = $('mod-provider-id').value, fid = $('mod-family-id').value, editId = $('mod-edit-id').value;
       const prov = state.catalog.providers.find((p) => p.id === pid);
       const fam = prov && prov.families.find((f) => f.id === fid);
       if (!prov || !fam) return;
@@ -3976,27 +3617,20 @@
       const active = $('mod-active').checked;
       const capOverrides = Array.from($('mod-caps').querySelectorAll('input:checked')).map((i) => i.value);
       const limitsRaw = $('mod-limits').value.trim();
-
       if (!id) { toast('Exact Model ID is required.'); return; }
 
       let parsedLimits = null;
       if (limitsRaw) {
         try {
           const obj = JSON.parse(limitsRaw);
-          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) {
-            throw new Error('Limits must be a JSON object.');
-          }
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Limits must be a JSON object.');
           parsedLimits = obj;
-        } catch (err) {
-          toast('Invalid Limits JSON: ' + err.message);
-          return;
-        }
+        } catch (err) { toast('Invalid Limits JSON: ' + err.message); return; }
       }
 
       for (const p of state.catalog.providers) {
         for (const f of (p.families || [])) {
-          const dup = (f.models || []).find((m) => m.id === id && !(p.id === pid && f.id === fid && m.id === editId));
-          if (dup) {
+          if ((f.models || []).find((m) => m.id === id && !(p.id === pid && f.id === fid && m.id === editId))) {
             toast(`Model ID "${id}" already exists under ${p.name} / ${f.name}.`);
             return;
           }
@@ -4005,28 +3639,20 @@
 
       const existing = editId ? fam.models.find((m) => m.id === editId) : null;
       const entry = existing ? { ...existing } : {};
-      entry.id = id;
-      entry.name = name;
-      entry.tier = tier;
-      entry.active = active;
-      if (capOverrides.length > 0) entry.capabilities = capOverrides;
-      else delete entry.capabilities;
-      if (parsedLimits) entry.limits = parsedLimits;
-      else delete entry.limits;
+      entry.id = id; entry.name = name; entry.tier = tier; entry.active = active;
+      if (capOverrides.length > 0) entry.capabilities = capOverrides; else delete entry.capabilities;
+      if (parsedLimits) entry.limits = parsedLimits; else delete entry.limits;
 
       if (editId) {
         const idx = fam.models.findIndex((m) => m.id === editId);
         if (idx >= 0) fam.models[idx] = entry;
-      } else {
-        fam.models.push(entry);
-      }
+      } else { fam.models.push(entry); }
 
       setDirty(true);
       closeModal('modal-model');
       renderAll();
     });
 
-    /* ================= HEADER & GLOBAL BUTTON WIRING ================= */
     function downloadCatalogJson() {
       const copy = deepClone(state.catalog);
       copy.updatedAt = new Date().toISOString();
@@ -4039,36 +3665,81 @@
       toast('Downloaded catalog.json');
     }
 
-    // Cloud OAuth Client ID + Sign-in + Decrypt wiring (Auth Gate & Session Keys Modal)
-    $('btn-gate-save-client-id').addEventListener('click', () => {
-      saveGoogleClientId($('gate-google-client-id').value);
-      toast('Saved Google OAuth Client ID');
-    });
-    $('btn-modal-save-client-id').addEventListener('click', () => {
-      saveGoogleClientId($('modal-google-client-id').value);
-      toast('Saved Google OAuth Client ID');
-    });
+    $('btn-gate-save-client-id').addEventListener('click', () => { saveGoogleClientId($('gate-google-client-id').value); toast('Saved Google OAuth Client ID'); });
+    $('btn-modal-save-client-id').addEventListener('click', () => { saveGoogleClientId($('modal-google-client-id').value); toast('Saved Google OAuth Client ID'); });
     $('btn-gate-google-signin').addEventListener('click', () => signInWithGoogleForVault($('gate-vault-msg')));
     $('btn-modal-google-signin').addEventListener('click', () => signInWithGoogleForVault($('modal-vault-msg')));
     $('btn-gate-google-signout').addEventListener('click', () => { signOutGoogle(); $('gate-vault-msg').textContent = 'Signed out of Google Drive.'; });
     $('btn-modal-google-signout').addEventListener('click', () => { signOutGoogle(); $('modal-vault-msg').textContent = 'Signed out of Google Drive.'; });
     $('btn-gate-refresh-vaults').addEventListener('click', () => listCloudVaultFiles($('gate-vault-msg')).catch((e) => { $('gate-vault-msg').className = 'helper-text err'; $('gate-vault-msg').textContent = e.message; }));
-    $('btn-modal-refresh-vaults').addEventListener('click', () => listCloudVaultFiles($('modal-vault-msg')).catch((e) => { $('modal-vault-msg').className = 'helper-text err'; $('modal-vault-msg').textContent = e.message; }));
-    $('gate-vault-select').addEventListener('change', (e) => { state.googleAuth.selectedVaultId = e.target.value; syncGoogleVaultUI(); });
-    $('modal-vault-select').addEventListener('change', (e) => { state.googleAuth.selectedVaultId = e.target.value; syncGoogleVaultUI(); });
-    $('btn-gate-unlock-vault').addEventListener('click', () => decryptSelectedCloudVault($('gate-vault-select'), $('gate-vault-pass'), $('gate-vault-msg'), true));
-    $('btn-modal-unlock-vault').addEventListener('click', () => decryptSelectedCloudVault($('modal-vault-select'), $('modal-vault-pass'), $('modal-vault-msg'), false));
-
-    $('gate-vault-pass').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); $('btn-gate-unlock-vault').click(); }
+    $('btn-modal-refresh-vaults').addEventListener('click', () => listCloudVaultFiles($('modal-vault-msg')).catch((e) => { $('modal-vault-msg').className = 'helper-text err'; $('modal-vault-msg').textContent = e.message; });
+    $('gate-vault-select').addEventListener('change', (e) => {
+      state.googleAuth.selectedVaultId = e.target.value;
+      const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === e.target.value);
+      if (f) { $('gate-vault-pass').value = ''; applySavedPassphraseToInputs(f.name); }
+      syncGoogleVaultUI();
     });
-    $('modal-vault-pass').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') { e.preventDefault(); $('btn-modal-unlock-vault').click(); }
+    $('modal-vault-select').addEventListener('change', (e) => {
+      state.googleAuth.selectedVaultId = e.target.value;
+      const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === e.target.value);
+      if (f) { $('modal-vault-pass').value = ''; applySavedPassphraseToInputs(f.name); }
+      syncGoogleVaultUI();
+    });
+    $('form-gate-vault').addEventListener('submit', (e) => {
+      e.preventDefault();
+      decryptSelectedCloudVault($('gate-vault-select'), $('gate-vault-pass'), $('gate-vault-msg'), true);
+    });
+    $('form-modal-vault').addEventListener('submit', (e) => {
+      e.preventDefault();
+      decryptSelectedCloudVault($('modal-vault-select'), $('modal-vault-pass'), $('modal-vault-msg'), false);
+    });
+    $('btn-gate-passkey-unlock').addEventListener('click', async () => {
+      try {
+        const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === $('gate-vault-select').value);
+        const phrase = await unlockKoshPassphraseWithPasskey(f?.name || '');
+        $('gate-vault-pass').value = phrase;
+        await decryptSelectedCloudVault($('gate-vault-select'), $('gate-vault-pass'), $('gate-vault-msg'), true);
+      } catch (err) {
+        $('gate-vault-msg').className = 'helper-text err';
+        $('gate-vault-msg').textContent = err?.message || 'Passkey unlock failed.';
+      }
+    });
+    $('btn-modal-passkey-unlock').addEventListener('click', async () => {
+      try {
+        const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === $('modal-vault-select').value);
+        const phrase = await unlockKoshPassphraseWithPasskey(f?.name || '');
+        $('modal-vault-pass').value = phrase;
+        await decryptSelectedCloudVault($('modal-vault-select'), $('modal-vault-pass'), $('modal-vault-msg'), false);
+      } catch (err) {
+        $('modal-vault-msg').className = 'helper-text err';
+        $('modal-vault-msg').textContent = err?.message || 'Passkey unlock failed.';
+      }
+    });
+    $('btn-forget-saved-creds').addEventListener('click', () => {
+      if (!confirm('Forget saved GitHub PAT, saved vault passphrase, and enrolled Passkey on this device?')) return;
+      localStorage.removeItem(SAVED_PAT_KEY);
+      localStorage.removeItem(SAVED_VAULT_PASSPHRASES_KEY);
+      sessionStorage.removeItem(SAVED_VAULT_PASSPHRASES_KEY);
+      localStorage.removeItem(PASSKEY_VAULT_SECRETS_KEY);
+      $('cfg-save-pat').checked = false;
+      $('cfg-token').value = '';
+      $('gate-vault-pass').value = '';
+      $('modal-vault-pass').value = '';
+      syncSavedKoshPat('', false);
+      updatePasskeyButtonsUI();
+      toast('Forgot all saved PAT, passphrase & Passkey credentials on this device.');
+    });
+
+    $('cfg-save-pat').addEventListener('change', (e) => {
+      syncSavedKoshPat($('cfg-token').value, e.target.checked);
+      toast(e.target.checked ? 'PAT will be remembered in this browser' : 'Removed saved PAT from browser');
+    });
+    $('cfg-token').addEventListener('input', (e) => {
+      if ($('cfg-save-pat').checked) syncSavedKoshPat(e.target.value, true);
     });
 
     $('btn-add-session-key').addEventListener('click', () => {
-      const pid = $('session-key-provider').value;
-      const val = $('session-key-value').value.trim();
+      const pid = $('session-key-provider').value, val = $('session-key-value').value.trim();
       if (!pid || !val) return;
       setSessionKey(pid, val);
       $('session-key-value').value = '';
@@ -4078,11 +3749,8 @@
     });
 
     $('btn-clear-session-keys').addEventListener('click', () => {
-      state.sessionKeys = {};
-      state.liveFetchedModels = {};
-      updateKeyBadge();
-      renderSessionKeysList();
-      renderAll();
+      state.sessionKeys = {}; state.liveFetchedModels = {};
+      updateKeyBadge(); renderSessionKeysList(); renderAll();
       toast('Cleared all session API keys');
     });
 
@@ -4095,7 +3763,6 @@
     });
 
     $('cfg-idle-minutes').addEventListener('change', (e) => setIdleMinutes(e.target.value));
-
     $('btn-session-keys').addEventListener('click', () => openSessionKeysModal());
     $('btn-reload-remote').addEventListener('click', reloadFromGitHub);
     $('btn-open-publish').addEventListener('click', openPublishModal);
@@ -4110,19 +3777,19 @@
       openModal('modal-json');
     });
 
-    $('btn-copy-json').addEventListener('click', () => {
-      navigator.clipboard.writeText(JSON.stringify(state.catalog, null, 2) + '\n');
-      toast('Copied catalog JSON');
-    });
-
+    $('btn-copy-json').addEventListener('click', () => { navigator.clipboard.writeText(JSON.stringify(state.catalog, null, 2) + '\n'); toast('Copied catalog JSON'); });
     $('btn-download-json').addEventListener('click', downloadCatalogJson);
-
     $('btn-lock').addEventListener('click', () => {
-      if (state.dirty && !confirm('You have unpublished changes. Lock and clear session?')) return;
-      performLock({ autoLocked: false });
+      if (state.dirty && !confirm('You have unpublished changes. Lock session?')) return;
+      performLock({ autoLocked: false, logout: false });
+    });
+    $('btn-logout').addEventListener('click', () => {
+      if (state.dirty && !confirm('You have unpublished changes. Sign out of Kosh & Google session?')) return;
+      performLock({ autoLocked: false, logout: true });
     });
 
-    $('btn-unlock').addEventListener('click', () => {
+    $('form-kosh-pat').addEventListener('submit', (e) => {
+      e.preventDefault();
       const session = {
         owner: $('cfg-owner').value.trim(),
         repo: $('cfg-repo').value.trim(),
@@ -4140,12 +3807,7 @@
 
     $('btn-readonly-preview').addEventListener('click', openReadOnlyPreview);
 
-    /* ================= INIT & SESSIONSTORAGE RESTORE ================= */
     (function init() {
-      // Purge any legacy localStorage PAT from Wave 1
-      localStorage.removeItem(LEGACY_PERSIST_KEY);
-
-      // Restore non-sensitive repo prefs & idle timeout
       try {
         const prefs = JSON.parse(localStorage.getItem(REPO_PREFS_KEY) || 'null');
         if (prefs) {
@@ -4160,7 +3822,15 @@
       state.idle.timeoutMs = idleMins * 60 * 1000;
       $('cfg-idle-minutes').value = String(idleMins);
 
-      // Restore Google OAuth Client ID (also allow ?google_client_id=... URL param)
+      const savedPat = getSavedKoshPat();
+      if (savedPat) {
+        $('cfg-save-pat').checked = true;
+        $('cfg-token').value = savedPat;
+        syncSavedKoshPat(savedPat, true);
+      } else {
+        syncSavedKoshPat('', false);
+      }
+
       const params = new URLSearchParams(window.location.search);
       const paramCid = (params.get('google_client_id') || '').trim();
       if (paramCid) {
@@ -4170,9 +3840,9 @@
         state.googleAuth.clientId = (localStorage.getItem(GOOGLE_CLIENT_ID_KEY) || '').trim();
       }
       syncGoogleVaultUI();
+      applySavedPassphraseToInputs();
       checkDraftRecoveryBanner();
 
-      // Restore active tab session strictly from sessionStorage (respecting idle expiry)
       const savedRaw = sessionStorage.getItem(SESSION_STORAGE_KEY);
       if (savedRaw) {
         try {
@@ -4183,7 +3853,7 @@
             if (lastAct && (Date.now() - lastAct) >= timeout) {
               sessionStorage.removeItem(SESSION_STORAGE_KEY);
               $('auth-status').className = 'status-banner info';
-              $('auth-status').textContent = '🔒 Previous tab session expired due to inactivity. Re-enter your PAT or decrypt your Cloud .yantra-vault.';
+              $('auth-status').textContent = '🔒 Previous tab session expired due to inactivity. Re-enter or verify your PAT.';
             } else {
               $('cfg-owner').value = parsed.owner || 'Project-Yantra';
               $('cfg-repo').value = parsed.repo || 'yantra-kosh';
@@ -4192,9 +3862,7 @@
               verifyAndUnlock(parsed, true);
             }
           }
-        } catch (_) {
-          sessionStorage.removeItem(SESSION_STORAGE_KEY);
-        }
+        } catch (_) { sessionStorage.removeItem(SESSION_STORAGE_KEY); }
       }
     })();
   </script>
