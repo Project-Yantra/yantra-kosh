@@ -202,13 +202,15 @@
     #auth-gate {
       min-height: 100vh;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      padding: 24px 16px;
+      justify-content: flex-start;
+      padding: 28px 16px;
     }
     .auth-card {
       width: 100%;
-      max-width: 530px;
+      max-width: 440px;
+      margin: auto 0;
       background: var(--paper-bg);
       border: 1px solid var(--deck-border);
       border-top: 3px solid var(--agni);
@@ -614,120 +616,74 @@
           <use href="#yantra-seal"></use>
         </svg>
         <div>
-          <div class="auth-kicker">PROJECT YANTRA · SCHEMA V2.0</div>
+          <div class="auth-kicker">PROJECT YANTRA · REGISTRY</div>
           <h1 class="auth-title">Yantra Kosh</h1>
         </div>
       </div>
-      <p class="auth-sub">Admin-only global model registry console. Authenticate with a GitHub Fine-Grained PAT scoped to <span class="mono">yantra-kosh</span> (Contents: Read &amp; Write), or sign in with Google to decrypt your cloud <span class="mono">.yantra-vault</span> from Google Drive.</p>
+      <p class="auth-sub" style="margin-bottom:16px;">Enter your GitHub PAT for <span class="mono" id="gate-repo-pill">Project-Yantra/yantra-kosh</span> to manage and publish models.</p>
 
       <div id="auth-status" class="status-banner"></div>
       <div id="draft-recovery-banner" class="status-banner info" style="display:none;"></div>
 
-      <div class="vault-cloud-box">
-        <div class="vault-cloud-head">
-          <strong style="font-size:14.5px; color:var(--wood);">Cloud Ecosystem Key Vault (.yantra-vault)</strong>
-          <span class="mono" style="color:var(--chandan-ink);">GOOGLE DRIVE · AES-GCM-256</span>
-        </div>
-
-        <details id="gate-oauth-details" class="oauth-cfg">
-          <summary id="gate-oauth-summary">⚙ Google OAuth Client ID</summary>
-          <div class="oauth-cfg-body">
-            <div class="inline-row">
-              <input id="gate-google-client-id" type="text" class="mono-input" placeholder="xxxx.apps.googleusercontent.com" />
-              <button id="btn-gate-save-client-id" type="button" class="btn-xs">Save</button>
-            </div>
-            <div class="helper-text" style="margin-top:0; font-size:12.5px;">Saved in this browser only. Ensure <span class="mono" id="gate-origin-hint"></span> is an Authorized JavaScript Origin.</div>
-          </div>
-        </details>
-
-        <div id="gate-google-signed-out" class="inline-row">
-          <button id="btn-gate-google-signin" type="button" class="btn-chandan btn-sm" style="width:100%;">Sign in with Google to Load Cloud .yantra-vault</button>
-        </div>
-
-        <div id="gate-google-signed-in" style="display:none; gap:8px;">
-          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-            <span class="tag tag-key-ok" id="gate-google-email">● Signed in</span>
-            <div class="inline-row" style="gap:5px;">
-              <button id="btn-gate-refresh-vaults" type="button" class="btn-xs">↻ Refresh</button>
-              <button id="btn-gate-google-signout" type="button" class="btn-xs btn-ghost">Sign out</button>
-            </div>
-          </div>
-          <select id="gate-vault-select" class="mono-input"></select>
-          <form id="form-gate-vault" class="inline-row" style="flex-wrap:wrap;" autocomplete="on">
-            <input id="gate-vault-username" type="text" name="username" autocomplete="username" value="yantra-vault" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
-            <div class="pw-wrap" style="flex:1; min-width:190px;">
-              <input id="gate-vault-pass" name="password" type="password" placeholder="Key Vault passphrase (OS Keychain / Passkey supported)" autocomplete="current-password" />
-              <button type="button" class="pw-eye-btn" data-eye-target="gate-vault-pass" aria-label="Show or hide Key Vault passphrase" title="Show / Hide Passphrase">👁</button>
-            </div>
-            <select id="gate-vault-pass-mode" class="mono-input" style="width:auto; padding:7px 8px; font-size:10.5px;" title="How to keep Key Vault passphrase for easy re-entry (Log Out keeps saved credentials)">
-              <option value="passkey">Passkey (Biometric)</option>
-              <option value="session">Session Only</option>
-              <option value="device">This Device</option>
-              <option value="none">OS Autofill Only</option>
-            </select>
-            <button id="btn-gate-passkey-unlock" type="button" class="btn-chandan btn-sm" style="display:none;" title="Unlock vault with system biometric Passkey">🔐 Passkey</button>
-            <button id="btn-gate-unlock-vault" type="submit" class="btn-primary btn-sm">Decrypt Vault</button>
-          </form>
-        </div>
-
-        <div id="gate-vault-msg" class="helper-text" style="margin-top:0;">Loads provider keys for live <span class="mono">/models</span> discovery &amp; verify, plus <span class="mono">labKeys.github</span> PAT if stored.</div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label class="field-label" for="cfg-owner">GitHub Org / Owner</label>
-          <input id="cfg-owner" type="text" value="Project-Yantra" />
-        </div>
-        <div class="field">
-          <label class="field-label" for="cfg-repo">Repository</label>
-          <input id="cfg-repo" type="text" value="yantra-kosh" />
-        </div>
-      </div>
-
-      <div class="field-row">
-        <div class="field">
-          <label class="field-label" for="cfg-branch">Branch</label>
-          <input id="cfg-branch" type="text" value="main" />
-        </div>
-        <div class="field">
-          <label class="field-label" for="cfg-path">Catalog File</label>
-          <input id="cfg-path" type="text" value="catalog.json" />
-        </div>
-      </div>
-
-      <form id="form-kosh-pat" autocomplete="on">
+      <form id="form-kosh-pat" autocomplete="on" style="display:grid; gap:12px;">
         <input id="cfg-pat-username" type="text" name="username" autocomplete="username" value="yantra-kosh-github-pat" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
-        <div class="field">
-          <label class="field-label" for="cfg-token">Fine-Grained GitHub PAT</label>
+
+        <div>
+          <label class="field-label" for="cfg-token">GitHub PAT</label>
           <div class="pw-wrap">
             <input id="cfg-token" name="password" type="password" class="mono-input" placeholder="github_pat_..." autocomplete="current-password" />
             <button type="button" class="pw-eye-btn" data-eye-target="cfg-token" aria-label="Show or hide GitHub PAT" title="Show / Hide PAT">👁</button>
           </div>
-          <div class="security-note">
-            <span id="pat-storage-badge">🔒 SESSIONSTORAGE ONLY · AUTO-LOCKS ON IDLE</span>
-            <div style="display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap;">
-              <label style="display:inline-flex; align-items:center; gap:4px; cursor:pointer;" title="Remember PAT in this browser for quicker re-entry (Log Out preserves saved PAT)">
-                <input id="cfg-save-pat" type="checkbox" style="width:auto; accent-color:var(--agni);" />
-                SAVE PAT
-              </label>
-              <button id="btn-forget-saved-creds" type="button" class="btn-xs btn-ghost" style="padding:1px 6px; font-size:10px;" title="Explicitly forget saved PAT, passphrase & Passkey on this device">Forget Saved</button>
-              <label style="display:inline-flex; align-items:center; gap:4px;">
-                IDLE:
-                <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:2px 6px; font-size:10px;">
-                  <option value="5">5m</option>
-                  <option value="15" selected>15m</option>
-                  <option value="30">30m</option>
-                  <option value="60">60m</option>
-                </select>
-              </label>
-            </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; flex-wrap:wrap; font-size:13px; color:var(--ink-muted);">
+            <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
+              <input id="cfg-save-pat" type="checkbox" style="width:auto; accent-color:var(--agni);" />
+              <span>Remember PAT on this device</span>
+            </label>
+            <button id="btn-forget-saved-creds" type="button" class="btn-xs btn-ghost" style="padding:2px 6px; font-size:12px;" title="Forget saved PAT & Passkey on this device">Forget Saved</button>
           </div>
         </div>
 
-        <div style="display:grid; gap:8px;">
-          <button id="btn-unlock" type="submit" class="btn-primary" style="width:100%; padding:10px;">Verify Write Access &amp; Open Admin Console</button>
-          <button id="btn-readonly-preview" type="button" class="btn-ghost" style="width:100%;">Open Public Catalog (Read-Only / Download Only)</button>
+        <button id="btn-unlock" type="submit" class="btn-primary" style="width:100%; padding:10px; font-size:15.5px;">Open Kosh Console</button>
+
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:2px;">
+          <button id="btn-readonly-preview" type="button" class="btn-ghost btn-sm" style="padding:4px 2px;">Browse Read-Only →</button>
+          <span class="mono" id="pat-storage-badge" style="color:var(--ink-muted); font-size:9.5px;">AUTO-LOCK: 15M</span>
         </div>
+
+        <details class="oauth-cfg" style="margin-top:2px;">
+          <summary>⚙ Repository &amp; Auto-Lock Settings</summary>
+          <div class="oauth-cfg-body" style="margin-top:10px;">
+            <div class="field-row">
+              <div class="field" style="margin-bottom:6px;">
+                <label class="field-label" for="cfg-owner">Org / Owner</label>
+                <input id="cfg-owner" type="text" value="Project-Yantra" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label class="field-label" for="cfg-repo">Repository</label>
+                <input id="cfg-repo" type="text" value="yantra-kosh" />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field" style="margin-bottom:6px;">
+                <label class="field-label" for="cfg-branch">Branch</label>
+                <input id="cfg-branch" type="text" value="main" />
+              </div>
+              <div class="field" style="margin-bottom:6px;">
+                <label class="field-label" for="cfg-path">File Path</label>
+                <input id="cfg-path" type="text" value="catalog.json" />
+              </div>
+            </div>
+            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+              <span class="mono" style="color:var(--wood);">IDLE AUTO-LOCK</span>
+              <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:4px 8px; font-size:11px;">
+                <option value="5">5 min</option>
+                <option value="15" selected>15 min</option>
+                <option value="30">30 min</option>
+                <option value="60">60 min</option>
+              </select>
+            </div>
+          </div>
+        </details>
       </form>
     </div>
   </section>
@@ -783,6 +739,7 @@
               <input id="modal-google-client-id" type="text" class="mono-input" placeholder="xxxx.apps.googleusercontent.com" />
               <button id="btn-modal-save-client-id" type="button" class="btn-xs">Save</button>
             </div>
+            <div class="helper-text" style="margin-top:0; font-size:12px;">Authorized JS Origin: <span class="mono" id="modal-origin-hint"></span></div>
           </div>
         </details>
 
@@ -1287,9 +1244,10 @@
       } catch (_) {}
       const badge = $('pat-storage-badge');
       if (badge) {
+        const mins = Math.round((state.idle.timeoutMs || 900000) / 60000);
         badge.textContent = shouldSave
-          ? '💾 SAVED IN BROWSER · AUTO-LOCKS ON IDLE'
-          : '🔒 SESSIONSTORAGE ONLY · AUTO-LOCKS ON IDLE';
+          ? `SAVED · AUTO-LOCK ${mins}M`
+          : `SESSION ONLY · AUTO-LOCK ${mins}M`;
       }
     }
 
@@ -1481,7 +1439,7 @@
       const supported = isPasskeySupported();
       const hasPk = supported && Boolean(findKoshPasskey(fileName));
       const cleanName = String(fileName || 'my-key-vault').trim().replace(/\.yantra-vault$/i, '');
-      ['gate', 'modal'].forEach((prefix) => {
+      ['modal'].forEach((prefix) => {
         const pkBtn = $(`btn-${prefix}-passkey-unlock`);
         if (pkBtn) pkBtn.style.display = hasPk ? 'inline-block' : 'none';
         const userEl = $(`${prefix}-vault-username`);
@@ -1499,7 +1457,6 @@
     function applySavedPassphraseToInputs(fileName = '') {
       const saved = readSharedVaultPassphrase(fileName);
       if (!saved) return;
-      if ($('gate-vault-pass') && !$('gate-vault-pass').value) $('gate-vault-pass').value = saved;
       if ($('modal-vault-pass') && !$('modal-vault-pass').value) $('modal-vault-pass').value = saved;
       updatePasskeyButtonsUI(fileName);
     }
@@ -1519,6 +1476,7 @@
       if (gateSel) gateSel.value = String(valid);
       persistSessionSnapshot();
       updateAutoLockDisplay();
+      syncSavedKoshPat($('cfg-token')?.value || '', Boolean($('cfg-save-pat')?.checked));
     }
 
     function persistSessionSnapshot() {
@@ -1620,8 +1578,7 @@
       state.sessionKeys = {};
       state.liveFetchedModels = {};
 
-      $('gate-vault-pass').value = '';
-      $('modal-vault-pass').value = '';
+      if ($('modal-vault-pass')) $('modal-vault-pass').value = '';
       applySavedPassphraseToInputs();
 
       document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
@@ -1777,9 +1734,9 @@
       const signedIn = Boolean(state.googleAuth.accessToken && Date.now() < state.googleAuth.expiresAt);
       const origin = window.location.origin;
 
-      if ($('gate-origin-hint')) $('gate-origin-hint').textContent = origin;
+      if ($('modal-origin-hint')) $('modal-origin-hint').textContent = origin;
 
-      ['gate', 'modal'].forEach((prefix) => {
+      ['modal'].forEach((prefix) => {
         const cidInput = $(`${prefix}-google-client-id`);
         const detailsEl = $(`${prefix}-oauth-details`);
         const summaryEl = $(`${prefix}-oauth-summary`);
@@ -1874,7 +1831,7 @@
       if (!cid) {
         msgEl.className = 'helper-text err';
         msgEl.textContent = 'Enter and save your Google OAuth Client ID above first.';
-        ['gate-oauth-details', 'modal-oauth-details'].forEach((id) => {
+        ['modal-oauth-details'].forEach((id) => {
           const el = $(id);
           if (el) el.open = true;
         });
@@ -1901,7 +1858,7 @@
           state.googleAuth.accessToken = resp.access_token;
           state.googleAuth.expiresAt = Date.now() + (Number(resp.expires_in || 3500) * 1000);
           state.googleAuth.email = await fetchGoogleUserEmail(resp.access_token);
-          ['gate-oauth-details', 'modal-oauth-details'].forEach((id) => {
+          ['modal-oauth-details'].forEach((id) => {
             const el = $(id);
             if (el) el.open = false;
           });
@@ -3665,19 +3622,14 @@
       toast('Downloaded catalog.json');
     }
 
-    $('btn-gate-save-client-id').addEventListener('click', () => { saveGoogleClientId($('gate-google-client-id').value); toast('Saved Google OAuth Client ID'); });
     $('btn-modal-save-client-id').addEventListener('click', () => { saveGoogleClientId($('modal-google-client-id').value); toast('Saved Google OAuth Client ID'); });
-    $('btn-gate-google-signin').addEventListener('click', () => signInWithGoogleForVault($('gate-vault-msg')));
     $('btn-modal-google-signin').addEventListener('click', () => signInWithGoogleForVault($('modal-vault-msg')));
-    $('btn-gate-google-signout').addEventListener('click', () => { signOutGoogle(); $('gate-vault-msg').textContent = 'Signed out of Google Drive.'; });
     $('btn-modal-google-signout').addEventListener('click', () => { signOutGoogle(); $('modal-vault-msg').textContent = 'Signed out of Google Drive.'; });
-    $('btn-gate-refresh-vaults').addEventListener('click', () => listCloudVaultFiles($('gate-vault-msg')).catch((e) => { $('gate-vault-msg').className = 'helper-text err'; $('gate-vault-msg').textContent = e.message; }));
-    $('btn-modal-refresh-vaults').addEventListener('click', () => listCloudVaultFiles($('modal-vault-msg')).catch((e) => { $('modal-vault-msg').className = 'helper-text err'; $('modal-vault-msg').textContent = e.message; });
-    $('gate-vault-select').addEventListener('change', (e) => {
-      state.googleAuth.selectedVaultId = e.target.value;
-      const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === e.target.value);
-      if (f) { $('gate-vault-pass').value = ''; applySavedPassphraseToInputs(f.name); }
-      syncGoogleVaultUI();
+    $('btn-modal-refresh-vaults').addEventListener('click', () => {
+      listCloudVaultFiles($('modal-vault-msg')).catch((e) => {
+        $('modal-vault-msg').className = 'helper-text err';
+        $('modal-vault-msg').textContent = e.message;
+      });
     });
     $('modal-vault-select').addEventListener('change', (e) => {
       state.googleAuth.selectedVaultId = e.target.value;
@@ -3685,24 +3637,9 @@
       if (f) { $('modal-vault-pass').value = ''; applySavedPassphraseToInputs(f.name); }
       syncGoogleVaultUI();
     });
-    $('form-gate-vault').addEventListener('submit', (e) => {
-      e.preventDefault();
-      decryptSelectedCloudVault($('gate-vault-select'), $('gate-vault-pass'), $('gate-vault-msg'), true);
-    });
     $('form-modal-vault').addEventListener('submit', (e) => {
       e.preventDefault();
       decryptSelectedCloudVault($('modal-vault-select'), $('modal-vault-pass'), $('modal-vault-msg'), false);
-    });
-    $('btn-gate-passkey-unlock').addEventListener('click', async () => {
-      try {
-        const f = (state.googleAuth.vaultFiles || []).find((x) => x.id === $('gate-vault-select').value);
-        const phrase = await unlockKoshPassphraseWithPasskey(f?.name || '');
-        $('gate-vault-pass').value = phrase;
-        await decryptSelectedCloudVault($('gate-vault-select'), $('gate-vault-pass'), $('gate-vault-msg'), true);
-      } catch (err) {
-        $('gate-vault-msg').className = 'helper-text err';
-        $('gate-vault-msg').textContent = err?.message || 'Passkey unlock failed.';
-      }
     });
     $('btn-modal-passkey-unlock').addEventListener('click', async () => {
       try {
@@ -3723,8 +3660,7 @@
       localStorage.removeItem(PASSKEY_VAULT_SECRETS_KEY);
       $('cfg-save-pat').checked = false;
       $('cfg-token').value = '';
-      $('gate-vault-pass').value = '';
-      $('modal-vault-pass').value = '';
+      if ($('modal-vault-pass')) $('modal-vault-pass').value = '';
       syncSavedKoshPat('', false);
       updatePasskeyButtonsUI();
       toast('Forgot all saved PAT, passphrase & Passkey credentials on this device.');
@@ -3817,6 +3753,14 @@
           if (prefs.path) $('cfg-path').value = prefs.path;
         }
       } catch (_) {}
+
+      const updateRepoPill = () => {
+        const pill = $('gate-repo-pill');
+        if (pill) pill.textContent = `${$('cfg-owner').value.trim() || 'Project-Yantra'}/${$('cfg-repo').value.trim() || 'yantra-kosh'}`;
+      };
+      $('cfg-owner').addEventListener('input', updateRepoPill);
+      $('cfg-repo').addEventListener('input', updateRepoPill);
+      updateRepoPill();
 
       const idleMins = getSavedIdleMinutes();
       state.idle.timeoutMs = idleMins * 60 * 1000;
