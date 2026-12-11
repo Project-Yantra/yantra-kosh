@@ -736,20 +736,20 @@
             <span>Found vault outside <span class="mono">YantraVault</span>. Save a copy to <span class="mono">YantraVault</span>?</span>
             <button id="btn-copy-vault-designated" type="button" class="btn-xs btn-primary">Save to YantraVault</button>
           </div>
-          <form id="form-modal-vault" class="inline-row" style="flex-wrap:wrap;" autocomplete="on">
+          <button id="btn-modal-passkey-unlock" type="button" class="btn-primary" style="display:none; width:100%; padding:10px;" title="Unlock vault with system biometric Passkey">🔐 Unlock with Passkey</button>
+          <form id="form-modal-vault" style="display:grid; gap:8px;" autocomplete="on">
             <input id="modal-vault-username" type="text" name="username" autocomplete="username" value="yantra-vault" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
-            <div class="pw-wrap" style="flex:1; min-width:180px;">
-              <input id="modal-vault-pass" name="password" type="password" placeholder="Key Vault passphrase" autocomplete="current-password" />
-              <button type="button" class="pw-eye-btn" data-eye-target="modal-vault-pass" aria-label="Show or hide Key Vault passphrase" title="Show / Hide Passphrase">👁</button>
+            <div class="inline-row" style="flex-wrap:wrap;">
+              <div class="pw-wrap" style="flex:1; min-width:180px;">
+                <input id="modal-vault-pass" name="password" type="password" placeholder="Key Vault passphrase" autocomplete="current-password" />
+                <button type="button" class="pw-eye-btn" data-eye-target="modal-vault-pass" aria-label="Show or hide Key Vault passphrase" title="Show / Hide Passphrase">👁</button>
+              </div>
+              <button id="btn-modal-unlock-vault" type="submit" class="btn-primary btn-sm">Unlock Vault</button>
             </div>
-            <select id="modal-vault-pass-mode" class="mono-input" style="width:auto; padding:7px 8px; font-size:10.5px;" title="How to keep Key Vault passphrase for easy re-entry">
-              <option value="passkey">Passkey (Biometric)</option>
-              <option value="session">Session Only</option>
-              <option value="device">This Device</option>
-              <option value="none">OS Autofill Only</option>
-            </select>
-            <button id="btn-modal-passkey-unlock" type="button" class="btn-chandan btn-sm" style="display:none;" title="Unlock vault with system biometric Passkey">🔐 Passkey</button>
-            <button id="btn-modal-unlock-vault" type="submit" class="btn-primary btn-sm">Unlock Vault</button>
+            <label id="modal-passkey-opt-wrap" style="display:inline-flex; align-items:center; gap:6px; font-size:13px; color:var(--ink-muted); cursor:pointer;">
+              <input id="modal-enable-passkey" type="checkbox" checked style="width:auto; accent-color:var(--agni);" />
+              <span>Enable 1-tap Passkey unlock on this device</span>
+            </label>
           </form>
         </div>
 
@@ -1658,19 +1658,12 @@
       const supported = isPasskeySupported();
       const hasPk = supported && Boolean(findKoshPasskey(fileName));
       const cleanName = String(fileName || 'my-key-vault').trim().replace(/\.yantra-vault$/i, '');
-      ['modal'].forEach((prefix) => {
-        const pkBtn = $(`btn-${prefix}-passkey-unlock`);
-        if (pkBtn) pkBtn.style.display = hasPk ? 'inline-block' : 'none';
-        const userEl = $(`${prefix}-vault-username`);
-        if (userEl) userEl.value = `yantra-vault · ${cleanName}`;
-        const modeSel = $(`${prefix}-vault-pass-mode`);
-        if (modeSel) {
-          const pkOpt = modeSel.querySelector('option[value="passkey"]');
-          if (pkOpt) pkOpt.disabled = !supported;
-          if (!supported && modeSel.value === 'passkey') modeSel.value = 'session';
-          else if (hasPk) modeSel.value = 'passkey';
-        }
-      });
+      const pkBtn = $('btn-modal-passkey-unlock');
+      if (pkBtn) pkBtn.style.display = hasPk ? 'block' : 'none';
+      const userEl = $('modal-vault-username');
+      if (userEl) userEl.value = `yantra-vault · ${cleanName}`;
+      const optWrap = $('modal-passkey-opt-wrap');
+      if (optWrap) optWrap.style.display = supported && !hasPk ? 'inline-flex' : 'none';
     }
 
     function applySavedPassphraseToInputs(fileName = '') {
@@ -2197,18 +2190,15 @@
           } catch (_) {}
         }
 
-        const modeSel = $('modal-vault-pass-mode');
-        const chosenMode = modeSel ? modeSel.value : 'passkey';
+        const enablePk = Boolean($('modal-enable-passkey')?.checked);
         let pkStatusNote = '';
-        if (chosenMode === 'passkey') {
+        if (enablePk && isPasskeySupported()) {
           if (!findKoshPasskey(chosenFile?.name || '')) {
             const pkRes = await saveKoshPassphraseWithPasskey(pass, chosenFile?.name || '');
             pkStatusNote = pkRes.ok ? ' · Passkey enrolled.' : ` · ${pkRes.message}`;
           } else {
             pkStatusNote = ' · Passkey ready.';
           }
-        } else {
-          writeSharedVaultPassphrase(pass, chosenMode, chosenFile?.name || '');
         }
         updatePasskeyButtonsUI(chosenFile?.name || '');
 
