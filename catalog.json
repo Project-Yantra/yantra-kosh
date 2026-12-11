@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-11T04:32:08.463Z",
+  "updatedAt": "2026-12-11T05:05:00.000Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -97,6 +97,27 @@
               "name": "Saaras v3",
               "tier": "standard",
               "active": true
+            }
+          ]
+        },
+        {
+          "id": "sarvam-dictate",
+          "name": "Sarvam Dictate (Clean Indic Dictation)",
+          "categoryId": "audio-processing",
+          "capabilities": [
+            "transcription",
+            "audio"
+          ],
+          "models": [
+            {
+              "id": "dictate-v1",
+              "name": "Sarvam Dictate v1",
+              "tier": "standard",
+              "active": true,
+              "limits": {
+                "maxClipSeconds": 30,
+                "maxJobSeconds": 3600
+              }
             }
           ]
         },
