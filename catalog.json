@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-11T02:17:38.297Z",
+  "updatedAt": "2026-12-11T04:30:54.970Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -972,6 +972,39 @@
               "name": "Aurora / SONAR LCMs (Watchlist)",
               "tier": "research",
               "active": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "name": "OpenRouter",
+      "protocol": "openai-compatible",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer",
+      "families": [
+        {
+          "id": "openrouter-free",
+          "name": "OpenRouter Free",
+          "categoryId": "open-weight-general",
+          "capabilities": [
+            "chat",
+            "reasoning"
+          ],
+          "models": [
+            {
+              "id": "openrouter/free",
+              "name": "OpenRouter Free Router",
+              "tier": "standard",
+              "active": true,
+              "capabilities": [
+                "chat",
+                "reasoning",
+                "timeseries",
+                "research"
+              ]
             }
           ]
         }
