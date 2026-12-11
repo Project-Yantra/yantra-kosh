@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-09T15:30:00Z",
+  "updatedAt": "2026-12-11T02:17:38.297Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -313,6 +313,28 @@
               "active": true,
               "capabilities": [
                 "video_gen"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gemini-transcribe",
+          "name": "Gemini Transcribe",
+          "categoryId": "audio-processing",
+          "capabilities": [
+            "audio",
+            "transcription"
+          ],
+          "models": [
+            {
+              "id": "gemini-transcribe-1",
+              "name": "Gemini Transcribe 1",
+              "tier": "standard",
+              "active": true,
+              "capabilities": [
+                "audio",
+                "transcription",
+                "tts"
               ]
             }
           ]
