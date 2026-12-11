@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-11T05:05:00.000Z",
+  "updatedAt": "2026-12-11T06:41:11.260Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -1023,6 +1023,8 @@
               "capabilities": [
                 "chat",
                 "reasoning",
+                "transcription",
+                "translation",
                 "timeseries",
                 "research"
               ]
