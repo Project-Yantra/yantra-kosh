@@ -616,75 +616,62 @@
           <use href="#yantra-seal"></use>
         </svg>
         <div>
-          <div class="auth-kicker">PROJECT YANTRA · REGISTRY</div>
+          <div class="auth-kicker">PROJECT YANTRA · MODEL REGISTRY</div>
           <h1 class="auth-title">Yantra Kosh</h1>
         </div>
       </div>
-      <p class="auth-sub" style="margin-bottom:16px;">Enter your GitHub PAT for <span class="mono" id="gate-repo-pill">Project-Yantra/yantra-kosh</span> to manage and publish models.</p>
+      <p class="auth-sub" style="margin-bottom:18px;">Sign in once with Google to open the Model Catalog, sync drafts in <span class="mono">YantraKosh</span>, and unlock your <span class="mono">YantraVault</span> keys only when verifying APIs or publishing.</p>
 
       <div id="auth-status" class="status-banner"></div>
       <div id="draft-recovery-banner" class="status-banner info" style="display:none;"></div>
 
-      <form id="form-kosh-pat" autocomplete="on" style="display:grid; gap:12px;">
-        <input id="cfg-pat-username" type="text" name="username" autocomplete="username" value="yantra-kosh-github-pat" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
+      <div style="display:grid; gap:10px;">
+        <button id="btn-google-enter" type="button" class="btn-primary" style="width:100%; padding:11px 14px; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px;">
+          <span>Continue with Google</span>
+        </button>
 
-        <div>
-          <label class="field-label" for="cfg-token">GitHub PAT</label>
-          <div class="pw-wrap">
-            <input id="cfg-token" name="password" type="password" class="mono-input" placeholder="github_pat_..." autocomplete="current-password" />
-            <button type="button" class="pw-eye-btn" data-eye-target="cfg-token" aria-label="Show or hide GitHub PAT" title="Show / Hide PAT">👁</button>
+        <button id="btn-readonly-preview" type="button" class="btn-ghost" style="width:100%; padding:8px;">
+          Browse Public Catalog (Read-Only) →
+        </button>
+      </div>
+
+      <details class="oauth-cfg" style="margin-top:16px;">
+        <summary>⚙ Repository &amp; Session Settings</summary>
+        <div class="oauth-cfg-body" style="margin-top:10px;">
+          <div class="field-row">
+            <div class="field" style="margin-bottom:6px;">
+              <label class="field-label" for="cfg-owner">Org / Owner</label>
+              <input id="cfg-owner" type="text" value="Project-Yantra" />
+            </div>
+            <div class="field" style="margin-bottom:6px;">
+              <label class="field-label" for="cfg-repo">Repository</label>
+              <input id="cfg-repo" type="text" value="yantra-kosh" />
+            </div>
           </div>
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:7px; flex-wrap:wrap; font-size:13px; color:var(--ink-muted);">
-            <label style="display:inline-flex; align-items:center; gap:5px; cursor:pointer;">
-              <input id="cfg-save-pat" type="checkbox" style="width:auto; accent-color:var(--agni);" />
-              <span>Remember PAT on this device</span>
-            </label>
-            <button id="btn-forget-saved-creds" type="button" class="btn-xs btn-ghost" style="padding:2px 6px; font-size:12px;" title="Forget saved PAT & Passkey on this device">Forget Saved</button>
+          <div class="field-row">
+            <div class="field" style="margin-bottom:6px;">
+              <label class="field-label" for="cfg-branch">Branch</label>
+              <input id="cfg-branch" type="text" value="main" />
+            </div>
+            <div class="field" style="margin-bottom:6px;">
+              <label class="field-label" for="cfg-path">File Path</label>
+              <input id="cfg-path" type="text" value="catalog.json" />
+            </div>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <span class="mono" style="color:var(--wood);">IDLE AUTO-LOCK</span>
+            <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:4px 8px; font-size:11px;">
+              <option value="5">5 min</option>
+              <option value="15" selected>15 min</option>
+              <option value="30">30 min</option>
+              <option value="60">60 min</option>
+            </select>
+          </div>
+          <div style="display:flex; justify-content:flex-end; margin-top:4px;">
+            <button id="btn-forget-saved-creds" type="button" class="btn-xs btn-ghost" title="Forget saved Passkey & passphrase on this device">Forget Saved Passkey</button>
           </div>
         </div>
-
-        <button id="btn-unlock" type="submit" class="btn-primary" style="width:100%; padding:10px; font-size:15.5px;">Open Kosh Console</button>
-
-        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; padding-top:2px;">
-          <button id="btn-readonly-preview" type="button" class="btn-ghost btn-sm" style="padding:4px 2px;">Browse Read-Only →</button>
-          <span class="mono" id="pat-storage-badge" style="color:var(--ink-muted); font-size:9.5px;">AUTO-LOCK: 15M</span>
-        </div>
-
-        <details class="oauth-cfg" style="margin-top:2px;">
-          <summary>⚙ Repository &amp; Auto-Lock Settings</summary>
-          <div class="oauth-cfg-body" style="margin-top:10px;">
-            <div class="field-row">
-              <div class="field" style="margin-bottom:6px;">
-                <label class="field-label" for="cfg-owner">Org / Owner</label>
-                <input id="cfg-owner" type="text" value="Project-Yantra" />
-              </div>
-              <div class="field" style="margin-bottom:6px;">
-                <label class="field-label" for="cfg-repo">Repository</label>
-                <input id="cfg-repo" type="text" value="yantra-kosh" />
-              </div>
-            </div>
-            <div class="field-row">
-              <div class="field" style="margin-bottom:6px;">
-                <label class="field-label" for="cfg-branch">Branch</label>
-                <input id="cfg-branch" type="text" value="main" />
-              </div>
-              <div class="field" style="margin-bottom:6px;">
-                <label class="field-label" for="cfg-path">File Path</label>
-                <input id="cfg-path" type="text" value="catalog.json" />
-              </div>
-            </div>
-            <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-              <span class="mono" style="color:var(--wood);">IDLE AUTO-LOCK</span>
-              <select id="cfg-idle-minutes" class="mono-input" style="width:auto; padding:4px 8px; font-size:11px;">
-                <option value="5">5 min</option>
-                <option value="15" selected>15 min</option>
-                <option value="30">30 min</option>
-                <option value="60">60 min</option>
-              </select>
-            </div>
-          </div>
-        </details>
-      </form>
+      </details>
     </div>
   </section>
 
@@ -702,13 +689,13 @@
 
       <div class="mast-right">
         <span id="sync-pill" class="pill synced"><span class="dot"></span><span id="sync-label">Synced</span></span>
-        <button id="autolock-pill" type="button" class="pill lcd" style="display:none;" title="Inactivity auto-lock countdown. Click to cycle idle timeout.">🔒 <span id="autolock-countdown">15:00</span></button>
-        <button id="btn-session-keys" class="btn-sm" title="Load cloud .yantra-vault from Google Drive or set session API keys">🔑 Keys (<span id="key-count-badge">0</span>)</button>
-        <button id="btn-reload-remote" class="btn-sm" title="Re-fetch catalog.json from GitHub">↻ Reload</button>
-        <button id="btn-view-json" class="btn-sm">View / Download JSON</button>
+        <button id="autolock-pill" type="button" class="pill lcd" style="display:none;" title="Vault inactivity auto-lock countdown. Click to cycle idle timeout.">🔒 <span id="autolock-countdown">15:00</span></button>
+        <button id="btn-session-keys" class="btn-sm" title="Unlock YantraVault (.yantra-vault) on demand for API verification & publishing">🔑 <span id="vault-btn-label">Vault Locked</span> (<span id="key-count-badge">0</span>)</button>
+        <button id="btn-save-drive-draft" class="btn-sm" style="display:none;" title="Save working catalog draft into Google Drive / YantraKosh">☁ Save Draft</button>
+        <button id="btn-reload-remote" class="btn-sm" title="Re-fetch live catalog.json">↻ Reload</button>
+        <button id="btn-view-json" class="btn-sm">JSON</button>
         <button id="btn-open-publish" class="btn-sage btn-sm">Publish to GitHub</button>
-        <button id="btn-lock" class="btn-ghost btn-sm" title="Lock console temporarily">Lock</button>
-        <button id="btn-logout" class="btn-danger btn-sm" title="Sign out of Kosh & Google session (keeps saved Passkey / PAT for quick re-entry)">Log Out</button>
+        <button id="btn-logout" class="btn-danger btn-sm" title="Sign out of Google & lock vault in memory (preserves your System Passkey)">Log Out</button>
       </div>
     </header>
 
@@ -719,32 +706,21 @@
   <div class="modal-backdrop" id="modal-keys">
     <div class="modal">
       <div class="modal-header">
-        <h3>Session API Keys &amp; Cloud Key Vault</h3>
+        <h3>Ecosystem Key Vault (<span class="mono">YantraVault</span>)</h3>
         <button class="btn-ghost btn-sm" data-close="modal-keys">Close</button>
       </div>
       <p class="helper-text" style="margin-bottom:12px;">
-        Keys loaded here stay in browser memory for live <span class="mono">/models</span> discovery and live API verify pings. They are <strong>never</strong> written to <span class="mono">catalog.json</span>.
+        Your <span class="mono">.yantra-vault</span> stays locked until you verify live models or publish to GitHub. Unlocking once loads both your AI provider keys and your encrypted GitHub PAT in browser memory only.
       </p>
 
       <div class="vault-cloud-box">
         <div class="vault-cloud-head">
-          <strong style="font-size:14.5px; color:var(--wood);">Decrypt Cloud .yantra-vault (Google Drive)</strong>
-          <span class="mono" style="color:var(--chandan-ink);">OAUTH2 · PBKDF2</span>
+          <strong style="font-size:14.5px; color:var(--wood);">Cloud Key Vault (.yantra-vault)</strong>
+          <span class="mono" style="color:var(--chandan-ink);">GOOGLE DRIVE · AES-GCM-256</span>
         </div>
 
-        <details id="modal-oauth-details" class="oauth-cfg">
-          <summary id="modal-oauth-summary">⚙ Google OAuth Client ID</summary>
-          <div class="oauth-cfg-body">
-            <div class="inline-row">
-              <input id="modal-google-client-id" type="text" class="mono-input" placeholder="xxxx.apps.googleusercontent.com" />
-              <button id="btn-modal-save-client-id" type="button" class="btn-xs">Save</button>
-            </div>
-            <div class="helper-text" style="margin-top:0; font-size:12px;">Authorized JS Origin: <span class="mono" id="modal-origin-hint"></span></div>
-          </div>
-        </details>
-
         <div id="modal-google-signed-out" class="inline-row">
-          <button id="btn-modal-google-signin" type="button" class="btn-chandan btn-sm" style="width:100%;">Sign in with Google &amp; Find .yantra-vault</button>
+          <button id="btn-modal-google-signin" type="button" class="btn-chandan btn-sm" style="width:100%;">Sign in with Google to Access YantraVault</button>
         </div>
 
         <div id="modal-google-signed-in" style="display:none; gap:8px;">
@@ -752,10 +728,14 @@
             <span class="tag tag-key-ok" id="modal-google-email">● Signed in</span>
             <div class="inline-row" style="gap:5px;">
               <button id="btn-modal-refresh-vaults" type="button" class="btn-xs">↻ Refresh</button>
-              <button id="btn-modal-google-signout" type="button" class="btn-xs btn-ghost">Sign out</button>
+              <button id="btn-lock-vault-only" type="button" class="btn-xs btn-ghost" style="display:none;">Lock Vault</button>
             </div>
           </div>
           <select id="modal-vault-select" class="mono-input"></select>
+          <div id="modal-move-vault-banner" style="display:none; padding:8px 10px; border-radius:7px; background:rgba(194,155,56,0.14); border:1px solid var(--chandan); font-size:13px; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+            <span>Found vault outside <span class="mono">YantraVault</span>. Save a copy to <span class="mono">YantraVault</span>?</span>
+            <button id="btn-copy-vault-designated" type="button" class="btn-xs btn-primary">Save to YantraVault</button>
+          </div>
           <form id="form-modal-vault" class="inline-row" style="flex-wrap:wrap;" autocomplete="on">
             <input id="modal-vault-username" type="text" name="username" autocomplete="username" value="yantra-vault" readonly tabindex="-1" aria-hidden="true" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none;" />
             <div class="pw-wrap" style="flex:1; min-width:180px;">
@@ -769,29 +749,43 @@
               <option value="none">OS Autofill Only</option>
             </select>
             <button id="btn-modal-passkey-unlock" type="button" class="btn-chandan btn-sm" style="display:none;" title="Unlock vault with system biometric Passkey">🔐 Passkey</button>
-            <button id="btn-modal-unlock-vault" type="submit" class="btn-primary btn-sm">Decrypt &amp; Load</button>
+            <button id="btn-modal-unlock-vault" type="submit" class="btn-primary btn-sm">Unlock Vault</button>
           </form>
         </div>
 
         <div id="modal-vault-msg" class="helper-text" style="margin-top:0;"></div>
       </div>
 
-      <div class="field">
-        <label class="field-label">Manual Session Key Override (Provider ID → Key)</label>
+      <div class="field" id="github-pat-vault-section">
+        <label class="field-label">GitHub Publishing PAT (Encrypted Inside .yantra-vault)</label>
         <div class="inline-row">
-          <select id="session-key-provider" style="max-width:190px;"></select>
           <div class="pw-wrap" style="flex:1;">
-            <input id="session-key-value" type="password" class="mono-input" placeholder="Paste provider API key" autocomplete="off" />
-            <button type="button" class="pw-eye-btn" data-eye-target="session-key-value" aria-label="Show or hide provider API key" title="Show / Hide Key">👁</button>
+            <input id="vault-github-pat-input" type="password" class="mono-input" placeholder="github_pat_... (stored once inside encrypted .yantra-vault)" autocomplete="off" />
+            <button type="button" class="pw-eye-btn" data-eye-target="vault-github-pat-input" aria-label="Show or hide GitHub PAT" title="Show / Hide PAT">👁</button>
           </div>
-          <button id="btn-add-session-key" type="button" class="btn-sm">Set</button>
+          <button id="btn-save-pat-to-vault" type="button" class="btn-primary btn-sm">Save to Vault</button>
         </div>
+        <div id="vault-github-pat-status" class="helper-text"></div>
       </div>
 
-      <div id="loaded-keys-list" style="display:grid; gap:6px; margin-top:10px;"></div>
+      <details class="oauth-cfg" style="margin-bottom:12px;">
+        <summary>Manual Session Key Override (Optional)</summary>
+        <div class="oauth-cfg-body" style="margin-top:8px;">
+          <div class="inline-row">
+            <select id="session-key-provider" style="max-width:190px;"></select>
+            <div class="pw-wrap" style="flex:1;">
+              <input id="session-key-value" type="password" class="mono-input" placeholder="Paste provider API key for this session" autocomplete="off" />
+              <button type="button" class="pw-eye-btn" data-eye-target="session-key-value" aria-label="Show or hide provider API key" title="Show / Hide Key">👁</button>
+            </div>
+            <button id="btn-add-session-key" type="button" class="btn-sm">Set</button>
+          </div>
+        </div>
+      </details>
+
+      <div id="loaded-keys-list" style="display:grid; gap:6px; margin-top:8px;"></div>
 
       <div class="modal-footer">
-        <button id="btn-clear-session-keys" type="button" class="btn-danger btn-sm">Clear All Session Keys</button>
+        <button id="btn-clear-session-keys" type="button" class="btn-danger btn-sm">Lock &amp; Clear Keys</button>
         <button class="btn-primary btn-sm" data-close="modal-keys">Done</button>
       </div>
     </div>
@@ -1054,6 +1048,21 @@
       <div id="pub-validation-box" style="margin-bottom:12px;"></div>
       <div id="pub-diff-box" style="margin-bottom:14px;"></div>
 
+      <div id="pub-pat-setup-box" class="vault-cloud-box" style="display:none; margin-bottom:12px;">
+        <div class="vault-cloud-head">
+          <strong style="font-size:14px; color:var(--wood);">One-Time GitHub PAT Setup</strong>
+          <span class="mono" style="color:var(--chandan-ink);">SAVES ENCRYPTED IN .YANTRA-VAULT</span>
+        </div>
+        <p class="helper-text" style="margin-top:0;">Enter your fine-grained GitHub PAT for <span class="mono">yantra-kosh</span> once. Kosh will encrypt it straight into your <span class="mono">.yantra-vault</span> so future publishes only need your Passkey.</p>
+        <div class="inline-row">
+          <div class="pw-wrap" style="flex:1;">
+            <input id="pub-one-time-pat" type="password" class="mono-input" placeholder="github_pat_..." autocomplete="off" />
+            <button type="button" class="pw-eye-btn" data-eye-target="pub-one-time-pat" aria-label="Show or hide GitHub PAT" title="Show / Hide PAT">👁</button>
+          </div>
+          <button id="btn-pub-save-pat" type="button" class="btn-primary btn-sm">Save to Vault &amp; Ready</button>
+        </div>
+      </div>
+
       <div class="field">
         <label class="field-label" for="pub-commit-msg">Commit Message</label>
         <input id="pub-commit-msg" type="text" value="Update catalog.json via Yantra Kosh Admin" />
@@ -1087,8 +1096,11 @@
   <div id="toast" class="toast"></div>
 
   <script>
-    const SESSION_STORAGE_KEY = 'yantra_kosh_admin_v2_session';
-    const SAVED_PAT_KEY = 'yantra_kosh_saved_pat_v2';
+    const DEFAULT_GOOGLE_CLIENT_ID = '776531731529-l6orhffbgb74ponplinc98gnk8q2cgmr.apps.googleusercontent.com';
+    const DESIGNATED_VAULT_FOLDER = 'YantraVault';
+    const DESIGNATED_KOSH_FOLDER = 'YantraKosh';
+    const KOSH_DRAFT_FILENAME = 'kosh-draft-catalog.json';
+
     const SAVED_VAULT_PASSPHRASES_KEY = 'sutra_saved_vault_passphrases_v2';
     const DRAFT_BACKUP_KEY = 'yantra_kosh_draft_backup';
     const REPO_PREFS_KEY = 'yantra_kosh_admin_v2_prefs';
@@ -1097,7 +1109,7 @@
     const IDLE_PREF_KEY = 'yantra_kosh_idle_minutes';
 
     const OPENROUTER_PUBLIC_MODELS_URL = 'https://openrouter.ai/api/v1/models';
-    const GOOGLE_DRIVE_SCOPES = 'https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/userinfo.email';
+    const GOOGLE_DRIVE_SCOPES = 'https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/drive.readonly https://www.googleapis.com/auth/userinfo.email';
 
     const KNOWN_CAPABILITIES = [
       'chat', 'reasoning', 'vision', 'audio', 'transcription',
@@ -1138,13 +1150,23 @@
       verifiedModels: {},
       collapsedProviders: {},
       googleAuth: {
-        clientId: '',
+        clientId: DEFAULT_GOOGLE_CLIENT_ID,
         accessToken: '',
         expiresAt: 0,
         email: '',
         vaultFiles: [],
-        selectedVaultId: ''
+        selectedVaultId: '',
+        koshFolderId: '',
+        vaultFolderId: ''
       },
+      unlockedVault: {
+        fileId: '',
+        fileName: '',
+        folderName: '',
+        passphrase: '',
+        payload: null
+      },
+      pendingPostUnlockAction: null,
       idle: {
         timeoutMs: 15 * 60 * 1000,
         lastActivityAt: Date.now(),
@@ -1230,25 +1252,222 @@
       btn.textContent = show ? '🙈' : '👁';
     });
 
-    /* ================= PAT & CROSS-APP VAULT PASSPHRASE STORAGE ================= */
-    function getSavedKoshPat() {
-      try { return (localStorage.getItem(SAVED_PAT_KEY) || '').trim(); }
-      catch (_) { return ''; }
+    /* ================= CROSS-APP VAULT PASSPHRASE STORAGE & ENCRYPTION ================= */
+    async function encryptYantraEnvelope(payloadObj, passphrase) {
+      const encoder = new TextEncoder();
+      const salt = crypto.getRandomValues(new Uint8Array(16));
+      const iv = crypto.getRandomValues(new Uint8Array(12));
+      const keyMaterial = await crypto.subtle.importKey('raw', encoder.encode(passphrase), 'PBKDF2', false, ['deriveKey']);
+      const key = await crypto.subtle.deriveKey(
+        { name: 'PBKDF2', salt, iterations: 250000, hash: 'SHA-256' },
+        keyMaterial,
+        { name: 'AES-GCM', length: 256 },
+        false,
+        ['encrypt']
+      );
+      const plaintext = encoder.encode(JSON.stringify(payloadObj));
+      const ciphertext = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, key, plaintext);
+      return {
+        format: 'yantra-vault',
+        version: '2.0',
+        salt: bytesToB64(salt),
+        iv: bytesToB64(iv),
+        ciphertext: bytesToB64(new Uint8Array(ciphertext)),
+        createdAt: new Date().toISOString()
+      };
     }
 
-    function syncSavedKoshPat(token, shouldSave) {
-      const clean = String(token || '').trim();
+    async function ensureDriveRootFolder(folderName) {
+      const token = state.googleAuth.accessToken;
+      if (!token) throw new Error('Sign in with Google first.');
+      const escaped = folderName.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+      const q = `trashed = false and mimeType = 'application/vnd.google-apps.folder' and name = '${escaped}' and 'root' in parents`;
+      const res = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name)&pageSize=1`, {
+        headers: { Authorization: `Bearer ${token}` }
+      });
+      const data = await res.json().catch(() => ({}));
+      if (res.ok && Array.isArray(data.files) && data.files[0]?.id) return data.files[0].id;
+
+      const createRes = await fetch('https://www.googleapis.com/drive/v3/files?fields=id,name', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name: folderName, mimeType: 'application/vnd.google-apps.folder', parents: ['root'] })
+      });
+      const created = await createRes.json().catch(() => ({}));
+      if (!createRes.ok || !created.id) throw new Error(created.error?.message || `Could not create Drive folder ${folderName}`);
+      return created.id;
+    }
+
+    async function uploadOrUpdateDriveFile({ fileId = '', folderId = '', fileName, contentText, mimeType = 'application/json' }) {
+      const token = state.googleAuth.accessToken;
+      if (!token) throw new Error('Sign in with Google first.');
+      const boundary = 'yantra_kosh_' + Date.now();
+      const metadata = fileId
+        ? { name: fileName, mimeType }
+        : { name: fileName, mimeType, ...(folderId ? { parents: [folderId] } : {}) };
+      const body =
+        `--${boundary}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n` +
+        `${JSON.stringify(metadata)}\r\n` +
+        `--${boundary}\r\nContent-Type: ${mimeType}\r\n\r\n` +
+        `${contentText}\r\n--${boundary}--`;
+      const url = fileId
+        ? `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=multipart&fields=id,name,parents`
+        : `https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart&fields=id,name,parents`;
+      const res = await fetch(url, {
+        method: fileId ? 'PATCH' : 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': `multipart/related; boundary=${boundary}`
+        },
+        body
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error?.message || `Drive upload failed (HTTP ${res.status})`);
+      return data;
+    }
+
+    async function saveDraftToDriveKoshFolder() {
+      if (!state.googleAuth.accessToken) { toast('Sign in with Google to save drafts to Drive.'); return; }
       try {
-        if (shouldSave && clean) localStorage.setItem(SAVED_PAT_KEY, clean);
-        else if (!shouldSave) localStorage.removeItem(SAVED_PAT_KEY);
-      } catch (_) {}
-      const badge = $('pat-storage-badge');
-      if (badge) {
-        const mins = Math.round((state.idle.timeoutMs || 900000) / 60000);
-        badge.textContent = shouldSave
-          ? `SAVED · AUTO-LOCK ${mins}M`
-          : `SESSION ONLY · AUTO-LOCK ${mins}M`;
+        const folderId = state.googleAuth.koshFolderId || await ensureDriveRootFolder(DESIGNATED_KOSH_FOLDER);
+        state.googleAuth.koshFolderId = folderId;
+        const q = `trashed = false and '${folderId}' in parents and name = '${KOSH_DRAFT_FILENAME}'`;
+        const findRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)&pageSize=1`, {
+          headers: { Authorization: `Bearer ${state.googleAuth.accessToken}` }
+        });
+        const found = await findRes.json().catch(() => ({}));
+        const existingId = found.files?.[0]?.id || '';
+        const copy = deepClone(state.catalog);
+        copy.updatedAt = new Date().toISOString();
+        await uploadOrUpdateDriveFile({
+          fileId: existingId,
+          folderId,
+          fileName: KOSH_DRAFT_FILENAME,
+          contentText: JSON.stringify(copy, null, 2) + '\n',
+          mimeType: 'application/json'
+        });
+        toast(`Saved draft → Google Drive / ${DESIGNATED_KOSH_FOLDER}/${KOSH_DRAFT_FILENAME}`);
+      } catch (err) {
+        toast('Drive draft save failed: ' + (err?.message || 'unknown error'));
       }
+    }
+
+    async function checkAndOfferDriveDraft(remoteCatalog) {
+      if (!state.googleAuth.accessToken) return remoteCatalog;
+      try {
+        const folderId = state.googleAuth.koshFolderId || await ensureDriveRootFolder(DESIGNATED_KOSH_FOLDER);
+        state.googleAuth.koshFolderId = folderId;
+        const q = `trashed = false and '${folderId}' in parents and name = '${KOSH_DRAFT_FILENAME}'`;
+        const findRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,modifiedTime)&pageSize=1`, {
+          headers: { Authorization: `Bearer ${state.googleAuth.accessToken}` }
+        });
+        const found = await findRes.json().catch(() => ({}));
+        const draftFile = found.files?.[0];
+        if (!draftFile?.id) return remoteCatalog;
+        const contentRes = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(draftFile.id)}?alt=media`, {
+          headers: { Authorization: `Bearer ${state.googleAuth.accessToken}` }
+        });
+        if (!contentRes.ok) return remoteCatalog;
+        const draftCat = normalizeCatalogV2(await contentRes.json());
+        const diffs = computeCatalogDiff(remoteCatalog, draftCat);
+        if (diffs.length > 0 && confirm(`Found an unpublished draft in Drive / ${DESIGNATED_KOSH_FOLDER} (${diffs.length} change(s)). Resume it?`)) {
+          return { catalog: draftCat, isDraft: true };
+        }
+      } catch (_) {}
+      return { catalog: remoteCatalog, isDraft: false };
+    }
+
+    async function saveGitHubPatIntoUnlockedVault(rawPat) {
+      const cleanPat = String(rawPat || '').trim();
+      if (!cleanPat) throw new Error('Enter a GitHub PAT first.');
+      if (!state.unlockedVault.payload || !state.unlockedVault.passphrase) {
+        throw new Error('Unlock your .yantra-vault first.');
+      }
+      // Verify write access to yantra-kosh before saving PAT
+      const owner = state.session?.owner || $('cfg-owner').value.trim() || 'Project-Yantra';
+      const repo = state.session?.repo || $('cfg-repo').value.trim() || 'yantra-kosh';
+      const user = await ghFetch('https://api.github.com/user', cleanPat);
+      const repoData = await ghFetch(`https://api.github.com/repos/${owner}/${repo}`, cleanPat);
+      if (!repoData.permissions || !repoData.permissions.push) {
+        throw new Error(`This PAT does not have Contents write permission on ${owner}/${repo}.`);
+      }
+
+      const nextPayload = deepClone(state.unlockedVault.payload);
+      nextPayload.labKeys = nextPayload.labKeys || {};
+      nextPayload.labKeys.github = {
+        labId: 'github',
+        apiKey: cleanPat,
+        updatedAt: new Date().toISOString()
+      };
+      nextPayload.updatedAt = new Date().toISOString();
+
+      const envelope = await encryptYantraEnvelope(nextPayload, state.unlockedVault.passphrase);
+      const targetName = (state.unlockedVault.fileName || 'my-key-vault.yantra-vault').endsWith('.yantra-vault')
+        ? state.unlockedVault.fileName
+        : `${state.unlockedVault.fileName}.yantra-vault`;
+
+      const uploaded = await uploadOrUpdateDriveFile({
+        fileId: state.unlockedVault.fileId,
+        folderId: state.unlockedVault.fileId ? '' : await ensureDriveRootFolder(DESIGNATED_VAULT_FOLDER),
+        fileName: targetName,
+        contentText: JSON.stringify(envelope, null, 2),
+        mimeType: 'application/json'
+      });
+
+      state.unlockedVault.payload = nextPayload;
+      if (uploaded.id) state.unlockedVault.fileId = uploaded.id;
+      if (state.session) {
+        state.session.token = cleanPat;
+        state.session.user = user.login;
+        state.session.readOnly = false;
+      }
+      updateKeyBadge();
+      updateMastheadMeta();
+      return user.login;
+    }
+
+    async function copyUnlockedVaultToDesignatedFolder() {
+      if (!state.unlockedVault.payload || !state.unlockedVault.passphrase) {
+        throw new Error('Unlock your Key Vault first before saving it into YantraVault.');
+      }
+      const vaultFolderId = await ensureDriveRootFolder(DESIGNATED_VAULT_FOLDER);
+      state.googleAuth.vaultFolderId = vaultFolderId;
+      const cleanBase = (state.unlockedVault.fileName || 'my-key-vault').replace(/\.yantra-vault$/i, '');
+      const fileName = `${cleanBase}.yantra-vault`;
+      const nextPayload = deepClone(state.unlockedVault.payload);
+      nextPayload.keyVaultStorage = {
+        ...(nextPayload.keyVaultStorage || {}),
+        provider: 'google-drive',
+        folderName: DESIGNATED_VAULT_FOLDER,
+        folderId: vaultFolderId,
+        fileName: cleanBase
+      };
+      nextPayload.updatedAt = new Date().toISOString();
+      const envelope = await encryptYantraEnvelope(nextPayload, state.unlockedVault.passphrase);
+
+      // Check if a file with same name already exists in YantraVault
+      const q = `trashed = false and '${vaultFolderId}' in parents and name = '${fileName.replace(/'/g, "\\'")}'`;
+      const existingRes = await fetch(`https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id)&pageSize=1`, {
+        headers: { Authorization: `Bearer ${state.googleAuth.accessToken}` }
+      });
+      const existingData = await existingRes.json().catch(() => ({}));
+      const targetId = existingData.files?.[0]?.id || '';
+
+      const uploaded = await uploadOrUpdateDriveFile({
+        fileId: targetId,
+        folderId: targetId ? '' : vaultFolderId,
+        fileName,
+        contentText: JSON.stringify(envelope, null, 2),
+        mimeType: 'application/json'
+      });
+
+      state.unlockedVault.fileId = uploaded.id;
+      state.unlockedVault.folderName = DESIGNATED_VAULT_FOLDER;
+      state.unlockedVault.payload = nextPayload;
+      state.googleAuth.selectedVaultId = uploaded.id;
+      saveLastVaultForEmail(state.googleAuth.email, uploaded.id);
+      await listCloudVaultFiles($('modal-vault-msg'));
+      toast(`Saved ${fileName} into Google Drive / ${DESIGNATED_VAULT_FOLDER}`);
     }
 
     function buildVaultPassphraseKeys(fileName = '') {
@@ -1467,6 +1686,10 @@
       return [5, 15, 30, 60].includes(raw) ? raw : 15;
     }
 
+    function isVaultUnlockedInMemory() {
+      return Boolean(state.unlockedVault.payload || Object.keys(state.sessionKeys).length > 0 || state.session?.token);
+    }
+
     function setIdleMinutes(mins) {
       const valid = [5, 15, 30, 60].includes(Number(mins)) ? Number(mins) : 15;
       localStorage.setItem(IDLE_PREF_KEY, String(valid));
@@ -1474,34 +1697,19 @@
       state.idle.lastActivityAt = Date.now();
       const gateSel = $('cfg-idle-minutes');
       if (gateSel) gateSel.value = String(valid);
-      persistSessionSnapshot();
       updateAutoLockDisplay();
-      syncSavedKoshPat($('cfg-token')?.value || '', Boolean($('cfg-save-pat')?.checked));
-    }
-
-    function persistSessionSnapshot() {
-      if (!state.session || state.session.readOnly || !state.session.token) return;
-      try {
-        sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify({
-          ...state.session,
-          lastActivityAt: state.idle.lastActivityAt,
-          timeoutMs: state.idle.timeoutMs
-        }));
-      } catch (_) {}
     }
 
     function recordActivity() {
-      if (!state.session || state.session.readOnly) return;
-      const now = Date.now();
-      state.idle.lastActivityAt = now;
-      if (now - state.idle.lastActivityAt <= 3000) persistSessionSnapshot();
+      if (!isVaultUnlockedInMemory()) return;
+      state.idle.lastActivityAt = Date.now();
       updateAutoLockDisplay();
     }
 
     function updateAutoLockDisplay() {
       const pill = $('autolock-pill');
       const label = $('autolock-countdown');
-      if (!state.session || state.session.readOnly) {
+      if (!isVaultUnlockedInMemory()) {
         if (pill) pill.style.display = 'none';
         return;
       }
@@ -1516,17 +1724,16 @@
 
     function startAutoLockMonitor() {
       stopAutoLockMonitor();
-      if (!state.session || state.session.readOnly) return;
+      if (!isVaultUnlockedInMemory()) return;
       state.idle.lastActivityAt = Date.now();
-      persistSessionSnapshot();
       updateAutoLockDisplay();
       state.idle.intervalId = setInterval(() => {
-        if (!state.session || state.session.readOnly) {
+        if (!isVaultUnlockedInMemory()) {
           stopAutoLockMonitor();
           return;
         }
         if (Date.now() - state.idle.lastActivityAt >= state.idle.timeoutMs) {
-          performLock({ autoLocked: true });
+          lockVaultInMemory(true);
         } else {
           updateAutoLockDisplay();
         }
@@ -1542,44 +1749,38 @@
       if (pill) pill.style.display = 'none';
     }
 
-    function performLock({ autoLocked = false, logout = false } = {}) {
+    function lockVaultInMemory(autoLocked = false) {
       stopAutoLockMonitor();
-      if (autoLocked && state.dirty) {
+      state.sessionKeys = {};
+      state.liveFetchedModels = {};
+      state.unlockedVault = { fileId: '', fileName: '', folderName: '', passphrase: '', payload: null };
+      if (state.session) {
+        state.session.token = '';
+      }
+      if ($('modal-vault-pass')) $('modal-vault-pass').value = '';
+      updateKeyBadge();
+      updateMastheadMeta();
+      renderSessionKeysList();
+      if ($('app-shell').style.display === 'flex') renderAll();
+      if (autoLocked) {
+        toast('🔒 Key Vault auto-locked after inactivity (your catalog stays open; Passkey preserved).');
+      }
+    }
+
+    function performLogout() {
+      stopAutoLockMonitor();
+      if (state.dirty) {
         try {
           sessionStorage.setItem(DRAFT_BACKUP_KEY, JSON.stringify({
             savedAt: new Date().toISOString(),
             catalog: state.catalog
           }));
         } catch (_) {}
-      } else if (!autoLocked) {
-        sessionStorage.removeItem(DRAFT_BACKUP_KEY);
       }
-
-      sessionStorage.removeItem(SESSION_STORAGE_KEY);
-      // Preserve saved PAT & system Passkey / saved passphrase on Lock & Log Out for easy re-entry
-      const savedPat = getSavedKoshPat();
-      if (savedPat) {
-        $('cfg-save-pat').checked = true;
-        $('cfg-token').value = savedPat;
-      } else {
-        $('cfg-token').value = '';
-      }
-
-      if (logout) {
-        signOutGoogle();
-      } else {
-        state.googleAuth.accessToken = '';
-        state.googleAuth.expiresAt = 0;
-        state.googleAuth.email = '';
-        state.googleAuth.vaultFiles = [];
-      }
-
+      lockVaultInMemory(false);
+      signOutGoogle();
       state.session = null;
-      state.sessionKeys = {};
-      state.liveFetchedModels = {};
-
-      if ($('modal-vault-pass')) $('modal-vault-pass').value = '';
-      applySavedPassphraseToInputs();
+      state.pendingPostUnlockAction = null;
 
       document.querySelectorAll('.modal-backdrop.open').forEach((m) => m.classList.remove('open'));
       $('app-shell').style.display = 'none';
@@ -1588,18 +1789,8 @@
       syncGoogleVaultUI();
 
       const statusEl = $('auth-status');
-      if (autoLocked) {
-        statusEl.className = 'status-banner info';
-        statusEl.textContent = savedPat
-          ? '🔒 Session auto-locked after inactivity (saved PAT & Passkey preserved for quick re-entry; session keys cleared).'
-          : '🔒 Session auto-locked after inactivity. Session tokens & API keys cleared from memory.';
-      } else if (logout) {
-        statusEl.className = 'status-banner info';
-        statusEl.textContent = '✓ Signed out of Yantra Kosh and Google session. Saved Passkey / PAT preserved for quick re-entry.';
-      } else {
-        statusEl.className = 'status-banner';
-        statusEl.textContent = '';
-      }
+      statusEl.className = 'status-banner info';
+      statusEl.textContent = '✓ Signed out of Google and locked Key Vault. Your System Passkey is preserved for 1-tap re-entry.';
       checkDraftRecoveryBanner();
     }
 
@@ -1632,9 +1823,9 @@
     });
 
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden && state.session && !state.session.readOnly) {
+      if (!document.hidden && isVaultUnlockedInMemory()) {
         if (Date.now() - state.idle.lastActivityAt >= state.idle.timeoutMs) {
-          performLock({ autoLocked: true });
+          lockVaultInMemory(true);
         } else {
           updateAutoLockDisplay();
         }
@@ -1703,9 +1894,33 @@
     }
 
     function updateKeyBadge() {
-      const count = Object.keys(state.sessionKeys).filter((k) => Boolean(state.sessionKeys[k])).length;
+      const count = Object.keys(state.sessionKeys).filter((k) => Boolean(state.sessionKeys[k])).length + (state.session?.token ? 1 : 0);
       const el = $('key-count-badge');
       if (el) el.textContent = String(count);
+      const lbl = $('vault-btn-label');
+      if (lbl) lbl.textContent = state.unlockedVault.payload ? 'Vault Unlocked' : 'Vault Locked';
+      const lockOnlyBtn = $('btn-lock-vault-only');
+      if (lockOnlyBtn) lockOnlyBtn.style.display = state.unlockedVault.payload ? 'inline-block' : 'none';
+      const patStat = $('vault-github-pat-status');
+      if (patStat) {
+        if (!state.unlockedVault.payload) {
+          patStat.className = 'helper-text';
+          patStat.textContent = 'Unlock your .yantra-vault above to view or store your GitHub PAT inside it.';
+        } else if (state.session?.token) {
+          patStat.className = 'helper-text ok';
+          patStat.textContent = '✓ GitHub PAT is stored encrypted inside this .yantra-vault (ready to publish).';
+        } else {
+          patStat.className = 'helper-text warn';
+          patStat.textContent = 'No GitHub PAT inside this vault yet — enter once above and click Save to Vault.';
+        }
+      }
+      const moveBanner = $('modal-move-vault-banner');
+      if (moveBanner) {
+        const outsideDesignated =
+          Boolean(state.unlockedVault.payload) &&
+          String(state.unlockedVault.folderName || '').toLowerCase() !== DESIGNATED_VAULT_FOLDER.toLowerCase();
+        moveBanner.style.display = outsideDesignated ? 'flex' : 'none';
+      }
     }
 
     /* ================= GOOGLE OAUTH CLOUD .YANTRA-VAULT ================= */
@@ -1730,48 +1945,33 @@
     }
 
     function syncGoogleVaultUI() {
-      const cid = state.googleAuth.clientId;
       const signedIn = Boolean(state.googleAuth.accessToken && Date.now() < state.googleAuth.expiresAt);
-      const origin = window.location.origin;
+      const signedOutEl = $('modal-google-signed-out');
+      const signedInEl = $('modal-google-signed-in');
+      const emailEl = $('modal-google-email');
+      const selEl = $('modal-vault-select');
+      const draftBtn = $('btn-save-drive-draft');
 
-      if ($('modal-origin-hint')) $('modal-origin-hint').textContent = origin;
+      if (draftBtn) draftBtn.style.display = signedIn ? 'inline-block' : 'none';
+      if (signedOutEl) signedOutEl.style.display = signedIn ? 'none' : 'flex';
+      if (signedInEl) signedInEl.style.display = signedIn ? 'grid' : 'none';
+      if (emailEl) emailEl.textContent = state.googleAuth.email ? `● ${state.googleAuth.email}` : '● Google Drive Connected';
 
-      ['modal'].forEach((prefix) => {
-        const cidInput = $(`${prefix}-google-client-id`);
-        const detailsEl = $(`${prefix}-oauth-details`);
-        const summaryEl = $(`${prefix}-oauth-summary`);
-        const signedOutEl = $(`${prefix}-google-signed-out`);
-        const signedInEl = $(`${prefix}-google-signed-in`);
-        const emailEl = $(`${prefix}-google-email`);
-        const selEl = $(`${prefix}-vault-select`);
-
-        if (cidInput && cidInput.value !== cid) cidInput.value = cid;
-        if (summaryEl) {
-          summaryEl.textContent = cid
-            ? `⚙ Google OAuth Client ID (Configured · ${cid.slice(0, 14)}…)`
-            : '⚙ Configure Google OAuth Client ID (Required Once)';
+      if (selEl) {
+        const files = state.googleAuth.vaultFiles || [];
+        if (files.length === 0) {
+          selEl.innerHTML = `<option value="">No .yantra-vault files found in Google Drive</option>`;
+        } else {
+          selEl.innerHTML = files.map((f) => {
+            const dt = formatShortDate(f.modifiedTime);
+            const folder = f.folderName ? ` [${f.folderName}]` : '';
+            const sel = f.id === state.googleAuth.selectedVaultId ? 'selected' : '';
+            return `<option value="${escapeHtml(f.id)}" ${sel}>${escapeHtml(f.name)}${escapeHtml(folder)}${dt ? ` · ${escapeHtml(dt)}` : ''}</option>`;
+          }).join('');
+          const activeFile = files.find((f) => f.id === state.googleAuth.selectedVaultId) || files[0];
+          if (activeFile) applySavedPassphraseToInputs(activeFile.name);
         }
-        if (detailsEl && !cid) detailsEl.open = true;
-
-        if (signedOutEl) signedOutEl.style.display = signedIn ? 'none' : 'flex';
-        if (signedInEl) signedInEl.style.display = signedIn ? 'grid' : 'none';
-        if (emailEl) emailEl.textContent = state.googleAuth.email ? `● ${state.googleAuth.email}` : '● Google Drive Connected';
-
-        if (selEl) {
-          const files = state.googleAuth.vaultFiles || [];
-          if (files.length === 0) {
-            selEl.innerHTML = `<option value="">No .yantra-vault files found in Google Drive</option>`;
-          } else {
-            selEl.innerHTML = files.map((f) => {
-              const dt = formatShortDate(f.modifiedTime);
-              const sel = f.id === state.googleAuth.selectedVaultId ? 'selected' : '';
-              return `<option value="${escapeHtml(f.id)}" ${sel}>${escapeHtml(f.name)}${dt ? ` · ${escapeHtml(dt)}` : ''}</option>`;
-            }).join('');
-            const activeFile = files.find((f) => f.id === state.googleAuth.selectedVaultId) || files[0];
-            if (activeFile) applySavedPassphraseToInputs(activeFile.name);
-          }
-        }
-      });
+      }
     }
 
     async function fetchGoogleUserEmail(token) {
@@ -1790,10 +1990,10 @@
       if (!token) return;
       if (msgEl) {
         msgEl.className = 'helper-text';
-        msgEl.textContent = 'Scanning Google Drive for .yantra-vault files...';
+        msgEl.textContent = `Locating .yantra-vault in ${DESIGNATED_VAULT_FOLDER}...`;
       }
       const q = "(name contains '.yantra-vault' or name = 'yantra-vault.json') and trashed = false";
-      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=25`;
+      const url = `https://www.googleapis.com/drive/v3/files?q=${encodeURIComponent(q)}&fields=files(id,name,parents,modifiedTime)&orderBy=modifiedTime desc&pageSize=25`;
       const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
       if (res.status === 401) {
         signOutGoogle();
@@ -1801,12 +2001,42 @@
       }
       const data = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(data.error?.message || `Drive API error (HTTP ${res.status})`);
-      const files = Array.isArray(data.files) ? data.files : [];
+      const rawFiles = Array.isArray(data.files) ? data.files : [];
+
+      // Resolve parent folder names so designated YantraVault files sort first
+      const parentIds = Array.from(new Set(rawFiles.map((f) => f.parents?.[0]).filter(Boolean)));
+      const parentNameMap = {};
+      await Promise.all(parentIds.map(async (pid) => {
+        try {
+          const pr = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(pid)}?fields=id,name`, {
+            headers: { Authorization: `Bearer ${token}` }
+          });
+          if (pr.ok) {
+            const pd = await pr.json();
+            if (pd?.name) parentNameMap[pid] = pd.name;
+          }
+        } catch (_) {}
+      }));
+
+      const files = rawFiles.map((f) => ({
+        ...f,
+        folderName: (f.parents?.[0] && parentNameMap[f.parents[0]]) || 'My Drive'
+      }));
+      // Put vaults inside designated YantraVault folder at the top
+      files.sort((a, b) => {
+        const aDes = a.folderName.toLowerCase() === DESIGNATED_VAULT_FOLDER.toLowerCase() ? 0 : 1;
+        const bDes = b.folderName.toLowerCase() === DESIGNATED_VAULT_FOLDER.toLowerCase() ? 0 : 1;
+        if (aDes !== bDes) return aDes - bDes;
+        return Date.parse(b.modifiedTime || '') - Date.parse(a.modifiedTime || '');
+      });
       state.googleAuth.vaultFiles = files;
 
       const lastMap = getLastVaultMap();
       const remembered = state.googleAuth.email ? lastMap[state.googleAuth.email.toLowerCase()] : '';
-      if (remembered && files.some((f) => f.id === remembered)) {
+      const designatedFile = files.find((f) => f.folderName.toLowerCase() === DESIGNATED_VAULT_FOLDER.toLowerCase());
+      if (designatedFile) {
+        state.googleAuth.selectedVaultId = designatedFile.id;
+      } else if (remembered && files.some((f) => f.id === remembered)) {
         state.googleAuth.selectedVaultId = remembered;
       } else if (files.length > 0) {
         state.googleAuth.selectedVaultId = files[0].id;
@@ -1818,61 +2048,62 @@
       if (msgEl) {
         if (files.length === 0) {
           msgEl.className = 'helper-text warn';
-          msgEl.textContent = 'No .yantra-vault files found in this Google Drive account.';
+          msgEl.textContent = `No .yantra-vault found in Google Drive yet. Create one in Saar (saved in ${DESIGNATED_VAULT_FOLDER}).`;
         } else {
+          const active = files.find((f) => f.id === state.googleAuth.selectedVaultId) || files[0];
           msgEl.className = 'helper-text ok';
-          msgEl.textContent = `Found ${files.length} cloud vault file(s). Enter your Key Vault passphrase to decrypt in memory.`;
+          msgEl.textContent = `Ready: ${active.name} (${active.folderName}). Tap 🔐 Passkey or enter passphrase to unlock.`;
         }
       }
     }
 
-    function signInWithGoogleForVault(msgEl) {
-      const cid = state.googleAuth.clientId.trim();
-      if (!cid) {
-        msgEl.className = 'helper-text err';
-        msgEl.textContent = 'Enter and save your Google OAuth Client ID above first.';
-        ['modal-oauth-details'].forEach((id) => {
-          const el = $(id);
-          if (el) el.open = true;
-        });
-        return;
-      }
+    function signInWithGoogleForVault(msgEl, onSignedIn = null) {
+      const cid = (state.googleAuth.clientId || DEFAULT_GOOGLE_CLIENT_ID).trim();
       if (!window.google || !window.google.accounts || !window.google.accounts.oauth2) {
-        msgEl.className = 'helper-text err';
-        msgEl.textContent = 'Google Identity Services is still loading (or blocked). Wait a moment and try again.';
+        if (msgEl) {
+          msgEl.className = msgEl.id === 'auth-status' ? 'status-banner error' : 'helper-text err';
+          msgEl.textContent = 'Google Identity Services is still loading. Wait a moment and try again.';
+        }
         return;
       }
 
-      msgEl.className = 'helper-text';
-      msgEl.textContent = 'Opening Google OAuth consent...';
+      if (msgEl) {
+        msgEl.className = msgEl.id === 'auth-status' ? 'status-banner info' : 'helper-text';
+        msgEl.textContent = 'Opening Google sign-in...';
+      }
 
       const tokenClient = window.google.accounts.oauth2.initTokenClient({
         client_id: cid,
         scope: GOOGLE_DRIVE_SCOPES,
         callback: async (resp) => {
           if (resp.error) {
-            msgEl.className = 'helper-text err';
-            msgEl.textContent = `Google sign-in failed: ${resp.error_description || resp.error}`;
+            if (msgEl) {
+              msgEl.className = msgEl.id === 'auth-status' ? 'status-banner error' : 'helper-text err';
+              msgEl.textContent = `Google sign-in failed: ${resp.error_description || resp.error}`;
+            }
             return;
           }
           state.googleAuth.accessToken = resp.access_token;
           state.googleAuth.expiresAt = Date.now() + (Number(resp.expires_in || 3500) * 1000);
           state.googleAuth.email = await fetchGoogleUserEmail(resp.access_token);
-          ['modal-oauth-details'].forEach((id) => {
-            const el = $(id);
-            if (el) el.open = false;
-          });
           syncGoogleVaultUI();
           try {
-            await listCloudVaultFiles(msgEl);
+            await listCloudVaultFiles(msgEl && msgEl.id !== 'auth-status' ? msgEl : null);
+            if (typeof onSignedIn === 'function') {
+              await onSignedIn();
+            }
           } catch (err) {
-            msgEl.className = 'helper-text err';
-            msgEl.textContent = err.message;
+            if (msgEl) {
+              msgEl.className = msgEl.id === 'auth-status' ? 'status-banner error' : 'helper-text err';
+              msgEl.textContent = err.message;
+            }
           }
         },
         error_callback: (err) => {
-          msgEl.className = 'helper-text err';
-          msgEl.textContent = `Google OAuth popup error: ${err?.type || 'cancelled'}`;
+          if (msgEl) {
+            msgEl.className = msgEl.id === 'auth-status' ? 'status-banner error' : 'helper-text err';
+            msgEl.textContent = `Google sign-in cancelled (${err?.type || 'popup_closed'}).`;
+          }
         }
       });
 
@@ -1929,16 +2160,14 @@
         let loadedCount = 0;
         let patLoaded = false;
 
+        let foundGithubPat = '';
         for (const [labId, entry] of Object.entries(labKeys)) {
           const rawKey = typeof entry === 'string' ? entry : (entry && entry.apiKey);
           if (!rawKey || !String(rawKey).trim()) continue;
           const canon = canonicalProviderId(labId);
           if (canon === 'github' || canon === 'github-pat' || canon === 'yantra-kosh-pat') {
-            if (alsoFillPat) {
-              $('cfg-token').value = String(rawKey).trim();
-              syncSavedKoshPat(String(rawKey).trim(), $('cfg-save-pat').checked);
-              patLoaded = true;
-            }
+            foundGithubPat = String(rawKey).trim();
+            patLoaded = true;
           } else {
             state.sessionKeys[canon] = String(rawKey).trim();
             loadedCount++;
@@ -1946,8 +2175,30 @@
         }
 
         const chosenFile = (state.googleAuth.vaultFiles || []).find((f) => f.id === fileId);
-        const modeSel = selectEl.id === 'gate-vault-select' ? $('gate-vault-pass-mode') : $('modal-vault-pass-mode');
-        const chosenMode = modeSel ? modeSel.value : 'session';
+        state.unlockedVault = {
+          fileId,
+          fileName: chosenFile?.name || 'my-key-vault.yantra-vault',
+          folderName: chosenFile?.folderName || DESIGNATED_VAULT_FOLDER,
+          passphrase: pass,
+          payload
+        };
+
+        if (foundGithubPat && state.session) {
+          state.session.token = foundGithubPat;
+          state.session.readOnly = false;
+          // Fetch latest GitHub file SHA quietly in background so Publish is instant
+          try {
+            const { owner, repo, branch, path } = state.session;
+            const fileData = await ghFetch(
+              `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
+              foundGithubPat
+            );
+            state.fileSha = fileData.sha;
+          } catch (_) {}
+        }
+
+        const modeSel = $('modal-vault-pass-mode');
+        const chosenMode = modeSel ? modeSel.value : 'passkey';
         let pkStatusNote = '';
         if (chosenMode === 'passkey') {
           if (!findKoshPasskey(chosenFile?.name || '')) {
@@ -1963,14 +2214,23 @@
 
         state.googleAuth.selectedVaultId = fileId;
         saveLastVaultForEmail(state.googleAuth.email, fileId);
+        startAutoLockMonitor();
         updateKeyBadge();
+        updateMastheadMeta();
         msgEl.className = 'helper-text ok';
-        msgEl.textContent = `✓ Cloud vault decrypted in memory: loaded ${loadedCount} provider key(s)` +
-          (patLoaded ? ' + GitHub PAT auto-filled.' : '.') + pkStatusNote;
+        msgEl.textContent = `✓ Vault unlocked: ${loadedCount} provider key(s)` +
+          (patLoaded ? ' + GitHub PAT ready.' : ' (no GitHub PAT stored yet).') + pkStatusNote;
 
         if ($('app-shell').style.display === 'flex') {
           renderSessionKeysList();
           renderAll();
+        }
+
+        if (typeof state.pendingPostUnlockAction === 'function') {
+          const action = state.pendingPostUnlockAction;
+          state.pendingPostUnlockAction = null;
+          closeModal('modal-keys');
+          action();
         }
       } catch (err) {
         msgEl.className = 'helper-text err';
@@ -1982,7 +2242,7 @@
       state.dirty = isDirty;
       const pill = $('sync-pill');
       const label = $('sync-label');
-      if (state.session && state.session.readOnly) {
+      if (state.session && !state.googleAuth.email) {
         pill.className = 'pill readonly';
         label.textContent = isDirty ? 'Local edits (Download only)' : 'Read-Only Preview';
         return;
@@ -2146,96 +2406,77 @@
       return data;
     }
 
-    async function verifyAndUnlock(session, silent = false) {
-      const statusEl = $('auth-status');
-      const btn = $('btn-unlock');
-      if (!silent) {
-        statusEl.className = 'status-banner info';
-        statusEl.textContent = 'Verifying GitHub PAT write access and fetching catalog.json...';
-        btn.disabled = true;
-      }
-
-      try {
-        const user = await ghFetch('https://api.github.com/user', session.token);
-        const repoData = await ghFetch(`https://api.github.com/repos/${session.owner}/${session.repo}`, session.token);
-        if (!repoData.permissions || !repoData.permissions.push) {
-          throw new Error('Access denied: this token does not have Contents write permission on ' + session.owner + '/' + session.repo + '.');
-        }
-
-        let fileSha = null;
-        let catalog = normalizeCatalogV2({});
-        try {
-          const fileData = await ghFetch(
-            `https://api.github.com/repos/${session.owner}/${session.repo}/contents/${session.path}?ref=${encodeURIComponent(session.branch)}`,
-            session.token
-          );
-          fileSha = fileData.sha;
-          catalog = normalizeCatalogV2(JSON.parse(decodeBase64Utf8(fileData.content)));
-        } catch (err) {
-          if (err.status !== 404 && !String(err.message).toLowerCase().includes('not found')) throw err;
-        }
-
-        state.session = { ...session, user: user.login, readOnly: false };
-        state.fileSha = fileSha;
-        state.baselineCatalog = deepClone(catalog);
-
-        let restoredDraft = false;
-        const stashedRaw = sessionStorage.getItem(DRAFT_BACKUP_KEY);
-        if (stashedRaw) {
-          try {
-            const stashed = JSON.parse(stashedRaw);
-            if (stashed?.catalog && confirm('Restore your unpublished catalog draft from before auto-lock?')) {
-              catalog = normalizeCatalogV2(stashed.catalog);
-              restoredDraft = true;
-            }
-          } catch (_) {}
-          sessionStorage.removeItem(DRAFT_BACKUP_KEY);
-        }
-        state.catalog = catalog;
-
-        localStorage.setItem(REPO_PREFS_KEY, JSON.stringify({
-          owner: session.owner, repo: session.repo, branch: session.branch, path: session.path
-        }));
-        syncSavedKoshPat(session.token, $('cfg-save-pat').checked);
-        setIdleMinutes($('cfg-idle-minutes').value);
-        persistSessionSnapshot();
-
-        enterAppShell(restoredDraft);
-      } catch (err) {
-        if (silent) {
-          sessionStorage.removeItem(SESSION_STORAGE_KEY);
-          return;
-        }
-        statusEl.className = 'status-banner error';
-        statusEl.textContent = err.message;
-      } finally {
-        btn.disabled = false;
-      }
+    function updateMastheadMeta() {
+      const s = state.session;
+      if (!s) return;
+      const emailTag = state.googleAuth.email ? state.googleAuth.email : 'Read-Only Preview';
+      const vaultTag = state.unlockedVault.payload ? (s.token ? ' · Publish Ready' : ' · Vault Unlocked') : ' · Vault Locked';
+      $('mast-repo-meta').textContent = `${s.owner}/${s.repo} (${s.branch}) · ${emailTag}${state.googleAuth.email ? vaultTag : ''}`;
+      $('btn-open-publish').disabled = !state.googleAuth.email;
+      $('btn-open-publish').title = !state.googleAuth.email
+        ? 'Sign in with Google to publish catalog.json to GitHub'
+        : 'Validate & commit catalog.json to GitHub (unlocks YantraVault on demand)';
+      setDirty(state.dirty);
     }
 
-    async function openReadOnlyPreview() {
+    async function fetchPublicCatalog(owner, repo, branch, path) {
+      const publicUrl = `https://${owner.toLowerCase()}.github.io/${repo}/${path}?t=${Date.now()}`;
+      let res = await fetch(publicUrl, { cache: 'no-store' });
+      if (!res.ok) {
+        res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}?t=${Date.now()}`, { cache: 'no-store' });
+      }
+      if (!res.ok) throw new Error(`Could not fetch ${path} from ${owner}/${repo} (HTTP ${res.status}).`);
+      return normalizeCatalogV2(await res.json());
+    }
+
+    async function openCatalogSession({ withGoogle = false } = {}) {
       const owner = $('cfg-owner').value.trim() || 'Project-Yantra';
       const repo = $('cfg-repo').value.trim() || 'yantra-kosh';
       const branch = $('cfg-branch').value.trim() || 'main';
       const path = $('cfg-path').value.trim() || 'catalog.json';
       const statusEl = $('auth-status');
       statusEl.className = 'status-banner info';
-      statusEl.textContent = 'Loading public catalog.json...';
+      statusEl.textContent = 'Loading live Model Catalog...';
 
       try {
-        const publicUrl = `https://${owner.toLowerCase()}.github.io/${repo}/${path}?t=${Date.now()}`;
-        let res = await fetch(publicUrl, { cache: 'no-store' });
-        if (!res.ok) {
-          res = await fetch(`https://raw.githubusercontent.com/${owner}/${repo}/${branch}/${path}?t=${Date.now()}`, { cache: 'no-store' });
-        }
-        if (!res.ok) throw new Error(`Could not fetch public ${path} (HTTP ${res.status}).`);
-        const catalog = normalizeCatalogV2(await res.json());
+        localStorage.setItem(REPO_PREFS_KEY, JSON.stringify({ owner, repo, branch, path }));
+        const remoteCatalog = await fetchPublicCatalog(owner, repo, branch, path);
+        let activeCatalog = remoteCatalog;
+        let restoredDraft = false;
 
-        state.session = { owner, repo, branch, path, token: '', user: 'read-only', readOnly: true };
+        if (withGoogle && state.googleAuth.accessToken) {
+          const check = await checkAndOfferDriveDraft(remoteCatalog);
+          if (check && check.catalog) {
+            activeCatalog = check.catalog;
+            restoredDraft = Boolean(check.isDraft);
+          }
+        }
+
+        const stashedRaw = sessionStorage.getItem(DRAFT_BACKUP_KEY);
+        if (!restoredDraft && stashedRaw) {
+          try {
+            const stashed = JSON.parse(stashedRaw);
+            if (stashed?.catalog && confirm('Restore your unpublished catalog draft from this tab?')) {
+              activeCatalog = normalizeCatalogV2(stashed.catalog);
+              restoredDraft = true;
+            }
+          } catch (_) {}
+          sessionStorage.removeItem(DRAFT_BACKUP_KEY);
+        }
+
+        state.session = {
+          owner,
+          repo,
+          branch,
+          path,
+          token: '',
+          user: state.googleAuth.email || 'read-only',
+          readOnly: !withGoogle
+        };
         state.fileSha = null;
-        state.catalog = catalog;
-        state.baselineCatalog = deepClone(catalog);
-        enterAppShell(false);
+        state.catalog = activeCatalog;
+        state.baselineCatalog = deepClone(remoteCatalog);
+        enterAppShell(restoredDraft);
       } catch (err) {
         statusEl.className = 'status-banner error';
         statusEl.textContent = err.message;
@@ -2245,44 +2486,49 @@
     function enterAppShell(markDirty = false) {
       $('auth-gate').style.display = 'none';
       $('app-shell').style.display = 'flex';
-      const s = state.session;
-      $('mast-repo-meta').textContent = s.readOnly
-        ? `${s.owner}/${s.repo} (${s.branch}) · Read-Only Preview`
-        : `${s.owner}/${s.repo} (${s.branch}) · Admin @${s.user}`;
-      $('btn-open-publish').disabled = Boolean(s.readOnly);
-      $('btn-open-publish').title = s.readOnly ? 'Unlock with GitHub PAT to publish directly' : 'Validate & commit catalog.json to GitHub';
       setDirty(markDirty);
       updateKeyBadge();
-      if (!s.readOnly) startAutoLockMonitor();
-      else stopAutoLockMonitor();
+      updateMastheadMeta();
+      syncGoogleVaultUI();
       renderAll();
     }
 
     async function reloadFromGitHub() {
       if (state.dirty && !confirm('Discard unpublished local changes and reload catalog.json?')) return;
-      if (state.session.readOnly) {
-        await openReadOnlyPreview();
-        toast('Reloaded public catalog.json');
-        return;
-      }
       try {
         const { owner, repo, branch, path, token } = state.session;
-        const fileData = await ghFetch(
-          `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
-          token
-        );
-        state.fileSha = fileData.sha;
-        state.catalog = normalizeCatalogV2(JSON.parse(decodeBase64Utf8(fileData.content)));
+        if (token) {
+          const fileData = await ghFetch(
+            `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
+            token
+          );
+          state.fileSha = fileData.sha;
+          state.catalog = normalizeCatalogV2(JSON.parse(decodeBase64Utf8(fileData.content)));
+        } else {
+          state.catalog = await fetchPublicCatalog(owner, repo, branch, path);
+        }
         state.baselineCatalog = deepClone(state.catalog);
         setDirty(false);
         renderAll();
-        toast('Reloaded latest catalog.json from GitHub');
+        toast('Reloaded latest catalog.json');
       } catch (err) {
         toast('Reload failed: ' + err.message);
       }
     }
 
     function openPublishModal() {
+      if (!state.googleAuth.accessToken) {
+        toast('Sign in with Google first to publish to GitHub.');
+        openSessionKeysModal();
+        return;
+      }
+      if (!state.unlockedVault.payload && !state.session?.token) {
+        state.pendingPostUnlockAction = () => openPublishModal();
+        openSessionKeysModal();
+        $('modal-vault-msg').className = 'helper-text warn';
+        $('modal-vault-msg').textContent = 'Unlock your YantraVault (1 Passkey tap) to authorize GitHub publishing.';
+        return;
+      }
       const val = validateCatalog(state.catalog);
       const diffs = computeCatalogDiff(state.baselineCatalog, state.catalog);
 
@@ -2320,7 +2566,10 @@
       $('pub-result-box').className = 'status-banner';
       $('pub-result-box').innerHTML = '';
       $('btn-pub-refresh-sha').style.display = 'none';
-      $('btn-confirm-publish').disabled = !val.ok || state.session.readOnly;
+      const hasPat = Boolean(state.session?.token);
+      $('pub-pat-setup-box').style.display = hasPat ? 'none' : 'grid';
+      if ($('pub-one-time-pat')) $('pub-one-time-pat').value = '';
+      $('btn-confirm-publish').disabled = !val.ok || !hasPat;
       openModal('modal-publish');
     }
 
@@ -2342,6 +2591,15 @@
         publishCopy.updatedAt = new Date().toISOString();
         const jsonString = JSON.stringify(publishCopy, null, 2) + '\n';
 
+        if (!state.fileSha) {
+          try {
+            const latestMeta = await ghFetch(
+              `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${encodeURIComponent(branch)}`,
+              token
+            );
+            state.fileSha = latestMeta.sha;
+          } catch (_) {}
+        }
         const payload = {
           message: ($('pub-commit-msg').value || '').trim() || `Update ${path} via Yantra Kosh Admin`,
           content: encodeBase64Utf8(jsonString),
@@ -3622,14 +3880,33 @@
       toast('Downloaded catalog.json');
     }
 
-    $('btn-modal-save-client-id').addEventListener('click', () => { saveGoogleClientId($('modal-google-client-id').value); toast('Saved Google OAuth Client ID'); });
+    $('btn-google-enter').addEventListener('click', () => {
+      signInWithGoogleForVault($('auth-status'), async () => {
+        await openCatalogSession({ withGoogle: true });
+      });
+    });
+
+    $('btn-readonly-preview').addEventListener('click', () => openCatalogSession({ withGoogle: false }));
+
     $('btn-modal-google-signin').addEventListener('click', () => signInWithGoogleForVault($('modal-vault-msg')));
-    $('btn-modal-google-signout').addEventListener('click', () => { signOutGoogle(); $('modal-vault-msg').textContent = 'Signed out of Google Drive.'; });
+    $('btn-lock-vault-only').addEventListener('click', () => {
+      lockVaultInMemory(false);
+      $('modal-vault-msg').className = 'helper-text';
+      $('modal-vault-msg').textContent = 'Vault locked in memory. Your Passkey is preserved.';
+    });
     $('btn-modal-refresh-vaults').addEventListener('click', () => {
       listCloudVaultFiles($('modal-vault-msg')).catch((e) => {
         $('modal-vault-msg').className = 'helper-text err';
         $('modal-vault-msg').textContent = e.message;
       });
+    });
+    $('btn-copy-vault-designated').addEventListener('click', async () => {
+      try {
+        await copyUnlockedVaultToDesignatedFolder();
+      } catch (err) {
+        $('modal-vault-msg').className = 'helper-text err';
+        $('modal-vault-msg').textContent = err?.message || 'Failed to save vault to YantraVault.';
+      }
     });
     $('modal-vault-select').addEventListener('change', (e) => {
       state.googleAuth.selectedVaultId = e.target.value;
@@ -3652,26 +3929,59 @@
         $('modal-vault-msg').textContent = err?.message || 'Passkey unlock failed.';
       }
     });
+
+    $('btn-save-pat-to-vault').addEventListener('click', async () => {
+      const btn = $('btn-save-pat-to-vault');
+      const statusEl = $('vault-github-pat-status');
+      btn.disabled = true;
+      btn.textContent = 'Saving...';
+      try {
+        const ghUser = await saveGitHubPatIntoUnlockedVault($('vault-github-pat-input').value);
+        $('vault-github-pat-input').value = '';
+        statusEl.className = 'helper-text ok';
+        statusEl.textContent = `✓ GitHub PAT verified (@${ghUser}) and encrypted inside your .yantra-vault.`;
+        toast('Saved GitHub PAT into encrypted .yantra-vault');
+      } catch (err) {
+        statusEl.className = 'helper-text err';
+        statusEl.textContent = err?.message || 'Failed to save GitHub PAT into vault.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save to Vault';
+      }
+    });
+
+    $('btn-pub-save-pat').addEventListener('click', async () => {
+      const btn = $('btn-pub-save-pat');
+      const resBox = $('pub-result-box');
+      btn.disabled = true;
+      btn.textContent = 'Encrypting...';
+      resBox.className = 'status-banner info';
+      resBox.textContent = 'Verifying PAT and encrypting into your .yantra-vault...';
+      try {
+        const ghUser = await saveGitHubPatIntoUnlockedVault($('pub-one-time-pat').value);
+        $('pub-one-time-pat').value = '';
+        $('pub-pat-setup-box').style.display = 'none';
+        const val = validateCatalog(state.catalog);
+        $('btn-confirm-publish').disabled = !val.ok;
+        resBox.className = 'status-banner success';
+        resBox.textContent = `✓ Verified as @${ghUser} and encrypted into your .yantra-vault. Click "Commit & Publish" below.`;
+      } catch (err) {
+        resBox.className = 'status-banner error';
+        resBox.textContent = err?.message || 'Could not verify or save PAT.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Save to Vault & Ready';
+      }
+    });
+
     $('btn-forget-saved-creds').addEventListener('click', () => {
-      if (!confirm('Forget saved GitHub PAT, saved vault passphrase, and enrolled Passkey on this device?')) return;
-      localStorage.removeItem(SAVED_PAT_KEY);
+      if (!confirm('Forget saved vault passphrase and enrolled Passkey on this device?')) return;
       localStorage.removeItem(SAVED_VAULT_PASSPHRASES_KEY);
       sessionStorage.removeItem(SAVED_VAULT_PASSPHRASES_KEY);
       localStorage.removeItem(PASSKEY_VAULT_SECRETS_KEY);
-      $('cfg-save-pat').checked = false;
-      $('cfg-token').value = '';
       if ($('modal-vault-pass')) $('modal-vault-pass').value = '';
-      syncSavedKoshPat('', false);
       updatePasskeyButtonsUI();
-      toast('Forgot all saved PAT, passphrase & Passkey credentials on this device.');
-    });
-
-    $('cfg-save-pat').addEventListener('change', (e) => {
-      syncSavedKoshPat($('cfg-token').value, e.target.checked);
-      toast(e.target.checked ? 'PAT will be remembered in this browser' : 'Removed saved PAT from browser');
-    });
-    $('cfg-token').addEventListener('input', (e) => {
-      if ($('cfg-save-pat').checked) syncSavedKoshPat(e.target.value, true);
+      toast('Forgot saved Passkey & passphrase on this device.');
     });
 
     $('btn-add-session-key').addEventListener('click', () => {
@@ -3679,15 +3989,15 @@
       if (!pid || !val) return;
       setSessionKey(pid, val);
       $('session-key-value').value = '';
+      startAutoLockMonitor();
       renderSessionKeysList();
       renderAll();
       toast(`Session key set for ${pid}`);
     });
 
     $('btn-clear-session-keys').addEventListener('click', () => {
-      state.sessionKeys = {}; state.liveFetchedModels = {};
-      updateKeyBadge(); renderSessionKeysList(); renderAll();
-      toast('Cleared all session API keys');
+      lockVaultInMemory(false);
+      toast('Locked Key Vault and cleared in-memory keys');
     });
 
     $('autolock-pill').addEventListener('click', () => {
@@ -3695,11 +4005,12 @@
       const cur = Math.round(state.idle.timeoutMs / 60000);
       const next = options[(options.indexOf(cur) + 1) % options.length];
       setIdleMinutes(next);
-      toast(`Auto-lock idle timeout set to ${next} minutes`);
+      toast(`Vault auto-lock timeout set to ${next} minutes`);
     });
 
     $('cfg-idle-minutes').addEventListener('change', (e) => setIdleMinutes(e.target.value));
     $('btn-session-keys').addEventListener('click', () => openSessionKeysModal());
+    $('btn-save-drive-draft').addEventListener('click', () => saveDraftToDriveKoshFolder());
     $('btn-reload-remote').addEventListener('click', reloadFromGitHub);
     $('btn-open-publish').addEventListener('click', openPublishModal);
     $('btn-confirm-publish').addEventListener('click', confirmPublishToGitHub);
@@ -3715,33 +4026,10 @@
 
     $('btn-copy-json').addEventListener('click', () => { navigator.clipboard.writeText(JSON.stringify(state.catalog, null, 2) + '\n'); toast('Copied catalog JSON'); });
     $('btn-download-json').addEventListener('click', downloadCatalogJson);
-    $('btn-lock').addEventListener('click', () => {
-      if (state.dirty && !confirm('You have unpublished changes. Lock session?')) return;
-      performLock({ autoLocked: false, logout: false });
-    });
     $('btn-logout').addEventListener('click', () => {
-      if (state.dirty && !confirm('You have unpublished changes. Sign out of Kosh & Google session?')) return;
-      performLock({ autoLocked: false, logout: true });
+      if (state.dirty && !confirm('You have unpublished changes. Sign out of Google and lock Key Vault? (You can save a Drive draft first.)')) return;
+      performLogout();
     });
-
-    $('form-kosh-pat').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const session = {
-        owner: $('cfg-owner').value.trim(),
-        repo: $('cfg-repo').value.trim(),
-        branch: $('cfg-branch').value.trim() || 'main',
-        path: $('cfg-path').value.trim() || 'catalog.json',
-        token: $('cfg-token').value.trim()
-      };
-      if (!session.owner || !session.repo || !session.token) {
-        $('auth-status').className = 'status-banner error';
-        $('auth-status').textContent = 'Owner, Repository, and Fine-Grained GitHub PAT are required.';
-        return;
-      }
-      verifyAndUnlock(session, false);
-    });
-
-    $('btn-readonly-preview').addEventListener('click', openReadOnlyPreview);
 
     (function init() {
       try {
@@ -3754,60 +4042,17 @@
         }
       } catch (_) {}
 
-      const updateRepoPill = () => {
-        const pill = $('gate-repo-pill');
-        if (pill) pill.textContent = `${$('cfg-owner').value.trim() || 'Project-Yantra'}/${$('cfg-repo').value.trim() || 'yantra-kosh'}`;
-      };
-      $('cfg-owner').addEventListener('input', updateRepoPill);
-      $('cfg-repo').addEventListener('input', updateRepoPill);
-      updateRepoPill();
-
       const idleMins = getSavedIdleMinutes();
       state.idle.timeoutMs = idleMins * 60 * 1000;
       $('cfg-idle-minutes').value = String(idleMins);
 
-      const savedPat = getSavedKoshPat();
-      if (savedPat) {
-        $('cfg-save-pat').checked = true;
-        $('cfg-token').value = savedPat;
-        syncSavedKoshPat(savedPat, true);
-      } else {
-        syncSavedKoshPat('', false);
-      }
-
       const params = new URLSearchParams(window.location.search);
       const paramCid = (params.get('google_client_id') || '').trim();
-      if (paramCid) {
-        localStorage.setItem(GOOGLE_CLIENT_ID_KEY, paramCid);
-        state.googleAuth.clientId = paramCid;
-      } else {
-        state.googleAuth.clientId = (localStorage.getItem(GOOGLE_CLIENT_ID_KEY) || '').trim();
-      }
+      state.googleAuth.clientId = paramCid || DEFAULT_GOOGLE_CLIENT_ID;
+
       syncGoogleVaultUI();
       applySavedPassphraseToInputs();
       checkDraftRecoveryBanner();
-
-      const savedRaw = sessionStorage.getItem(SESSION_STORAGE_KEY);
-      if (savedRaw) {
-        try {
-          const parsed = JSON.parse(savedRaw);
-          if (parsed && parsed.token && !parsed.readOnly) {
-            const lastAct = Number(parsed.lastActivityAt || 0);
-            const timeout = Number(parsed.timeoutMs || state.idle.timeoutMs);
-            if (lastAct && (Date.now() - lastAct) >= timeout) {
-              sessionStorage.removeItem(SESSION_STORAGE_KEY);
-              $('auth-status').className = 'status-banner info';
-              $('auth-status').textContent = '🔒 Previous tab session expired due to inactivity. Re-enter or verify your PAT.';
-            } else {
-              $('cfg-owner').value = parsed.owner || 'Project-Yantra';
-              $('cfg-repo').value = parsed.repo || 'yantra-kosh';
-              $('cfg-branch').value = parsed.branch || 'main';
-              $('cfg-path').value = parsed.path || 'catalog.json';
-              verifyAndUnlock(parsed, true);
-            }
-          }
-        } catch (_) { sessionStorage.removeItem(SESSION_STORAGE_KEY); }
-      }
     })();
   </script>
 </body>
