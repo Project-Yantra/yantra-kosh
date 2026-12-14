@@ -1,0 +1,215 @@
+{
+  "$schema": "https://project-yantra.github.io/kosh/schema/v2.json",
+  "version": "2.0.0-staging",
+  "updatedAt": "2026-12-14T00:00:00Z",
+  "wireProtocols": [
+    "openai_chat",
+    "gemini_generate",
+    "gemini_interactions",
+    "multipart_stt",
+    "local_onnx"
+  ],
+  "providers": [
+    {
+      "id": "google",
+      "label": "Google Gemini",
+      "baseUrl": "https://generativelanguage.googleapis.com/v1beta",
+      "authHeader": "x-goog-api-key",
+      "authPrefix": "",
+      "defaultWireProtocol": "gemini_generate",
+      "filesApi": {
+        "enabled": true,
+        "inlineMaxBytes": 12582912,
+        "chunkBytes": 8388608
+      },
+      "models": [
+        {
+          "id": "gemini-transcribe-1",
+          "label": "Gemini Transcribe 1",
+          "wireProtocol": "gemini_interactions",
+          "capabilities": [
+            "stt",
+            "diarize"
+          ],
+          "constraints": {
+            "asyncThresholdSec": 600,
+            "diarizationMaxSec": 900,
+            "normalizeContainers": [
+              "audio/mp4",
+              "audio/webm",
+              "video/mp4"
+            ]
+          },
+          "requestDefaults": {
+            "mode": {
+              "type": "verbatim",
+              "timestamp_granularities": [
+                "word"
+              ]
+            },
+            "diarizationField": "diarization_mode",
+            "diarizationValue": "speaker"
+          }
+        },
+        {
+          "id": "gemini-2.5-flash",
+          "label": "Gemini 2.5 Flash",
+          "wireProtocol": "gemini_generate",
+          "capabilities": [
+            "multimodal_audio",
+            "diarize",
+            "text",
+            "translate",
+            "polish"
+          ],
+          "constraints": {
+            "asyncThresholdSec": 600
+          }
+        },
+        {
+          "id": "gemini-2.5-flash-lite",
+          "label": "Gemini 2.5 Flash-Lite",
+          "wireProtocol": "gemini_generate",
+          "capabilities": [
+            "text",
+            "translate",
+            "polish"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sarvam",
+      "label": "Sarvam AI",
+      "baseUrl": "https://api.sarvam.ai",
+      "authHeader": "api-subscription-key",
+      "authPrefix": "",
+      "defaultWireProtocol": "multipart_stt",
+      "models": [
+        {
+          "id": "saaras:v4",
+          "label": "Saaras v4 (STT)",
+          "wireProtocol": "multipart_stt",
+          "endpointPath": "/speech-to-text",
+          "capabilities": [
+            "stt",
+            "diarize"
+          ],
+          "chunking": {
+            "chunkSec": 25,
+            "overlapSec": 1.5,
+            "concurrency": 3
+          },
+          "requestDefaults": {
+            "mode": "codemix",
+            "languageFallback": "unknown",
+            "diarizationField": "with_diarization"
+          }
+        },
+        {
+          "id": "dictate-v1",
+          "label": "Sarvam Dictate v1 (Dual Raw + Polished)",
+          "wireProtocol": "multipart_stt",
+          "endpointPath": "/v2/dictate",
+          "capabilities": [
+            "stt",
+            "polish_dual_output"
+          ],
+          "chunking": {
+            "chunkSec": 25,
+            "overlapSec": 1.5,
+            "concurrency": 3
+          },
+          "requestDefaults": {
+            "mode": "codemix",
+            "languageFallback": "auto"
+          }
+        },
+        {
+          "id": "mayura:v1",
+          "label": "Mayura v1 (Indic Translate)",
+          "wireProtocol": "openai_chat",
+          "endpointPath": "/translate",
+          "capabilities": [
+            "translate"
+          ],
+          "supportedLanguagePrefixes": [
+            "en",
+            "hi",
+            "mr",
+            "ta",
+            "te",
+            "kn",
+            "ml",
+            "bn",
+            "as",
+            "pa",
+            "gu",
+            "od",
+            "or",
+            "ur"
+          ]
+        },
+        {
+          "id": "sarvam-m",
+          "label": "Sarvam-M",
+          "wireProtocol": "openai_chat",
+          "endpointPath": "/v1/chat/completions",
+          "capabilities": [
+            "text",
+            "polish"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "openrouter",
+      "label": "OpenRouter",
+      "baseUrl": "https://openrouter.ai/api/v1",
+      "authHeader": "Authorization",
+      "authPrefix": "Bearer",
+      "defaultWireProtocol": "openai_chat",
+      "timeoutMs": 25000,
+      "models": [
+        {
+          "id": "openrouter/auto",
+          "label": "OpenRouter Auto",
+          "wireProtocol": "openai_chat",
+          "capabilities": [
+            "text",
+            "translate",
+            "polish"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local",
+      "label": "On-Device Offline Runtime",
+      "baseUrl": "local://onnx",
+      "authHeader": "",
+      "authPrefix": "",
+      "defaultWireProtocol": "local_onnx",
+      "models": [
+        {
+          "id": "Xenova/whisper-base",
+          "label": "Whisper Base (Offline ~75 MB)",
+          "wireProtocol": "local_onnx",
+          "capabilities": [
+            "stt",
+            "offline"
+          ]
+        },
+        {
+          "id": "Xenova/whisper-small",
+          "label": "Whisper Small (Offline ~240 MB)",
+          "wireProtocol": "local_onnx",
+          "capabilities": [
+            "stt",
+            "offline"
+          ]
+        }
+      ]
+    }
+  ]
+}
