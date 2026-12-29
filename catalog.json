@@ -1,6 +1,6 @@
 {
   "schemaVersion": "2.0.0",
-  "updatedAt": "2026-12-11T06:41:11.260Z",
+  "updatedAt": "2026-12-29T07:15:00.000Z",
   "categories": [
     {
       "id": "frontier-general",
@@ -66,6 +66,11 @@
       "id": "watchlist",
       "label": "2027-28 Watchlist",
       "description": "Emerging R&D world models and concept forecasting"
+    },
+    {
+      "id": "media-search",
+      "label": "Media & Stock Image Search",
+      "description": "Licensed editorial photography and visual asset search providers (non-LLM)"
     }
   ],
   "providers": [
@@ -1027,6 +1032,35 @@
                 "translation",
                 "timeseries",
                 "research"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "unsplash",
+      "name": "Unsplash (Stock Photos)",
+      "protocol": "unsplash",
+      "baseUrl": "https://api.unsplash.com",
+      "authHeader": "Authorization",
+      "authPrefix": "Client-ID",
+      "families": [
+        {
+          "id": "unsplash-search",
+          "name": "Unsplash Photo Search API",
+          "categoryId": "media-search",
+          "capabilities": [
+            "photo_search"
+          ],
+          "models": [
+            {
+              "id": "unsplash-search-photos",
+              "name": "Unsplash Search Photos (v1)",
+              "tier": "standard",
+              "active": true,
+              "capabilities": [
+                "photo_search"
               ]
             }
           ]
